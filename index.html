@@ -284,7 +284,7 @@ b.pin{width:auto;height:auto;border-radius:999px;padding:0 6px;font:600 11px/1.5
 <header>
   <div class="brand" aria-label="Maison Denis"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small></div>
   <h1>Label generator<span class="sub">QR code to ISO/IEC 15434 (format 06, ANSI MH10.8.2 data identifiers)</span></h1>
-  <span class="ver" id="appVer" title="App version" data-notr>v1.34</span>
+  <span class="ver" id="appVer" title="App version" data-notr>v1.35</span>
   <div class="langw"><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
   <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
   <div class="uimode" role="group" aria-label="Interface"><button type="button" data-ui="basic">Basic</button><button type="button" data-ui="advanced">Advanced</button></div>
@@ -428,7 +428,7 @@ b.pin{width:auto;height:auto;border-radius:999px;padding:0 6px;font:600 11px/1.5
           <label id="w-dpi">Printer resolution (ZPL)<select id="o-dpi"><option value="203">203 dpi (8 dots/mm)</option><option value="300">300 dpi (12 dots/mm)</option><option value="600">600 dpi (24 dots/mm)</option></select></label>
         </div>
         <div class="grid" style="margin-top:12px">
-          <label class="adv-only">Label orientation<select id="o-lorient"><option value="auto">Auto (follow label shape)</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+          <label>Label orientation<select id="o-lorient"><option value="auto">Auto (follow label shape)</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
           <label>Second language on the label<select id="o-lblLang"></select></label>
           <label id="w-copies"><span id="copiesLbl">Copies of each label</span><input id="o-copies" type="number" min="1" max="5000" inputmode="numeric"></label>
         </div>
@@ -13265,7 +13265,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='v1.34';
+const APP_VERSION='v1.35';
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const s=JSON.stringify(v);if(localStorage.getItem(k)===s)return;localStorage.setItem(k,s);localStorage.setItem('lg.__at',String(Date.now()));if(window.__lgSave)window.__lgSave()}catch(e){}}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -13307,16 +13307,18 @@ const SPEC_CANDS=()=>['product','form','format','weight','mfr','order','size','c
 const specKeys=()=>{const s=Array.isArray(OPTS.specKeys)?OPTS.specKeys:SPEC_DEFAULT;const c=SPEC_CANDS();return ['product',...s.filter(k=>k!=='product'&&c.includes(k))]};
 const PROD_KEYS=SPEC_DEFAULT;
 let OPTS=Object.assign({on:{},custom:[]},LS.get('lg.opts',{}));
-/* v1.34: expiry date and storage temperature are optional fields, off by default.
-   People who already used the app keep them on, so nothing changes for them. */
-if(LS.get('lg.state',null)){if(OPTS.on.exp===undefined)OPTS.on.exp=true;if(OPTS.on.temp===undefined)OPTS.on.temp=true}
+/* Expiry date and storage temperature start OFF for everyone (applied once).
+   The marker travels with the settings, also in the shared team data, so it runs one time only;
+   switching them on afterwards is kept. */
+function coldMig(){if(OPTS.on.__cold!==2){OPTS.on.exp=false;OPTS.on.temp=false;OPTS.on.__cold=2;LS.set('lg.opts',OPTS);return true}return false}
+coldMig();
 let optOpenB=false;
 if(!OPTS.supV){OPTS.on.supplier=true;OPTS.supV=1}
 const optFields=()=>[...OPT_BUILTIN,...OPTS.custom.map(c=>({...c,type:'chips',presets:[]}))];
 const optOn=()=>optFields().filter(o=>OPTS.on[o.k]);
 const FDEF=k=>BASEF[k]||optFields().find(o=>o.k===k);
 
-/* First start: every field empty, so nothing wrong is printed by default (v1.34) */
+/* First start: every field empty, so nothing wrong is printed by default (v1.35) */
 const SAMPLE={product:'',form:'',format:'',size:'',weight:'',lot:'',prod:'',exp:'',expA:true,mfr:'',country:'',order:'',temp:'-18',btype:''};
 if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  try{const c=LS.get('lg.chips.mfr',[]).filter(x=>x!==OLD);LS.set('lg.chips.mfr',c);const st=LS.get('lg.state',null);if(st&&st.mfr===OLD){st.mfr=NEW;LS.set('lg.state',st)}
@@ -14311,7 +14313,7 @@ async function initShared(){
  DBX.doc('config/opts').onSnapshot(s=>{if(s.metadata.fromCache&&firstO)return;
   if(s.exists){const b=s.data();BASE.opts=JSON.stringify({custom:b.custom||[],on:b.on||{},specKeys:b.specKeys||null,packOn:!!b.packOn});if(b.specKeys)OPTS.specKeys=b.specKeys;if(!firstO||b.packOn!=null)OPTS.packOn=!!b.packOn;
    if(firstO){const ids=new Set((b.custom||[]).map(c=>c.k));OPTS.custom=[...(b.custom||[]),...OPTS.custom.filter(c=>!ids.has(c.k))];OPTS.on={...OPTS.on,...(b.on||{})}}else{OPTS.custom=b.custom||[];OPTS.on=b.on||{}}
-   LS.set('lg.opts',OPTS);if(!document.activeElement||!document.activeElement.closest('#form'))renderForm();update()}
+   if(!(b.on&&b.on.__cold===2)){OPTS.on.exp=false;OPTS.on.temp=false;OPTS.on.__cold=2}LS.set('lg.opts',OPTS);if(!document.activeElement||!document.activeElement.closest('#form'))renderForm();update()}
   firstO=false;scheduleSync()},()=>{});
  DBX.collection('history').orderBy('at','desc').limit(300).onSnapshot(snap=>{const local=LS.get('lg.hist',[]);HIST=snap.docs.map(d=>d.data());
   if(local.length&&!snap.metadata.fromCache){(async()=>{for(const e of local){try{await DBX.doc('history/'+e.id).set(e)}catch(err){}}LS.set('lg.hist',[])})()}
