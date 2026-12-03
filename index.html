@@ -326,7 +326,7 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
 <header>
   <div class="brand" aria-label="Maison Denis"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small></div>
   <h1>Label generator<span class="sub">QR code to ISO/IEC 15434 (format 06, ANSI MH10.8.2 data identifiers)</span></h1>
-  <span class="ver" id="appVer" title="App version" data-notr>v1.46</span>
+  <span class="ver" id="appVer" title="App version" data-notr>v1.47</span>
   <div class="langw"><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
   <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="deskBtn" hidden title="Show the full computer layout on this phone or tablet. Zoom with two fingers.">🖥 Desktop view</button><button type="button" class="tourbtn" id="setupBtn" title="Set up lists, kept fields, extra fields, products and label formats once.">⚙ Setup</button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
   <div class="uimode" role="group" aria-label="Interface"><button type="button" data-ui="basic">Basic</button><button type="button" data-ui="advanced">Advanced</button></div>
@@ -13315,7 +13315,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='v1.46';
+const APP_VERSION='v1.47';
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const s=JSON.stringify(v);if(localStorage.getItem(k)===s)return;localStorage.setItem(k,s);localStorage.setItem('lg.__at',String(Date.now()));if(window.__lgSave)window.__lgSave()}catch(e){}}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -13336,7 +13336,7 @@ const BASEF={
  temp:{label:'Storage temperature',type:'chips',unit:'°C',num:true,presets:['-18','-20','-21','-23','-25']},
  order:{label:'Order number',type:'chips',presets:[]},
  lot:{label:'Production code (lot number)',type:'text',ph:'e.g. DKM573/6019'},
- qual:{label:'Quality',type:'chips',presets:['P','A','B','C'],locked:true},
+ qual:{label:'Quality',type:'chips',presets:['P','A','B','C','-'],locked:true},
  prod:{label:'Production date',type:'date'},
  exp:{label:'Expiry date',type:'date',quick:true},
  innerq:{label:'Quantity inside',type:'text',ph:'no. of units, e.g. 2'},
@@ -13372,7 +13372,7 @@ const optFields=()=>[...OPT_BUILTIN,...OPTS.custom.map(c=>({...c,type:'chips',pr
 const optOn=()=>optFields().filter(o=>OPTS.on[o.k]);
 const FDEF=k=>BASEF[k]||optFields().find(o=>o.k===k);
 
-/* First start: every field empty, so nothing wrong is printed by default (v1.46) */
+/* First start: every field empty, so nothing wrong is printed by default (v1.47) */
 const SAMPLE={product:'',form:'',format:'',size:'',weight:'',lot:'',prod:'',exp:'',expA:true,mfr:'',country:'',order:'',temp:'-18',btype:''};
 if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  try{const c=LS.get('lg.chips.mfr',[]).filter(x=>x!==OLD);LS.set('lg.chips.mfr',c);const st=LS.get('lg.state',null);if(st&&st.mfr===OLD){st.mfr=NEW;LS.set('lg.state',st)}

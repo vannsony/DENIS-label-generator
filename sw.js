@@ -1,7 +1,7 @@
 /* ĐENIS Label Generator — offline support.
    Network first: when online the newest version is always used (and cached);
    when offline the last cached version opens. */
-const CACHE = 'denis-labels-v13';
+const CACHE = 'denis-labels-v14';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
