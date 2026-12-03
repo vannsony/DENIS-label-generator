@@ -2,7 +2,7 @@
 
 ISO/IEC 15434 QR labels (format 06, ANSI MH10.8.2 data identifiers) for frozen fish — Maison Denis.
 
-**Version: v1.39 — 3 December 2026.** The app shows its version at the top right of the blue header.
+**Version: v1.42 — 3 December 2026.** The app shows its version at the top right of the blue header.
 
 This folder is the web version. It can be installed as an app in Chrome, Edge and Safari, and it works without internet once installed.
 
@@ -36,6 +36,7 @@ The same steps are inside the app, in 10 languages: **⤓ Install as an app** at
 ## Good to know
 
 - **Data stays on each device**, inside the installed app. Use the badge at the top left → **Back up my data** regularly. To copy products and settings to another computer, use **Restore a backup** there.
+- **Desktop view on phones and tablets:** installed apps have no browser menu, so Chrome's “Desktop site” option is not available there. Use the **🖥 Desktop view** button at the top of the app instead (shown on phones and tablets only); tap it again to go back to the mobile layout.
 - **Safari:** always use the installed app (Dock or home screen) rather than a normal Safari tab. Safari can erase data from websites that haven't been visited for 7 days, but it does not do this for installed apps.
 - **Updating:** upload the new `index.html` to the repository, replacing the old one (**Add file** → **Upload files** → **Commit**). Each installed app picks up the new version the next time it's opened with internet. Products, lists and history are kept.
 - **Team sharing:** the shared online database only exists in the claude.ai version. Each GitHub copy has its own data.
@@ -44,7 +45,10 @@ The same steps are inside the app, in 10 languages: **⤓ Install as an app** at
 
 | Version | Date | Changes |
 |---|---|---|
-| **v1.39** | 2026-12-03 | Setup order: 1 choices and what stays the same (with a note that more fields can be added in step 4), 2 common products, 3 preferred formats, 4 additional fields (last). Net weight explained as “net weight of 1 labelled individual unit” |
+| **v1.42** | 2026-12-03 | Setup step 1: the “Value used” column is replaced by selectable choices. For a field that is always the same, tap the choice to use (highlighted in blue with ✓); until one is selected, the row is outlined in orange with a prompt |
+| v1.41 | 2026-12-03 | Dark mode (phones and computers set to dark): Setup page, keep pins, icon key, cold-chain box and install window now readable. Wider month / temperature selects on phones |
+| v1.40 | 2026-12-03 | **🖥 Desktop view** button on phones and tablets (installed app included): switches between the mobile layout and the full computer layout; remembered on each device |
+| v1.39 | 2026-12-03 | Setup order: 1 choices and what stays the same (with a note that more fields can be added in step 4), 2 common products, 3 preferred formats, 4 additional fields (last). Net weight explained as “net weight of 1 labelled individual unit” |
 | v1.38 | 2026-12-03 | **⚙ Setup** button at the top, in Basic and Advanced mode (no longer a tab). Setup reorganised: 1 fields on the label (now including “several units in one package”), 2 choices and what stays the same, 3 common products, 4 preferred formats. Saved products now hold only the fields that change often (fields that are always the same come from Setup); existing saved products keep working. Bundle labels marked “bundle loading only”. Picking a saved product on a bundle label fills its lot cards |
 | v1.37 | 2026-12-03 | New **Setup** page (first tab in Advanced mode): choices in each list, “always the same” or “changes often” for each field with its value, additional fields, common products, and the preferred label format for individual and bundle labels (preselected each time those pages open) |
 | v1.36 | 2026-12-02 | History: new **Jump to** button loads the printed labels back into the module they came from (individual label, individual list, individual bundle or bundle list) to check, change or print again. Unused serial number column removed |

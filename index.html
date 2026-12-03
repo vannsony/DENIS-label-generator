@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Desktop view (phones / tablets): full computer layout, chosen per device */try{if(localStorage.getItem('lg.desk')==='1')document.querySelector('meta[name=viewport]').setAttribute('content','width=1280')}catch(e){}</script>
 <title>DENIS Label Generator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
@@ -293,15 +294,37 @@ b.pin{width:auto;height:auto;border-radius:999px;padding:0 6px;font:600 11px/1.5
 #setupBtn.on{background:#fff;color:var(--blue)}
 body.insetup .bpick,body.insetup .binfo{display:none!important}.suopts .di{white-space:nowrap}
 .sunote{margin:-4px 0 10px;font-size:12.5px;color:var(--blue);background:#eef4ff;border-radius:8px;padding:6px 10px}
+#deskBtn.on{background:#fff;color:var(--blue)}
+/* dark-mode safe colours for Setup and the newer controls */
+.sustep{background:var(--panel)}.sustep h3,.sut tr.kept th[scope=row],.suprod{color:var(--blue2)}
+.sut th,.sut td{border-bottom-color:var(--line)}.sut thead th{background:var(--tint)}
+.sut tr.sug th{background:light-dark(#eef4ff,#16274a);color:var(--blue2)}
+.suchip{background:var(--chip);color:var(--ink);border-color:var(--line)}.suchip.lock{background:light-dark(#eef4ff,#16274a);border-color:light-dark(#c9dafc,#2b4a80);color:var(--ink)}.suchip.prod{background:var(--panel)}
+.suseg button{background:var(--panel);color:var(--mute)}.suseg button.on{background:var(--blue);color:#fff}
+.sunote{background:light-dark(#eef4ff,#16274a);color:var(--blue2)}
+.suwarn{background:light-dark(#fff7e6,#2a1f0a);border-color:light-dark(#f5d38a,#6b4f12);color:var(--warn)}
+.suopts .di{background:var(--chip);color:var(--mute)}.sufmt{border-color:var(--line)}
+.pin{background:var(--panel)}.flegend .lg-pin{background:var(--panel)}
+.isec.cur{background:light-dark(#eef4ff,#16274a)}.tEn,.tEnB{color:var(--mute)}
+.suopts label{flex-wrap:wrap}.suopts select{min-width:78px}
+.optcold{border-color:light-dark(#cfe0fb,#2b4a80);background:light-dark(#f3f8ff,#13213d)}.optcold-h{color:var(--blue2)}.optcold label{color:var(--ink)}
+.suchips.pickable .suchip{padding:0 4px 0 0;cursor:pointer}.supick{border:0;background:none;color:inherit;font:inherit;padding:3px 4px 3px 10px;cursor:pointer;border-radius:999px}
+.suchips.pickable .suchip:hover{border-color:var(--blue)}
+.suchip.sel{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important;box-shadow:0 0 0 3px light-dark(#c9dafc,#2b4a80)}.suchip.sel .supick{font-weight:700}.suchip.sel .sux{color:#dbe7ff}.suchip.sel .sulock{filter:brightness(1.6)}
+tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);outline-offset:4px;border-radius:8px;animation:suPulse 1.6s ease-in-out 3}
+.suneed{margin:8px 0 0;font-size:12.5px;font-weight:700;color:light-dark(#b45309,#fbbf24)}.suneed::before{content:'☝ '}
+.suneedin{outline:2px dashed light-dark(#f59e0b,#fbbf24);outline-offset:2px}
+.sut td .suprod{margin:6px 0 0}
+@keyframes suPulse{0%,100%{outline-color:light-dark(#f59e0b,#fbbf24)}50%{outline-color:transparent}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand" aria-label="Maison Denis"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small></div>
   <h1>Label generator<span class="sub">QR code to ISO/IEC 15434 (format 06, ANSI MH10.8.2 data identifiers)</span></h1>
-  <span class="ver" id="appVer" title="App version" data-notr>v1.39</span>
+  <span class="ver" id="appVer" title="App version" data-notr>v1.42</span>
   <div class="langw"><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
-  <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="setupBtn" title="Set up lists, kept fields, extra fields, products and label formats once.">⚙ Setup</button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
+  <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="deskBtn" hidden title="Show the full computer layout on this phone or tablet. Zoom with two fingers.">🖥 Desktop view</button><button type="button" class="tourbtn" id="setupBtn" title="Set up lists, kept fields, extra fields, products and label formats once.">⚙ Setup</button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
   <div class="uimode" role="group" aria-label="Interface"><button type="button" data-ui="basic">Basic</button><button type="button" data-ui="advanced">Advanced</button></div>
   <div class="syncw"><button type="button" class="sync off" id="syncBadge" aria-haspopup="dialog"><i></i><span>This device only</span></button>
   <div class="fsp" id="fsPanel" hidden role="dialog" aria-label="Where the data is saved">
@@ -13286,7 +13309,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='v1.39';
+const APP_VERSION='v1.42';
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const s=JSON.stringify(v);if(localStorage.getItem(k)===s)return;localStorage.setItem(k,s);localStorage.setItem('lg.__at',String(Date.now()));if(window.__lgSave)window.__lgSave()}catch(e){}}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -13342,7 +13365,7 @@ const optFields=()=>[...OPT_BUILTIN,...OPTS.custom.map(c=>({...c,type:'chips',pr
 const optOn=()=>optFields().filter(o=>OPTS.on[o.k]);
 const FDEF=k=>BASEF[k]||optFields().find(o=>o.k===k);
 
-/* First start: every field empty, so nothing wrong is printed by default (v1.39) */
+/* First start: every field empty, so nothing wrong is printed by default (v1.42) */
 const SAMPLE={product:'',form:'',format:'',size:'',weight:'',lot:'',prod:'',exp:'',expA:true,mfr:'',country:'',order:'',temp:'-18',btype:''};
 if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  try{const c=LS.get('lg.chips.mfr',[]).filter(x=>x!==OLD);LS.set('lg.chips.mfr',c);const st=LS.get('lg.state',null);if(st&&st.mfr===OLD){st.mfr=NEW;LS.set('lg.state',st)}
@@ -14545,6 +14568,13 @@ const countryIn=(code,lang)=>{try{return new Intl.DisplayNames([lang],{type:'reg
 
 /* app interface text */
 const UIT={
+"Use this value on every label":["Utiliser cette valeur sur chaque étiquette", "Usar este valor en cada etiqueta", "استخدم هذه القيمة على كل ملصق", "모든 라벨에 이 값 사용", "すべてのラベルでこの値を使う", "在每张标签上使用此值", "Использовать это значение на каждой этикетке", "Usar este valor em todas as etiquetas", "Deze waarde op elk label gebruiken"],
+"Select one choice: it will be used on every label.":["Sélectionnez un choix : il sera utilisé sur chaque étiquette.", "Seleccione una opción: se usará en cada etiqueta.", "اختر خياراً واحداً: سيُستخدم على كل ملصق.", "선택지 하나를 고르세요: 모든 라벨에 사용됩니다.", "選択肢を1つ選んでください：すべてのラベルで使われます。", "请选择一个选项：它将用于每张标签。", "Выберите один вариант: он будет на каждой этикетке.", "Selecione uma opção: ela será usada em todas as etiquetas.", "Kies één keuze: die komt op elk label."],
+"Add a choice, then select it.":["Ajoutez un choix, puis sélectionnez-le.", "Agregue una opción y luego selecciónela.", "أضف خياراً ثم اختره.", "선택지를 추가한 뒤 고르세요.", "選択肢を追加してから選んでください。", "请先添加一个选项，然后选择它。", "Добавьте вариант, затем выберите его.", "Adicione uma opção e depois selecione-a.", "Voeg een keuze toe en kies die dan."],
+"Select the country used on every label.":["Sélectionnez le pays utilisé sur chaque étiquette.", "Seleccione el país usado en cada etiqueta.", "اختر البلد المستخدم على كل ملصق.", "모든 라벨에 사용할 국가를 고르세요.", "すべてのラベルで使う国を選んでください。", "请选择每张标签使用的国家。", "Выберите страну для каждой этикетки.", "Selecione o país usado em todas as etiquetas.", "Kies het land dat op elk label komt."],
+"Enter the value used on every label.":["Saisissez la valeur utilisée sur chaque étiquette.", "Ingrese el valor usado en cada etiqueta.", "أدخل القيمة المستخدمة على كل ملصق.", "모든 라벨에 사용할 값을 입력하세요.", "すべてのラベルで使う値を入力してください。", "请输入每张标签使用的值。", "Введите значение для каждой этикетки.", "Digite o valor usado em todas as etiquetas.", "Vul de waarde in die op elk label komt."],
+"🖥 Desktop view":["🖥 Vue ordinateur", "🖥 Vista de escritorio", "🖥 عرض سطح المكتب", "🖥 데스크톱 보기", "🖥 デスクトップ表示", "🖥 桌面视图", "🖥 Версия для ПК", "🖥 Visualização desktop", "🖥 Desktopweergave"],
+"Show the full computer layout on this phone or tablet. Zoom with two fingers.":["Afficher la mise en page complète d'ordinateur sur ce téléphone ou cette tablette. Zoomez avec deux doigts.", "Mostrar el diseño completo de computadora en este teléfono o tableta. Haga zoom con dos dedos.", "عرض تخطيط الحاسوب الكامل على هذا الهاتف أو الجهاز اللوحي. كبّر بإصبعين.", "이 휴대폰이나 태블릿에서 컴퓨터 화면 전체를 표시합니다. 두 손가락으로 확대하세요.", "このスマートフォンやタブレットでPCの全体レイアウトを表示します。2本の指で拡大できます。", "在此手机或平板上显示完整的电脑版布局。用两指缩放。", "Показать полную компьютерную версию на этом телефоне или планшете. Масштабируйте двумя пальцами.", "Mostrar o layout completo de computador neste celular ou tablet. Use dois dedos para ampliar.", "De volledige computerweergave tonen op deze telefoon of tablet. Zoom in met twee vingers."],
 "1 · Choices, and what stays the same":["1 · Choix, et ce qui ne change pas", "1 · Opciones, y lo que no cambia", "1 · الخيارات وما يبقى ثابتاً", "1 · 선택지와 바뀌지 않는 항목", "1 · 選択肢と変わらない項目", "1 · 选项及保持不变的内容", "1 · Варианты и то, что не меняется", "1 · Opções, e o que não muda", "1 · Keuzes, en wat gelijk blijft"],
 "More fields (exporter, expiry date, storage temperature, plant approval, several units in one package…) can be added in step 4, at the bottom.":["D'autres champs (exportateur, date d'expiration, température de stockage, agrément de l'usine, plusieurs unités par colis…) peuvent être ajoutés à l'étape 4, en bas.", "Se pueden agregar más campos (exportador, fecha de vencimiento, temperatura de almacenamiento, aprobación de planta, varias unidades por paquete…) en el paso 4, abajo.", "يمكن إضافة حقول أخرى (المصدِّر، تاريخ الانتهاء، حرارة التخزين، اعتماد المصنع، عدة وحدات في العبوة…) في الخطوة 4 في الأسفل.", "더 많은 항목(수출자·유통기한·보관 온도·공장 승인·한 포장에 여러 단위 등)은 맨 아래 4단계에서 추가할 수 있습니다.", "その他の項目（輸出者・賞味期限・保管温度・工場認定・1包装に複数単位など）は、一番下の手順4で追加できます。", "更多字段（出口商、有效期、储存温度、工厂批准号、一个包装含多个单位…）可在底部第 4 步添加。", "Другие поля (экспортёр, срок годности, температура хранения, одобрение предприятия, несколько единиц в упаковке…) добавляются в шаге 4, внизу.", "Mais campos (exportador, data de validade, temperatura de armazenamento, aprovação da planta, várias unidades por embalagem…) podem ser adicionados no passo 4, no final.", "Meer velden (exporteur, houdbaarheidsdatum, bewaartemperatuur, erkenningsnummer, meerdere eenheden per verpakking…) voegt u toe in stap 4, onderaan."],
 "2 · Your common products":["2 · Vos produits courants", "2 · Sus productos habituales", "2 · منتجاتك المعتادة", "2 · 자주 쓰는 제품", "2 · よく使う製品", "2 · 常用产品", "2 · Ваши частые продукты", "2 · Seus produtos habituais", "2 · Uw vaste producten"],
@@ -15255,17 +15285,18 @@ function fmtCur(K){return O['fmt'+K]||{out:O.out,paper:O.paper,porient:O.porient
 const SU_GROUPS=()=>[['Product',['product','form','format','weight','mfr','order','country',...(tempOn()?['temp']:[]),...optFields().filter(o=>OPTS.on[o.k]&&o.group==='prod').map(o=>o.k)]],['Lot',['lot','size','prod',...(expOn()?['exp']:[])]],...(OPTS.packOn?[['Package contents — individual labels',['innerq','innert','innerw']]]:[]),['Shipment',optFields().filter(o=>OPTS.on[o.k]&&o.group!=='prod').map(o=>o.k)],['Bundle — bundle loading only',['btype']]];
 function suChoices(k){const f=FDEF(k),hid=f.locked?[]:getHidden(k);const pre=(f.presets||[]).map(String).filter(c=>!hid.includes(c)).map(v=>({v,lock:!!f.locked}));
  return [...pre,...getChips(k).filter(v=>!pre.some(p=>sameV(k,p.v,v))).map(v=>({v}))]}
-function suRow(k){const f=FDEF(k);if(!f)return '';const kept=isKept(k),u=f.unit?' '+f.unit:'';let list;
- if(f.type==='chips'||f.type==='textchips')list=`<div class="suchips">${suChoices(k).map(c=>`<span class="suchip${c.lock?' lock':''}">${esc(c.v+u)}${c.lock?`<i class="sulock" title="Standard choice — cannot be deleted">🔒</i>`:`<button type="button" class="sux" data-sudel="${k}" data-v="${esc(c.v)}" title="Delete" aria-label="Delete">×</button>`}</span>`).join('')||'<span class="mute">No choices yet</span>'}</div><div class="suadd"><input type="text" data-suin="${k}" placeholder="Add a choice"${f.num?' inputmode="decimal"':''} aria-label="Add a choice"><button type="button" class="btn sm ghost" data-suadd="${k}">Add</button></div>`;
- else if(f.type==='country')list='<span class="mute">Any country — type to search</span>';
+function suRow(k){const f=FDEF(k);if(!f)return '';const kept=isKept(k)&&k!=='exp',u=f.unit?' '+f.unit:'',cur=String(S[k]??'').trim();let list,need=false;
+ if(f.type==='chips'||f.type==='textchips'){const ch=suChoices(k);need=kept&&!ch.some(c=>sameV(k,c.v,cur));
+  list=`<div class="suchips${kept?' pickable':''}">${ch.map(c=>{const sel=kept&&sameV(k,c.v,cur);return `<span class="suchip${c.lock?' lock':''}${sel?' sel':''}">${kept?`<button type="button" class="supick" data-supick="${k}" data-v="${esc(c.v)}" aria-pressed="${sel}" title="Use this value on every label">${sel?'✓ ':''}${esc(c.v+u)}</button>`:`<span>${esc(c.v+u)}</span>`}${c.lock?`<i class="sulock" title="Standard choice — cannot be deleted">🔒</i>`:`<button type="button" class="sux" data-sudel="${k}" data-v="${esc(c.v)}" title="Delete" aria-label="Delete">×</button>`}</span>`}).join('')||'<span class="mute">No choices yet</span>'}</div>`
+  +(need?`<p class="suneed">${ch.length?'Select one choice: it will be used on every label.':'Add a choice, then select it.'}</p>`:'')
+  +`<div class="suadd"><input type="text" data-suin="${k}" placeholder="Add a choice"${f.num?' inputmode="decimal"':''} aria-label="Add a choice"><button type="button" class="btn sm ghost" data-suadd="${k}">Add</button></div>`}
+ else if(f.type==='country'){need=kept&&!CBY[S.country];const n=CBY[S.country];
+  list=kept?`<input type="text" list="countries" data-sucountry="1" class="${need?'suneedin':''}" value="${esc(n?n+' ('+S.country+')':S.country||'')}" placeholder="Start typing a country" aria-label="Country of origin">${need?'<p class="suneed">Select the country used on every label.</p>':''}`:'<span class="mute">Any country — type to search</span>'}
  else if(k==='exp')list=`<span class="mute"><span>Production date +</span> ${+O.shelf||18} <span>months</span></span>`;
- else list='<span class="mute">Typed on each label</span>';
+ else{need=kept&&!cur;list=kept?`<input type="${f.type==='date'?'date':'text'}" data-suval="${k}" class="${need?'suneedin':''}" value="${esc(S[k]??'')}" aria-label="${esc(f.label)}">${need?'<p class="suneed">Enter the value used on every label.</p>':''}`:'<span class="mute">Typed on each label</span>'}
+ if(!kept&&k!=='exp'&&specKeys().includes(k)&&!specAllKept())list+='<p class="suprod">Saved with each product (step 2)</p>';
  const seg=k==='exp'?'<span class="mute">—</span>':`<div class="suseg" role="group"><button type="button" data-sukeep="${k}" data-on="1" class="${kept?'on':''}" aria-pressed="${kept}">${PINSVG}<span>Always the same</span></button><button type="button" data-sukeep="${k}" data-on="0" class="${kept?'':'on'}" aria-pressed="${!kept}"><span>Changes often</span></button></div>`;
- let val=k==='exp'?'<span class="mute">—</span>':!kept&&specKeys().includes(k)&&!specAllKept()?'<span class="suprod">Saved with each product (step 2)</span>':'<span class="mute">Chosen on each label</span>';
- if(kept&&k!=='exp'){if(f.type==='chips')val=ddHTML(k,S[k]??'','S:'+k,'su-v-'+k);
-  else if(f.type==='country'){const n=CBY[S.country];val=`<input type="text" list="countries" data-sucountry="1" value="${esc(n?n+' ('+S.country+')':S.country||'')}" placeholder="Start typing a country" aria-label="Country of origin">`}
-  else val=`<input type="${f.type==='date'?'date':'text'}" data-suval="${k}" value="${esc(S[k]??'')}" aria-label="${esc(f.label)}">`}
- return `<tr class="${kept?'kept':''}"><th scope="row">${esc(f.label)}${u?` <em>${esc(f.unit)}</em>`:''}${BH[k]?`<div class="fhint">${esc(BH[k])}</div>`:''}</th><td>${list}</td><td>${seg}</td><td class="suval">${val}</td></tr>`}
+ return `<tr class="${kept?'kept':''}${need?' need':''}" data-surow="${k}"><th scope="row">${esc(f.label)}${u?` <em>${esc(f.unit)}</em>`:''}${BH[k]?`<div class="fhint">${esc(BH[k])}</div>`:''}</th><td>${list}</td><td>${seg}</td></tr>`}
 function suOpts(){return `<div class="suopts">
  <label><input type="checkbox" data-suopt="__pack"${OPTS.packOn?' checked':''}> <span>Several units in one package (individual labels)</span><span class="di">Q · 22Z</span></label>
  <label><input type="checkbox" data-suopt="exp"${expOn()?' checked':''}> <span>Expiry date</span> <span class="mute">Production date +</span> <select data-sushelf aria-label="Shelf life in months">${[6,9,12,18,24,36].map(m=>`<option${m===(+O.shelf||18)?' selected':''}>${m}</option>`).join('')}</select> <span class="mute">months</span><span class="di">14D</span></label>
@@ -15284,7 +15315,7 @@ function suFmt(K,title){const f=fmtCur(K);const sel=(key,opts)=>`<select data-su
  <label>Label orientation${sel('lorient',[['auto','Auto (follow label shape)'],['portrait','Portrait'],['landscape','Landscape']])}</label></div></div>`}
 function renderSetup(){const el=$('#setupBody');if(!el||O.lm!=='setup')return;const y=window.scrollY,ae=document.activeElement,aid=ae&&(ae.dataset.suin||ae.id);
  el.innerHTML=`<div class="sustep"><h3>1 · Choices, and what stays the same</h3><p class="hint">For each field, list the entries you use. Then say if it is always the same (kept from one label to the next) or changes often (filled in for each label).</p><p class="sunote">More fields (exporter, expiry date, storage temperature, plant approval, several units in one package…) can be added in step 4, at the bottom.</p>
- <div class="tblwrap"><table class="sut"><colgroup><col style="width:21%"><col style="width:36%"><col style="width:19%"><col style="width:24%"></colgroup><thead><tr><th>Field</th><th>Choices in the list</th><th>Always the same or changes often?</th><th>Value used</th></tr></thead>${SU_GROUPS().filter(g=>g[1].length).map(([g,ks])=>`<tbody><tr class="sug"><th colspan="4">${esc(g)}</th></tr>${ks.map(suRow).join('')}</tbody>`).join('')}</table></div></div>
+ <div class="tblwrap"><table class="sut"><colgroup><col style="width:24%"><col style="width:54%"><col style="width:22%"></colgroup><thead><tr><th>Field</th><th>Choices in the list</th><th>Always the same or changes often?</th></tr></thead>${SU_GROUPS().filter(g=>g[1].length).map(([g,ks])=>`<tbody><tr class="sug"><th colspan="3">${esc(g)}</th></tr>${ks.map(suRow).join('')}</tbody>`).join('')}</table></div></div>
  <div class="sustep"><h3>2 · Your common products</h3><p class="hint">Register the products you label most often. They appear in “Saved product” on every label page, for selection in one click.</p>${suProducts()}</div>
  <div class="sustep"><h3>3 · Preferred label format</h3><p class="hint">Chosen here once, these formats are preselected each time individual or bundle labels are opened. They can still be changed for one print.</p><div class="sufmts">${suFmt('I','Individual labels')}${suFmt('B','Bundle labels — bundle loading only')}</div></div>
  <div class="sustep" id="suAdditional"><h3>4 · Additional fields</h3><p class="hint">Add fields to the label and the QR code, in addition to the standard ones. Added fields appear in step 1, where you can list their choices.</p>${suOpts()}</div>`;
@@ -15297,11 +15328,21 @@ function suSetFmt(K,key,v){const f={...fmtCur(K)};f[key]=v;if(key==='printer'&&!
 function goLm(lm){if(O.ui==='basic'&&!['carton','bundle','setup'].includes(lm))lm='carton';O.lm=lm;VIEW=0;syncOut();renderSpecs();renderForm();renderPlan();renderIlist();update();renderProducts();renderHist();renderScans();renderSetup();persist();window.scrollTo(0,0)}
 $('#setupBtn').onclick=()=>{if(O.lm==='setup'){goLm(O.prevLm||'carton');return}O.prevLm=O.lm;goLm('setup')};
 $('#suBack').onclick=()=>goLm(O.prevLm&&O.prevLm!=='setup'?O.prevLm:'carton');
+
+/* ---------- Desktop view switch (phones / tablets, installed app included) ---------- */
+(function(){const b=$('#deskBtn');if(!b)return;
+ const on=()=>{try{return localStorage.getItem('lg.desk')==='1'}catch(e){return false}};
+ const small=Math.min(screen.width,screen.height)<900||matchMedia('(pointer:coarse)').matches;
+ b.hidden=!(small||on());b.classList.toggle('on',on());b.setAttribute('aria-pressed',on());
+ b.onclick=()=>{const v=!on();try{localStorage.setItem('lg.desk',v?'1':'0')}catch(e){}
+  const m=document.querySelector('meta[name=viewport]');m.setAttribute('content',v?'width=1280':'width=device-width, initial-scale=1');
+  persist();setTimeout(()=>location.reload(),150)}})();
 const suEl=$('#setupPanel');
 suEl.addEventListener('click',e=>{const t=e.target;
  const kp=t.closest('[data-sukeep]');if(kp){const k=kp.dataset.sukeep,on=kp.dataset.on==='1';const ks=new Set(O.keep||[]);if(on)ks.add(k);else ks.delete(k);O.keep=[...ks];
   if(on&&FDEF(k).type==='chips'&&!String(S[k]??'').trim()){const c=suChoices(k);if(c.length===1)S[k]=c[0].v}
-  if(O.lm==='setup'){for(const l of B.lots||[])if(on)l[k]=S[k]??''}persist();renderSetup();return}
+  persist();renderSetup();if(on){const r=document.querySelector(`[data-surow="${k}"]`);if(r&&r.classList.contains('need'))r.querySelector('.supick,input')?.focus({preventScroll:true})}return}
+ const pk=t.closest('[data-supick]');if(pk){S[pk.dataset.supick]=pk.dataset.v;persist();renderSetup();return}
  const dl=t.closest('[data-sudel]');if(dl){const k=dl.dataset.sudel,v=dl.dataset.v,f=FDEF(k);if(isLockedChoice(k,v))return;
   if((f.presets||[]).map(String).some(c=>sameV(k,c,v)))setHidden(k,[...getHidden(k),v]);setChips(k,getChips(k).filter(c=>!sameV(k,c,v)));
   if(sameV(k,S[k],v))S[k]='';persist();renderSetup();return}
