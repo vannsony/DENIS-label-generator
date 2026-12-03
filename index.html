@@ -278,15 +278,30 @@ b.pin{width:auto;height:auto;border-radius:999px;padding:0 6px;font:600 11px/1.5
 .optcold{border:1px solid #cfe0fb;background:#f3f8ff;border-radius:10px;padding:8px 10px 4px;margin-bottom:8px;grid-column:1/-1}.optcold-h{font-size:11.5px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}.optcold label{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.optsel{width:auto!important;min-height:32px;padding:2px 6px;font-size:14px}
 .idlg{max-width:620px;max-height:88vh;overflow:auto}.isec{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.isec.cur{border-color:var(--blue);background:#eef4ff}.isec p{margin:4px 0 0;font-size:13.5px}.ish{display:flex;gap:8px;align-items:center}.ime{color:var(--blue)}.iok{color:#15803d;font-weight:700}.fsp .tEn,.idlg p .tEn{margin-top:3px}
 #instBtn{background:#fff;color:var(--blue)}
+.sustep{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}.sustep h3{margin:0 0 4px;font-size:16px;color:var(--blue)}.sustep>.hint{margin:0 0 10px}
+.sut{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}.sut th,.sut td{padding:8px 8px;border-bottom:1px solid #edf0f5;text-align:start;vertical-align:top}.sut thead th{padding-inline-end:14px;font-size:12px;color:var(--mute);font-weight:700;background:#f7f9fc}
+.sut th,.sut td{white-space:normal;overflow-wrap:anywhere}.sut .suseg{display:flex;flex-direction:column;width:100%}.sut .suseg button{justify-content:flex-start;text-align:start;white-space:normal;width:100%;padding:5px 8px}.sut .suseg button+button{border-inline-start:0;border-top:1px solid var(--line)}.sut tbody th[scope=row]{font-weight:600}.sut .suadd input{height:32px;padding:4px 10px;font-size:13px}.sut .suadd .btn{height:32px}.sut .fhint{font-weight:400;font-size:11.5px;color:var(--mute);margin-top:2px}.sut tr.sug th{background:#eef4ff;color:var(--blue);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.sut tr.kept th[scope=row]{color:var(--blue)}.sut td.suval{}.sut td.suval .ddb,.sut td.suval input{width:100%}
+.suchips{display:flex;flex-wrap:wrap;gap:5px}.suchip{display:inline-flex;align-items:center;gap:4px;background:#f1f4f9;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 10px;font-size:12.5px}.suchip.lock{background:#eef4ff;border-color:#c9dafc;padding-right:8px}.suchip.prod{background:#fff}
+.sulock{font-style:normal;font-size:10px;cursor:help}.sux{border:0;background:none;color:#8a94a6;font-size:15px;line-height:1;cursor:pointer;padding:0 5px;border-radius:50%}.sux:hover{color:#dc2626;background:#fee2e2}.sux.arm{color:#fff;background:#dc2626}
+.suadd{display:flex;gap:6px;margin-top:6px}.suadd input{flex:1;min-width:0;max-width:220px}
+.suseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.suseg button{border:0;background:#fff;padding:5px 10px;font:600 12px Inter,sans-serif;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:4px}.suseg button+button{border-inline-start:1px solid var(--line)}.suseg button.on{background:var(--blue);color:#fff}.suseg svg{width:12px;height:12px}
+.suopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 18px}.suopts label{display:flex;align-items:center;gap:6px;font-size:13.5px}.suopts .di{margin-inline-start:auto;font:600 11px ui-monospace,monospace;color:var(--mute);background:#f1f4f9;border-radius:4px;padding:1px 5px}.suopts select{width:auto}
+.sufmts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}.sufmt{border:1px solid var(--line);border-radius:10px;padding:12px}.sufmt h4{margin:0 0 8px;font-size:14px}.sugrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}.sugrid label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute);font-weight:600}.sugrid .wide{grid-column:1/-1}
+@media (max-width:820px){.sut colgroup,.sut thead{display:none}.sut{table-layout:auto}.sut tr{display:grid;grid-template-columns:1fr}.sut tbody th[scope=row],.sut td.suval{width:auto}}
+.suprod{color:var(--blue);font-weight:600;font-size:12.5px}.suwarn{background:#fff7e6;border:1px solid #f5d38a;border-radius:8px;padding:8px 12px;margin:0;color:#7c4a03}
+#setupBtn.on{background:#fff;color:var(--blue)}
+body.insetup .bpick,body.insetup .binfo{display:none!important}.suopts .di{white-space:nowrap}
+.sunote{margin:-4px 0 10px;font-size:12.5px;color:var(--blue);background:#eef4ff;border-radius:8px;padding:6px 10px}
 </style>
 </head>
 <body>
 <header>
   <div class="brand" aria-label="Maison Denis"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small></div>
   <h1>Label generator<span class="sub">QR code to ISO/IEC 15434 (format 06, ANSI MH10.8.2 data identifiers)</span></h1>
-  <span class="ver" id="appVer" title="App version" data-notr>v1.35</span>
+  <span class="ver" id="appVer" title="App version" data-notr>v1.39</span>
   <div class="langw"><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
-  <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
+  <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="setupBtn" title="Set up lists, kept fields, extra fields, products and label formats once.">⚙ Setup</button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
   <div class="uimode" role="group" aria-label="Interface"><button type="button" data-ui="basic">Basic</button><button type="button" data-ui="advanced">Advanced</button></div>
   <div class="syncw"><button type="button" class="sync off" id="syncBadge" aria-haspopup="dialog"><i></i><span>This device only</span></button>
   <div class="fsp" id="fsPanel" hidden role="dialog" aria-label="Where the data is saved">
@@ -329,9 +344,15 @@ b.pin{width:auto;height:auto;border-radius:999px;padding:0 6px;font:600 11px/1.5
     <div class="dh"><h2 id="h-prods">Saved products</h2><button type="button" class="btn sm ghost" id="pNew">Copy the product from the label form</button></div>
     <p class="hint" style="margin:0 0 10px">Create a product in the <b>New product</b> card, then pick it from “Saved product” on any label page. Saved products below can be edited directly (changes save at once), duplicated or deleted. “Use” loads one into the label form.</p>
     <div class="pcard newp"><div class="pch"><b style="font-size:15px">New product</b><input type="text" id="npName" placeholder="Name (filled in automatically if left blank)" aria-label="New product name"><button type="button" class="btn sm" id="npSave">Save product</button><button type="button" class="btn sm ghost" id="npReset">Clear</button></div><div class="pcg" id="npFields"></div></div>
-    <details class="chooser" id="specChooser"><summary>Fields saved with each product <span class="mute" id="specChooserSum"></span></summary><div class="chips" id="specKeysBox" style="margin-top:8px"></div><p class="hint">Ticked fields are stored in saved products and filled in when a product is picked. Product name is always saved. Optional fields must be switched on (Optional fields, on a label page) to appear on labels.</p></details>
+    <p class="hint" id="specChooser" style="margin:8px 0 0"><span>Each product saves the fields that change often:</span> <b id="specChooserSum"></b>. <span>Change this in Setup.</span></p>
     <h3 class="plh" id="prodListH">Saved products</h3>
     <div id="prodList"></div>
+  </section>
+
+  <section class="panel" id="setupPanel" aria-labelledby="h-setup" hidden>
+    <div class="dh"><h2 id="h-setup">Setup</h2><button type="button" class="btn sm ghost" id="suBack">← Back to labels</button></div>
+    <p class="hint" style="margin:0 0 6px">Set up the app once: the choices in each list, which fields stay the same, extra fields, your common products and your preferred label formats. Every label page then starts from these settings.</p>
+    <div id="setupBody"></div>
   </section>
 
   <section class="panel" id="ilistPanel" aria-labelledby="h-il" hidden>
@@ -13265,7 +13286,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='v1.35';
+const APP_VERSION='v1.39';
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const s=JSON.stringify(v);if(localStorage.getItem(k)===s)return;localStorage.setItem(k,s);localStorage.setItem('lg.__at',String(Date.now()));if(window.__lgSave)window.__lgSave()}catch(e){}}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -13304,7 +13325,10 @@ const OPT_BUILTIN=[
 ];
 const SPEC_DEFAULT=['product','form','format','weight','mfr','order'];
 const SPEC_CANDS=()=>['product','form','format','weight','mfr','order','size','country','temp','innerq','innert','innerw',...optFields().map(o=>o.k)];
-const specKeys=()=>{const s=Array.isArray(OPTS.specKeys)?OPTS.specKeys:SPEC_DEFAULT;const c=SPEC_CANDS();return ['product',...s.filter(k=>k!=='product'&&c.includes(k))]};
+/* A saved product holds the product fields that CHANGE OFTEN. Fields that are always the same (kept) come from the form/Setup. */
+const SPEC_POOL=()=>['product','form','format','weight','mfr','order','country',...(OPTS.on&&OPTS.on.temp===true?['temp']:[]),...(OPTS.packOn?['innerq','innert','innerw']:[]),...optFields().filter(o=>OPTS.on[o.k]&&o.group==='prod').map(o=>o.k)];
+const specKeys=()=>{const ks=SPEC_POOL().filter(k=>!(O.keep||[]).includes(k));return ks.length?ks:['product']};
+const specAllKept=()=>SPEC_POOL().every(k=>(O.keep||[]).includes(k));
 const PROD_KEYS=SPEC_DEFAULT;
 let OPTS=Object.assign({on:{},custom:[]},LS.get('lg.opts',{}));
 /* Expiry date and storage temperature start OFF for everyone (applied once).
@@ -13318,7 +13342,7 @@ const optFields=()=>[...OPT_BUILTIN,...OPTS.custom.map(c=>({...c,type:'chips',pr
 const optOn=()=>optFields().filter(o=>OPTS.on[o.k]);
 const FDEF=k=>BASEF[k]||optFields().find(o=>o.k===k);
 
-/* First start: every field empty, so nothing wrong is printed by default (v1.35) */
+/* First start: every field empty, so nothing wrong is printed by default (v1.39) */
 const SAMPLE={product:'',form:'',format:'',size:'',weight:'',lot:'',prod:'',exp:'',expA:true,mfr:'',country:'',order:'',temp:'-18',btype:''};
 if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  try{const c=LS.get('lg.chips.mfr',[]).filter(x=>x!==OLD);LS.set('lg.chips.mfr',c);const st=LS.get('lg.state',null);if(st&&st.mfr===OLD){st.mfr=NEW;LS.set('lg.state',st)}
@@ -13367,9 +13391,12 @@ const PRINTERS=[
 ];
 const PFLAT=Object.fromEntries(PRINTERS.flatMap(g=>g.items.map(i=>[i[0],{id:i[0],name:i[1],w:i[2],l:i[3],zpl:!!i[4]}])));
 const Oold=LS.get('lg.out',{});
-const O=Object.assign({bper:'2',ui:'basic',serPrefix:'DN',keep:['country','temp','mfr','product','form','format','weight','order'],keepV:2,autoclear:true,shelf:18,tempDef:'-18',bcopies:1,lm:'carton',out:Oold.mode||'paper',paper:'A4',porient:'p',per:'8',cols:2,rows:4,margin:10,gap:4,copies:Oold.copies||8,printer:'z4x6',cw:100,cl:150,dpi:'203',ecc:'M',upper:true,lorient:'auto',what:'bundle'},Oold);
+const O=Object.assign({bper:'2',ui:'basic',serPrefix:'DN',keep:['country','temp','mfr'],keepV:3,autoclear:true,shelf:18,tempDef:'-18',bcopies:1,lm:'carton',out:Oold.mode||'paper',paper:'A4',porient:'p',per:'8',cols:2,rows:4,margin:10,gap:4,copies:Oold.copies||8,printer:'z4x6',cw:100,cl:150,dpi:'203',ecc:'M',upper:true,lorient:'auto',what:'bundle'},Oold);
 delete O.mode;O.serOn=false;
 if(!O.keepV){O.keep=(O.keep||[]).filter(k=>k!=='size');if(!O.keep.includes('order'))O.keep.push('order');O.keepV=2}
+/* Saved products now hold only the fields that change often. People who already have saved products keep them working:
+   the fields their products used to fill become "changes often" (applied once). */
+if(O.keepV<3){const sk=Array.isArray(OPTS.specKeys)?OPTS.specKeys:['product','form','format','weight','mfr','order'];if(SPECS.length)O.keep=(O.keep||[]).filter(k=>!sk.includes(k));O.keepV=3}
 let VIEW=0;
 
 const persist=()=>{scheduleSync();LS.set('lg.state',S);LS.set('lg.bundle',B);LS.set('lg.specs',SPECS);LS.set('lg.plan',PLAN);LS.set('lg.map2',MAPO);LS.set('lg.out',O);LS.set('lg.opts',OPTS)};
@@ -13429,7 +13456,7 @@ function pickDD(i){const o=DD.items[i];if(!o)return;const k=DD.k,f=FDEF(k);let v
  if(o.add!=null){v=o.add.trim();if(f.num){v=numFmt(v);if(!v){toast('Enter a number');return}}const hd=getHidden(k);if(hd.includes(v))setHidden(k,hd.filter(x=>x!==v));if(!isListed(k,v)){const c=getChips(k);c.push(v);setChips(k,c)}toast(`Added “${v}${f.unit?' '+f.unit:''}” to the list`)}
  else v=o.none?'':o.v;
  const btn=DD.btn,bind=DD.bind;closeDD();setBind(bind,v);btn.classList.toggle('empty',!v);btn.querySelector('span').innerHTML=ddLabel(k,v);btn.classList.remove('bad');afterBind(bind);focusNext(btn)}
-function delDD(i){const o=DD.items[i];if(!o||o.none||o.add!=null||isLockedChoice(DD.k,o.v))return;const k=DD.k,f=FDEF(k),v=o.v,same=c=>sameV(k,c,v);
+function delDD(i){if(O.lm==='setup')setTimeout(renderSetup,0);const o=DD.items[i];if(!o||o.none||o.add!=null||isLockedChoice(DD.k,o.v))return;const k=DD.k,f=FDEF(k),v=o.v,same=c=>sameV(k,c,v);
  setChips(k,getChips(k).filter(c=>!same(c)));const pm=(f.presets||[]).map(String).filter(same);if(pm.length)setHidden(k,[...getHidden(k),...pm]);
  if(sameV(k,getBind(DD.bind),v)){setBind(DD.bind,'');DD.btn.classList.add('empty');DD.btn.querySelector('span').innerHTML=ddLabel(k,'');afterBind(DD.bind)}
  toast(`Removed “${v}${f.unit?' '+f.unit:''}” from the list`);renderDDList();ddp.querySelector('.ddq').focus()}
@@ -13438,7 +13465,7 @@ function linkPack(changed){if(!OPTS.packOn||!['carton','ilist'].includes(O.lm))r
  if(changed==='weight'){const w=+numFmt(S.weight);if(w){S.innerw=numFmt(w/q);rerenderField('innerw')}}
  else{const iw=+numFmt(S.innerw);if(iw){S.weight=numFmt(q*iw);rerenderField('weight')}else if(changed==='innerq'&&+numFmt(S.weight)){S.innerw=numFmt(+numFmt(S.weight)/q);rerenderField('innerw')}}
  const n=form.querySelector('[data-f="weight"] .flh em.lnk');}
-function afterBind(b){const [t,a,f]=b.split(':');if(t==='S'&&['weight','innerw'].includes(a))linkPack(a);
+function afterBind(b){if(O.lm==='setup')setTimeout(renderSetup,0);const [t,a,f]=b.split(':');if(t==='S'&&['weight','innerw'].includes(a))linkPack(a);
  if(t==='S'&&a==='weight'&&O.lm!=='carton'){if(O.lm==='bundle')renderForm();else renderPlan()}
  if(t==='S'&&a==='btype'&&O.lm==='list')renderPlan();
  if(t==='newp')return;
@@ -13483,7 +13510,7 @@ const PINSVG='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"
 const isKept=k=>(O.keep||[]).includes(k);
 const legendHTML=()=>`<div class="flegend" data-notr><span title="${esc(trText('Click to keep this value for the next label'))}"><i class="lg-pin">${PINSVG}</i>${esc(trText('keep'))}</span><span title="${esc(trText('Kept for the next label — click to stop keeping'))}"><i class="lg-pin on">${PINSVG}</i>${esc(trText('kept'))}</span><span title="${esc(trText('Required — fill in this field'))}"><i class="lg-r">!</i>${esc(trText('REQUIRED'))}</span><span title="${esc(trText('Empty — this field will print blank'))}"><i class="lg-o">–</i>${esc(trText('EMPTY'))}</span></div>`;
 const pinBtn=k=>`<button type="button" class="pin${isKept(k)?' on':''}" data-pin="${k}" tabindex="-1" aria-pressed="${isKept(k)}" title="${isKept(k)?'Kept for the next label — click to stop keeping':'Click to keep this value for the next label'}" aria-label="${isKept(k)?'Kept for the next label — click to stop keeping':'Click to keep this value for the next label'}">${PINSVG}</button>`;
-const BH={format:'BQF = Block Quick Frozen (frozen in blocks) · IQF = Individually Quick Frozen (pieces frozen separately).',form:'WR = whole round · HG = headed & gutted · HGT = headed, gutted & tail off.',lot:'The lot code written by the producer on the carton.',size:'Fish count, e.g. 10-15ppk (pieces per kg).',prod:'Production / freezing date on the carton.',btype:'What the bundle is: pallet, slip sheet, tote or packet.',product:'',weight:'Net weight of one carton.',mfr:'Who produced the fish.',order:'Purchase order number.',country:'Country where the fish was produced.',temp:'Storage temperature printed on the label.'};
+const BH={format:'BQF = Block Quick Frozen (frozen in blocks) · IQF = Individually Quick Frozen (pieces frozen separately).',form:'WR = whole round · HG = headed & gutted · HGT = headed, gutted & tail off.',lot:'The lot code written by the producer on the carton.',size:'Fish count, e.g. 10-15ppk (pieces per kg).',prod:'Production / freezing date on the carton.',btype:'What the bundle is: pallet, slip sheet, tote or packet.',product:'',weight:'Net weight of 1 labelled individual unit.',mfr:'Who produced the fish.',order:'Purchase order number.',country:'Country where the fish was produced.',temp:'Storage temperature printed on the label.'};
 const bhint=k=>BH[k]?`<p class="fhint basic-only">${esc(BH[k])}</p>`:'';
 function fld(k,note,wide){let f=FDEF(k);if(!f)return '';if(k==='weight'&&['bundle','list'].includes(O.lm))f={...f,label:'Net weight / unit'};if(OPTS.packOn&&['carton','ilist'].includes(O.lm)&&(k==='weight'||k==='innerw'))note=(note?note+' · ':'')+(k==='weight'?'= quantity × weight per unit':'= net weight ÷ quantity');return `<div class="fl${wide?' wide':''}${isKept(k)?' kept':''}" data-f="${k}"><div class="flh"><label for="in-${k}">${esc(f.label)}${f.unit?` <em>${esc(f.unit)}</em>`:''}${note?` <em>${note}</em>`:''}${f.group?' <em>optional</em>':''}</label>${pinBtn(k)}</div>${ctl(k)}${bhint(k)}</div>`}
 function expField(){if(!expOn())return '';const man=S.expA===false;return `<div class="fl${isKept('exp')?' kept':''}" data-f="exp"><div class="flh"><label for="in-exp">Expiry date <em id="expNote">${man?'by hand':'auto +'+(+O.shelf||18)+' mo'}</em></label>${pinBtn('exp')}</div><div class="ctl"><input type="date" id="in-exp" data-in="exp" value="${esc(S.exp||'')}"><button type="button" class="xbtn" data-expauto="1" tabindex="-1" title="Back to production + ${+O.shelf||18} months" aria-label="Reset expiry to automatic"${man?'':' disabled'}>↺</button></div></div>`}
@@ -13617,9 +13644,9 @@ function addChoice(k){const f=FDEF(k);const i=form.querySelector(`[data-newin="$
  const hd=getHidden(k);if(hd.includes(v))setHidden(k,hd.filter(x=>x!==v));const c=getChips(k);if(!isListed(k,v)&&!c.includes(v)){c.push(v);setChips(k,c)}
  S[k]=v;rerenderField(k);update();const s=$('#in-'+k);if(s){s.focus()}toast(`Added “${v}${f.unit?' '+f.unit:''}”`)}
 function remember(k){const v=String(S[k]||'').trim();if(!v)return;const c=getChips(k);if(!c.includes(v)){c.push(v);setChips(k,c);const dl=$('#dl-'+k);if(dl)dl.innerHTML=c.map(x=>`<option value="${esc(x)}">`).join('');const b=form.querySelector(`[data-delchoice="${k}"]`);if(b)b.disabled=false}}
-function addOpt(){const n=($('#newOpt').value||'').trim();if(!n)return;
+function addOpt(nId,gId){const ni=$(nId||'#newOpt'),n=(ni.value||'').trim();if(!n)return;ni.value='';
  const used=new Set(optFields().map(o=>o.di).concat(DEFMAP.map(m=>m.di)));let z=21;while(used.has(z+'Z'))z++;
- const k='c'+uid();OPTS.custom.push({k,label:n,group:$('#newOptG').value,di:z+'Z',custom:true});OPTS.on[k]=true;OPTS.open=true;renderForm();update();toast(`Added “${n}” (${z}Z)`)}
+ const k='c'+uid();OPTS.custom.push({k,label:n,group:$(gId||'#newOptG').value,di:z+'Z',custom:true});OPTS.on[k]=true;OPTS.open=true;renderForm();update();toast(`Added “${n}” (${z}Z)`)}
 const REQ=['product','weight','lot','prod','country'];
 function fieldVal(k){if(k==='bTot')return B.total;if(k==='bCont')return B.container;if(k==='country')return CBY[S.country]?S.country:'';if(k==='prod'||k==='exp')return isDate(S[k])?S[k]:'';return String(S[k]??'').trim()}
 const MB_R='Required — fill in this field',MB_O='Empty — this field will print blank';
@@ -13659,7 +13686,10 @@ function specState(){const s=SPECS.find(x=>x.id===S._spec);const st=$('#specStat
  if(!s){st.textContent=SPECS.length?`${SPECS.length} saved`:'No saved products yet';st.className='mute adv-only';return}
  const cur=specOf();const diff=Object.keys(cur).some(k=>String(s.f[k]??'')!==String(cur[k]??''));
  st.textContent=diff?'Edited — click Update to keep the changes':'Matches the form';st.className=(diff?'warn':'mute')+' adv-only'}
-specSel.addEventListener('change',()=>{if(O.ui==='basic')setTimeout(()=>{const l=$('#in-lot')||$('#bNum');if(l)l.focus()},60);const s=SPECS.find(x=>x.id===specSel.value);S._spec=specSel.value;if(s){Object.assign(S,specApply(s.f));renderForm();toast(`Loaded “${s.name}”`)}update()});
+specSel.addEventListener('change',()=>{if(O.ui==='basic')setTimeout(()=>{const l=$('#in-lot')||$('#bNum');if(l)l.focus()},60);const s=SPECS.find(x=>x.id===specSel.value);S._spec=specSel.value;if(s){const old={...S},nf=specApply(s.f);Object.assign(S,nf);
+ /* bundle label: product fields that change often sit in each lot card — fill them in the lots that were empty or showed the previous product */
+ if(O.lm==='bundle'){const lk=lotKeys();for(const l of B.lots)for(const k of Object.keys(nf))if(lk.includes(k)&&(!String(l[k]??'').trim()||sameV(k,l[k],old[k])))l[k]=nf[k]}
+ renderForm();toast(`Loaded “${s.name}”`)}update()});
 $('#specNew').onclick=()=>{$('#specNameBox').hidden=false;const i=$('#specName');i.value=specName(S);i.focus();i.select()};
 $('#specCancel').onclick=()=>{$('#specNameBox').hidden=true};
 function saveSpec(){const name=($('#specName').value||'').trim()||specName(S);if(!name)return;
@@ -13680,13 +13710,13 @@ function renderProducts(){
   <div class="pcg">${cols.map(k=>`<div class="fl"><label for="sp-${s.id}-${k}">${esc(FDEF(k).label)}${FDEF(k).unit?' <em>'+esc(FDEF(k).unit)+'</em>':''}</label>${ddHTML(k,s.f[k]??'','spec:'+s.id+':'+k,'sp-'+s.id+'-'+k)}</div>`).join('')}</div></div>`).join('');
 }
 let NEWP={};
-function renderChooser(){const ks=specKeys();$('#specChooserSum').textContent='('+ks.map(k=>FDEF(k)?.label||k).join(', ')+')';$('#specKeysBox').innerHTML=SPEC_CANDS().map(k=>`<label class="ck"><input type="checkbox" data-sk="${k}" ${ks.includes(k)?'checked':''} ${k==='product'?'disabled':''}> ${esc(FDEF(k)?.label||k)}${FDEF(k)?.group?' <span class="mute">optional</span>':''}</label>`).join('')}
-$('#specKeysBox').addEventListener('change',e=>{const k=e.target.dataset.sk;if(!k)return;let ks=specKeys();ks=e.target.checked?[...ks,k]:ks.filter(x=>x!==k);OPTS.specKeys=ks;persist();renderProducts();renderSpecs()});
+function renderChooser(){const e=$('#specChooserSum');if(e)e.textContent=specKeys().map(k=>tr1(FDEF(k)?.label||k)).join(', ')}
 function renderNewP(){renderChooser();const cols=SPEC_COLS();$('#npFields').innerHTML=cols.map(k=>`<div class="fl"><label for="np-${k}">${esc(FDEF(k).label)}${FDEF(k).unit?' <em>'+esc(FDEF(k).unit)+'</em>':''}${['product','weight'].includes(k)?' <em class="req">required</em>':''}</label>${ddHTML(k,NEWP[k]??'','newp:x:'+k,'np-'+k)}</div>`).join('');$('#npName').placeholder=specName(NEWP)||'Name (filled in automatically if left blank)'}
-$('#npSave').onclick=()=>{if(!String(NEWP.product||'').trim()||!numFmt(NEWP.weight)){toast('Choose at least the product name and the net weight');return}
- const f={};for(const k of SPEC_COLS())f[k]=NEWP[k]??'';const name=($('#npName').value||'').trim()||specName(f);
- if(SPECS.some(s=>s.name.toLowerCase()===name.toLowerCase())){toast(`“${name}” already exists — give it another name`);return}
- const s={id:uid(),name,f};SPECS.unshift(s);NEWP={};$('#npName').value='';persist();renderSpecs();renderProducts();renderPlan();toast(`Saved “${name}”`)};
+function saveNewP(nameEl){if(!String(NEWP.product||'').trim()||!numFmt(NEWP.weight)){toast('Choose at least the product name and the net weight');return false}
+ const f={};for(const k of SPEC_COLS())f[k]=NEWP[k]??'';const name=(nameEl.value||'').trim()||specName(f);
+ if(SPECS.some(s=>s.name.toLowerCase()===name.toLowerCase())){toast(`“${name}” already exists — give it another name`);return false}
+ const s={id:uid(),name,f};SPECS.unshift(s);NEWP={};nameEl.value='';persist();renderSpecs();renderProducts();renderPlan();toast(`Saved “${name}”`);return true}
+$('#npSave').onclick=()=>saveNewP($('#npName'));
 $('#npReset').onclick=()=>{NEWP={};$('#npName').value='';renderNewP()};
 $('#prodList').addEventListener('input',e=>{const t=e.target;if(t.dataset.spn){const s=SPECS.find(x=>x.id===t.dataset.spn);if(s){s.name=t.value;persist();renderSpecs();renderPlan()}}});
 $('#prodList').addEventListener('click',e=>{const t=e.target;
@@ -14003,16 +14033,19 @@ for(const [k,id] of bind){const el=document.getElementById(id);el.value=O[k];el.
 const cpEl=$('#o-copies');cpEl.addEventListener('input',()=>{O[O.lm==='carton'?'copies':'bcopies']=cpEl.value;VIEW=0;update()});
 $('#o-upper').checked=!!O.upper;$('#o-upper').onchange=e=>{O.upper=e.target.checked;QRC.clear();update()};
 document.querySelectorAll('#outTabs button').forEach(b=>b.onclick=()=>{O.out=b.dataset.out;VIEW=0;syncOut();update()});
-document.querySelectorAll('#lmTabs button').forEach(b=>b.onclick=()=>{if(b.dataset.lm==='products'&&O.lm!=='products')O.lastLm=O.lm;O.lm=b.dataset.lm;VIEW=0;syncOut();if(O.lm==='products'){renderProducts();persist();return}if(O.lm==='scan'){renderScans();persist();setTimeout(()=>$('#scanText').focus(),50);return}if(O.lm==='hist'){renderHist();persist();return}renderForm();renderPlan();renderIlist();update()});
-document.querySelectorAll('[data-ui]').forEach(b=>b.onclick=()=>{O.ui=b.dataset.ui;if(O.ui==='basic'&&!['carton','bundle'].includes(O.lm))O.lm='carton';if(O.ui==='basic'&&O.per==='custom')O.per='8';VIEW=0;syncOut();renderSpecs();renderForm();renderPlan();renderIlist();update();persist()});
+document.querySelectorAll('#lmTabs button').forEach(b=>b.onclick=()=>{if(b.dataset.lm==='products'&&O.lm!=='products')O.lastLm=O.lm;O.lm=b.dataset.lm;VIEW=0;syncOut();if(O.lm==='products'){renderProducts();persist();return}if(O.lm==='scan'){renderScans();persist();setTimeout(()=>$('#scanText').focus(),50);return}if(O.lm==='hist'){renderHist();persist();return}if(O.lm==='setup'){renderSetup();persist();return}renderForm();renderPlan();renderIlist();update()});
+document.querySelectorAll('[data-ui]').forEach(b=>b.onclick=()=>{O.ui=b.dataset.ui;if(O.ui==='basic'&&!['carton','bundle','setup'].includes(O.lm))O.lm='carton';if(O.ui==='basic'&&O.per==='custom')O.per='8';VIEW=0;syncOut();renderSpecs();renderForm();renderPlan();renderIlist();update();persist()});
 document.querySelectorAll('.bcard').forEach(b=>b.onclick=()=>{O.lm=b.dataset.lm;VIEW=0;syncOut();renderForm();update();persist()});
-const LMH={ilist:'Build a list of individual labels — different products, lots and copies — and export them all in one file.',scan:'Check printed labels: photo, handheld scanner or pasted text. Each QR code is decoded and checked.',hist:'Every exported PDF or ZPL is recorded here. Reprint gives identical labels, serial numbers included.',products:'Create, edit, duplicate and delete the products used by every label page.',carton:'One label per carton or unit. Press Enter to jump to the next field.',bundle:'Pallet, slip sheet or tote label. A bundle with several lots gets one label per lot, all with the same bundle #. Bundle #, units and weight can be left blank and written by hand.',list:'Plan several containers of bundles, each with its lots and products, and print all the labels at once. Bundle numbers restart in each container.'};
+const LMH={setup:'Set up lists, kept fields, extra fields, products and label formats once.',ilist:'Build a list of individual labels — different products, lots and copies — and export them all in one file.',scan:'Check printed labels: photo, handheld scanner or pasted text. Each QR code is decoded and checked.',hist:'Every exported PDF or ZPL is recorded here. Reprint gives identical labels, serial numbers included.',products:'Create, edit, duplicate and delete the products used by every label page.',carton:'One label per carton or unit. Press Enter to jump to the next field.',bundle:'Pallet, slip sheet or tote label. A bundle with several lots gets one label per lot, all with the same bundle #. Bundle #, units and weight can be left blank and written by hand.',list:'Plan several containers of bundles, each with its lots and products, and print all the labels at once. Bundle numbers restart in each container.'};
 function syncOut(){
+ applyFmt();
  document.body.classList.toggle('basic',O.ui==='basic');document.querySelectorAll('[data-ui]').forEach(b=>{const on=b.dataset.ui===O.ui;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  document.querySelectorAll('.bcard').forEach(b=>{const on=b.dataset.lm===O.lm;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
  document.querySelectorAll('#outTabs button').forEach(b=>{const on=b.dataset.out===O.out;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ {const sb=$('#setupBtn');if(sb)sb.classList.toggle('on',O.lm==='setup')}
+ document.body.classList.toggle('insetup',O.lm==='setup');
  document.querySelectorAll('#lmTabs button').forEach(b=>{const on=b.dataset.lm===O.lm;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
- $('#lmHint').textContent=LMH[O.lm]||'';const pm=['products','scan','hist'].includes(O.lm);$('main').hidden=pm;$('#prodBar').hidden=pm;$('#prodPanel').hidden=O.lm!=='products';$('#scanPanel').hidden=O.lm!=='scan';$('#histPanel').hidden=O.lm!=='hist';$('#ilistPanel').hidden=O.lm!=='ilist';$('#nextLbl').hidden=O.lm==='list';$('#sampleNote').hidden=O.lm==='list';$('#planPanel').hidden=O.lm!=='list';
+ $('#lmHint').textContent=LMH[O.lm]||'';const pm=['products','scan','hist','setup'].includes(O.lm);$('#setupPanel').hidden=O.lm!=='setup';$('main').hidden=pm;$('#prodBar').hidden=pm;$('#prodPanel').hidden=O.lm!=='products';$('#scanPanel').hidden=O.lm!=='scan';$('#histPanel').hidden=O.lm!=='hist';$('#ilistPanel').hidden=O.lm!=='ilist';$('#nextLbl').hidden=O.lm==='list';$('#sampleNote').hidden=O.lm==='list';$('#planPanel').hidden=O.lm!=='list';
  $('#outPaper').hidden=O.out!=='paper';$('#outPrinter').hidden=O.out!=='printer';
  $('#o-per').value=O[perK()];$('#w-cols').hidden=$('#w-rows').hidden=O[perK()]!=='custom';
  const p=PFLAT[O.printer]||PFLAT.z4x6;$('#w-cw').hidden=$('#w-cl').hidden=p.id!=='custom';$('#w-dpi').hidden=!p.zpl;
@@ -14164,7 +14197,7 @@ let HIST=LS.get('lg.hist',[]);
 const NAMES={};
 async function resolveNames(ids){if(!USERX)return;const need=[...new Set(ids)].filter(x=>x&&!(x in NAMES));if(!need.length)return;try{const ps=await USERX.profiles(need);for(const id of need)NAMES[id]=(ps&&ps[id]&&ps[id].name)||'Someone'}catch(e){}}
 const whoName=id=>id?(NAMES[id]||'…'):(O.myName||'This device');
-function compactJob(j){const keep=['product','form','format','size','weight','mfr','country','temp','order','lot','prod','exp','units','kg','bnum','bof','btype','container',...optFields().map(o=>o.k)];const d={};for(const k of keep)if(j.d[k]!=null&&j.d[k]!=='')d[k]=j.d[k];return {kind:j.kind,d,copies:j.copies,...(j.ser0!=null?{ser0:j.ser0,sy:j.sy}:{})}}
+function compactJob(j){const keep=['product','form','format','size','weight','mfr','country','temp','order','lot','prod','exp','units','kg','bnum','bof','btype','container','innerq','innert','innerw',...optFields().map(o=>o.k)];const d={};for(const k of keep)if(j.d[k]!=null&&j.d[k]!=='')d[k]=j.d[k];return {kind:j.kind,d,copies:j.copies,...(j.ser0!=null?{ser0:j.ser0,sy:j.sy}:{})}}
 async function logHistory(stored,act,reprintOf){
  const total=stored.reduce((a,j)=>a+j.copies,0);
  const sj=stored.filter(j=>j.ser0!=null);const serFrom=sj.length?fmtSerial(sj[0].ser0,sj[0].sy):'';const last=sj[sj.length-1];const serTo=sj.length?fmtSerial(last.ser0+last.copies-1,last.sy):'';
@@ -14179,17 +14212,64 @@ function renderHist(){
  const rows=HIST.filter(e=>!q||[e.lots,e.orders,e.products,e.containers,e.serFrom,e.serTo].flat().join(' ').toLowerCase().includes(q)||inSerialRange(e,q));
  resolveNames(rows.map(e=>e.by)).then(()=>{for(const el of document.querySelectorAll('[data-who]'))el.textContent=whoName(el.dataset.who)});
  const MODE={carton:'Individual label',ilist:'Individual list',bundle:'Individual bundle',list:'Bundle list'};
- $('#histList').innerHTML=rows.length?`<div class="scroll"><table class="ht"><thead><tr><th>Date</th><th>By</th><th>What</th><th style="text-align:right">Labels</th><th>Lots · orders</th><th>Serial numbers</th><th></th></tr></thead><tbody>${rows.map(e=>{const d=new Date(e.at);return `<tr>
+ $('#histList').innerHTML=rows.length?`<div class="scroll"><table class="ht"><thead><tr><th>Date</th><th>By</th><th>What</th><th style="text-align:right">Labels</th><th>Lots · orders</th><th></th></tr></thead><tbody>${rows.map(e=>{const d=new Date(e.at);return `<tr>
   <td style="white-space:nowrap">${esc(d.toLocaleDateString('en-GB'))} <span class="mute">${esc(d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}))}</span></td>
   <td data-who="${esc(e.by)}">${esc(whoName(e.by))}</td>
   <td>${esc(MODE[e.mode]||e.mode)} · ${esc(e.out)}${e.reprintOf?' <span class="tag">reprint</span>':''}<div class="mute small">${esc((e.products||[]).join(', '))}</div></td>
   <td style="text-align:right">${thou(e.total)}</td>
   <td>${esc((e.lots||[]).slice(0,6).join(', '))}${(e.lots||[]).length>6?' …':''}<div class="mute small">${esc((e.orders||[]).join(', '))}${(e.containers||[]).length?' · '+esc(e.containers.join(', ')):''}</div></td>
-  <td style="white-space:nowrap">${e.serFrom?esc(e.serFrom)+(e.serTo!==e.serFrom?' → '+esc(e.serTo):''):'<span class="mute">—</span>'}</td>
-  <td style="white-space:nowrap">${e.jobs?`<button type="button" class="btn sm ghost" data-rp="${e.id}" data-fmt="pdf">Reprint PDF</button>${(PFLAT[O.printer]||{}).zpl&&O.out==='printer'?` <button type="button" class="btn sm ghost" data-rp="${e.id}" data-fmt="zpl">ZPL</button>`:''}`:'<span class="mute small">too large to reprint</span>'}</td></tr>`}).join('')}</tbody></table></div>`:`<p class="hint">${HIST.length?'Nothing matches the search.':'Nothing printed yet. Every PDF or ZPL you export is recorded here.'}</p>`;
+  <td style="white-space:nowrap">${e.jobs&&MODE[e.mode]?`<button type="button" class="btn sm" data-jump="${e.id}" title="Load these labels in ${esc(MODE[e.mode])} to check, change or print them again">↪ Jump to</button> `:''}${e.jobs?`<button type="button" class="btn sm ghost" data-rp="${e.id}" data-fmt="pdf">Reprint PDF</button>${(PFLAT[O.printer]||{}).zpl&&O.out==='printer'?` <button type="button" class="btn sm ghost" data-rp="${e.id}" data-fmt="zpl">ZPL</button>`:''}`:'<span class="mute small">too large to reprint</span>'}</td></tr>`}).join('')}</tbody></table></div>`:`<p class="hint">${HIST.length?'Nothing matches the search.':'Nothing printed yet. Every PDF or ZPL you export is recorded here.'}</p>`;
  $('#histSum').textContent=`${HIST.length} export${HIST.length===1?'':'s'}${DBX?' · shared with your team':' · on this device'}`;
 }
 function inSerialRange(e,q){const n=serNum(q);if(!e.jobs||isNaN(n))return false;return e.jobs.some(j=>j.ser0!=null&&n>=j.ser0&&n<j.ser0+j.copies)}
+
+/* ---------- History → Jump to: load what was printed back into its module ---------- */
+const JSKIP=new Set(['lot','prod','exp','units','kg','bnum','bof','container','size','serial','innerq','innert','innerw','btype']);
+function jSame(a,b){return String(a??'').trim().toUpperCase()===String(b??'').trim().toUpperCase()}
+function jMatchSpec(d){const ks=specKeys();return SPECS.find(s=>{const c=ks.filter(k=>k in s.f);return c.length&&c.every(k=>jSame(s.f[k],d[k]))})}
+function jProd(d){const f={};for(const k of specKeys())f[k]=d[k]??'';return f}
+function jSetShared(d){ // every field that is not lot-specific, exactly as printed (empty when it was not printed)
+ const all=new Set([...Object.keys(BASEF),...optFields().map(o=>o.k)]);
+ for(const k of all){if(JSKIP.has(k))continue;S[k]=d[k]??''}
+ for(const o of optFields())if(String(d[o.k]??'').trim())OPTS.on[o.k]=true}
+function jJump(h){
+ const J=h.jobs||[];if(!J.length){toast(trText('These labels are too large to be loaded again'));return}
+ const mode=h.mode,first=J[0].d;
+ if(J.some(j=>String(j.d.exp||'').trim())){OPTS.on.exp=true}
+ if(J.some(j=>String(j.d.temp||'').trim())){OPTS.on.temp=true}
+ const expA=d=>!d.exp||d.exp===autoExp(d.prod);
+ if(mode==='carton'){const d=first;jSetShared(d);Object.assign(S,{lot:d.lot||'',size:d.size||'',prod:d.prod||'',exp:d.exp||'',expA:expA(d),innerq:d.innerq||'',innert:d.innert||'',innerw:d.innerw||''});
+  if(d.innerq)OPTS.packOn=true;O.copies=J[0].copies||1}
+ else if(mode==='ilist'){jSetShared(first);
+  ILIST=J.map(j=>{const d=j.d,m=jMatchSpec(d);return {id:uid(),pid:m?m.id:'',f:m?null:jProd(d),lot:d.lot||'',size:d.size||'',prod:d.prod||'',exp:d.exp||'',expA:expA(d),copies:String(j.copies||1),pack:d.innerq?{innerq:d.innerq,innert:d.innert||'',innerw:d.innerw||''}:null}});
+  if(J.some(j=>j.d.innerq))OPTS.packOn=true;LS.set('lg.ilist',ILIST)}
+ else if(mode==='bundle'){const bj=J.filter(j=>j.kind==='bundle');const L=bj.length?bj:J;const d=L[0].d;jSetShared(d);
+  S.btype=d.btype||'';B.num=d.bnum||'';B.total=d.bof||'';B.container=d.container||'';O.bcopies=L[0].copies||1;
+  B.lots=L.map(j=>{const x=j.d,l={id:uid(),lot:x.lot||'',size:x.size||'',prod:x.prod||'',exp:x.exp||'',expA:expA(x),units:x.units||'',kg:x.kg||''};for(const k of lotKeys())if(!(k in l))l[k]=x[k]??'';return l})}
+ else if(mode==='list'){const bj=J.filter(j=>j.kind==='bundle'),cj=J.filter(j=>j.kind==='carton');
+  O.what=bj.length&&cj.length?'both':bj.length?'bundle':'carton';
+  const src=bj.length?bj.map(j=>({d:j.d,units:j.d.units||''})):cj.map(j=>({d:j.d,units:String(j.copies||'')}));
+  if(bj.length)O.bcopies=bj[0].copies||1;
+  jSetShared(src[0].d);
+  // products: a saved product when one matches; otherwise the form's product (one product) or new saved products (several)
+  const un=[];for(const s of src){if(!jMatchSpec(s.d)&&!un.some(u=>specKeys().every(k=>jSame(u[k],s.d[k]))))un.push(jProd(s.d))}
+  let added=0;if(un.length>1){for(const f of un){SPECS.push({id:uid(),name:[desc(f),f.weight?f.weight+' kg':'',f.order?'order '+f.order:''].filter(Boolean).join(' · ')+' (from history)',f});added++}LS.set('lg.specs',SPECS)}
+  const plan={containers:[]};
+  for(const s of src){const d=s.d,ref=d.container||'';let C=plan.containers.find(c=>c.ref===ref);if(!C){C={id:uid(),ref,bundles:[]};plan.containers.push(C)}
+   const num=d.bnum||String(C.bundles.length+1);let Bd=C.bundles.find(b=>b.num===num);if(!Bd){Bd={id:uid(),num,type:d.btype||S.btype||'Pallet',lines:[]};C.bundles.push(Bd)}
+   const m=jMatchSpec(d);if(Bd.lines.some(l=>l.lot===(d.lot||'')&&l.prod===(d.prod||'')&&l.pid===(m?m.id:'')))continue;
+   Bd.lines.push({id:uid(),pid:m?m.id:'',lot:d.lot||'',size:d.size||'',prod:d.prod||'',exp:d.exp||'',expA:expA(d),units:s.units,kg:d.kg||''})}
+  PLAN=plan;LS.set('lg.plan',PLAN);if(added){renderSpecs();renderProducts();toast(trMsg(T=>added+' '+T('products added to Saved products')))}}
+ else return;
+ LS.set('lg.opts',OPTS);
+ const tab=document.querySelector(`#lmTabs [data-lm="${mode}"]`);renderForm();renderPlan();renderIlist();if(tab)tab.click();else{O.lm=mode;syncOut();update()}
+ persist();window.scrollTo({top:0,behavior:'smooth'});
+ toast(trMsg(T=>T('Loaded the labels printed on')+' '+new Date(h.at).toLocaleDateString('en-GB')+' — '+T('check them, then print')))}
+$('#histList').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const h=HIST.find(x=>x.id===b.dataset.jump);if(!h)return;
+ const MODE={carton:'Individual label',ilist:'Individual list',bundle:'Individual bundle',list:'Bundle list'};
+ if(!confirm(trMsg(T=>T('Replace what is in')+' '+T(MODE[h.mode]||h.mode)+' '+T('with the labels printed on')+' '+new Date(h.at).toLocaleDateString('en-GB')+'?','\n\n')))return;
+ jJump(h)});
+
 $('#hq').addEventListener('input',()=>renderHist());
 $('#histList').addEventListener('click',async e=>{const b=e.target.closest('[data-rp]');if(!b)return;const h=HIST.find(x=>x.id===b.dataset.rp);if(!h||!h.jobs)return;
  const exp=expandStored(h.jobs);try{toast('Building…');await sleep(30);
@@ -14465,6 +14545,66 @@ const countryIn=(code,lang)=>{try{return new Intl.DisplayNames([lang],{type:'reg
 
 /* app interface text */
 const UIT={
+"1 · Choices, and what stays the same":["1 · Choix, et ce qui ne change pas", "1 · Opciones, y lo que no cambia", "1 · الخيارات وما يبقى ثابتاً", "1 · 선택지와 바뀌지 않는 항목", "1 · 選択肢と変わらない項目", "1 · 选项及保持不变的内容", "1 · Варианты и то, что не меняется", "1 · Opções, e o que não muda", "1 · Keuzes, en wat gelijk blijft"],
+"More fields (exporter, expiry date, storage temperature, plant approval, several units in one package…) can be added in step 4, at the bottom.":["D'autres champs (exportateur, date d'expiration, température de stockage, agrément de l'usine, plusieurs unités par colis…) peuvent être ajoutés à l'étape 4, en bas.", "Se pueden agregar más campos (exportador, fecha de vencimiento, temperatura de almacenamiento, aprobación de planta, varias unidades por paquete…) en el paso 4, abajo.", "يمكن إضافة حقول أخرى (المصدِّر، تاريخ الانتهاء، حرارة التخزين، اعتماد المصنع، عدة وحدات في العبوة…) في الخطوة 4 في الأسفل.", "더 많은 항목(수출자·유통기한·보관 온도·공장 승인·한 포장에 여러 단위 등)은 맨 아래 4단계에서 추가할 수 있습니다.", "その他の項目（輸出者・賞味期限・保管温度・工場認定・1包装に複数単位など）は、一番下の手順4で追加できます。", "更多字段（出口商、有效期、储存温度、工厂批准号、一个包装含多个单位…）可在底部第 4 步添加。", "Другие поля (экспортёр, срок годности, температура хранения, одобрение предприятия, несколько единиц в упаковке…) добавляются в шаге 4, внизу.", "Mais campos (exportador, data de validade, temperatura de armazenamento, aprovação da planta, várias unidades por embalagem…) podem ser adicionados no passo 4, no final.", "Meer velden (exporteur, houdbaarheidsdatum, bewaartemperatuur, erkenningsnummer, meerdere eenheden per verpakking…) voegt u toe in stap 4, onderaan."],
+"2 · Your common products":["2 · Vos produits courants", "2 · Sus productos habituales", "2 · منتجاتك المعتادة", "2 · 자주 쓰는 제품", "2 · よく使う製品", "2 · 常用产品", "2 · Ваши частые продукты", "2 · Seus produtos habituais", "2 · Uw vaste producten"],
+"3 · Preferred label format":["3 · Format d'étiquette préféré", "3 · Formato de etiqueta preferido", "3 · تنسيق الملصق المفضّل", "3 · 선호 라벨 형식", "3 · 好みのラベル形式", "3 · 首选标签格式", "3 · Предпочитаемый формат этикетки", "3 · Formato de etiqueta preferido", "3 · Voorkeurslabelformaat"],
+"4 · Additional fields":["4 · Champs supplémentaires", "4 · Campos adicionales", "4 · حقول إضافية", "4 · 추가 항목", "4 · 追加項目", "4 · 附加字段", "4 · Дополнительные поля", "4 · Campos adicionais", "4 · Extra velden"],
+"Add fields to the label and the QR code, in addition to the standard ones. Added fields appear in step 1, where you can list their choices.":["Ajoutez des champs à l'étiquette et au QR code, en plus des champs standard. Les champs ajoutés apparaissent à l'étape 1, où vous pouvez lister leurs choix.", "Agregue campos a la etiqueta y al código QR, además de los estándar. Los campos agregados aparecen en el paso 1, donde puede enumerar sus opciones.", "أضف حقولاً إلى الملصق ورمز QR إضافةً إلى الحقول القياسية. تظهر الحقول المضافة في الخطوة 1 حيث يمكنك إدراج خياراتها.", "기본 항목 외에 라벨과 QR 코드에 항목을 추가합니다. 추가한 항목은 1단계에 나타나 선택지를 등록할 수 있습니다.", "標準項目に加えて、ラベルとQRコードに項目を追加します。追加した項目は手順1に表示され、選択肢を登録できます。", "在标准字段之外为标签和二维码添加字段。添加的字段会出现在第 1 步，可在那里列出其选项。", "Добавьте поля на этикетку и в QR-код помимо стандартных. Добавленные поля появятся в шаге 1, где можно указать их варианты.", "Adicione campos à etiqueta e ao código QR, além dos padrão. Os campos adicionados aparecem no passo 1, onde você pode listar suas opções.", "Voeg velden toe aan het label en de QR-code, naast de standaardvelden. Toegevoegde velden verschijnen in stap 1, waar u hun keuzes kunt invullen."],
+"⚙ Setup":["⚙ Configuration", "⚙ Configuración", "⚙ الإعداد", "⚙ 설정", "⚙ セットアップ", "⚙ 设置", "⚙ Настройка", "⚙ Configuração", "⚙ Instellingen"],
+"← Back to labels":["← Retour aux étiquettes", "← Volver a las etiquetas", "← العودة إلى الملصقات", "← 라벨로 돌아가기", "← ラベルに戻る", "← 返回标签", "← Назад к этикеткам", "← Voltar às etiquetas", "← Terug naar labels"],
+"1 · Fields on the label":["1 · Champs de l'étiquette", "1 · Campos de la etiqueta", "1 · حقول الملصق", "1 · 라벨 항목", "1 · ラベルの項目", "1 · 标签字段", "1 · Поля этикетки", "1 · Campos da etiqueta", "1 · Velden op het label"],
+"Choose which fields are printed on the label and in the QR code, in addition to the standard ones.":["Choisissez les champs imprimés sur l'étiquette et dans le QR code, en plus des champs standard.", "Elija qué campos se imprimen en la etiqueta y en el código QR, además de los estándar.", "اختر الحقول التي تُطبع على الملصق وفي رمز QR إضافةً إلى الحقول القياسية.", "기본 항목 외에 라벨과 QR 코드에 인쇄할 항목을 고르세요.", "標準項目に加えて、ラベルとQRコードに印刷する項目を選びます。", "选择除标准字段外要打印在标签和二维码中的字段。", "Выберите поля, которые печатаются на этикетке и в QR-коде помимо стандартных.", "Escolha quais campos são impressos na etiqueta e no código QR, além dos padrão.", "Kies welke velden op het label en in de QR-code komen, naast de standaardvelden."],
+"Several units in one package (individual labels)":["Plusieurs unités dans un colis (étiquettes individuelles)", "Varias unidades en un paquete (etiquetas individuales)", "عدة وحدات في عبوة واحدة (ملصقات فردية)", "한 포장에 여러 단위 (개별 라벨)", "1包装に複数単位（個別ラベル）", "一个包装含多个单位（单件标签）", "Несколько единиц в упаковке (индивидуальные этикетки)", "Várias unidades numa embalagem (etiquetas individuais)", "Meerdere eenheden in één verpakking (losse labels)"],
+"2 · Choices, and what stays the same":["2 · Choix, et ce qui ne change pas", "2 · Opciones, y lo que no cambia", "2 · الخيارات وما يبقى ثابتاً", "2 · 선택지와 바뀌지 않는 항목", "2 · 選択肢と変わらない項目", "2 · 选项及保持不变的内容", "2 · Варианты и то, что не меняется", "2 · Opções, e o que não muda", "2 · Keuzes, en wat gelijk blijft"],
+"Saved with each product (step 2)":["Enregistré avec chaque produit (étape 2)", "Se guarda con cada producto (paso 2)", "يُحفظ مع كل منتج (الخطوة 2)", "제품마다 저장됨 (2단계)", "製品ごとに保存（手順2）", "随每个产品保存（第 2 步）", "Сохраняется с каждым продуктом (шаг 2)", "Salvo com cada produto (passo 2)", "Opgeslagen bij elk product (stap 2)"],
+"Package contents — individual labels":["Contenu du colis — étiquettes individuelles", "Contenido del paquete — etiquetas individuales", "محتويات العبوة — ملصقات فردية", "포장 내용물 — 개별 라벨", "包装の内容 — 個別ラベル", "包装内容——单件标签", "Содержимое упаковки — индивидуальные этикетки", "Conteúdo da embalagem — etiquetas individuais", "Inhoud verpakking — losse labels"],
+"Bundle — bundle loading only":["Colis — chargement en colis uniquement", "Bulto — solo carga por bultos", "الطرد — للتحميل بالطرود فقط", "번들 — 번들 적재 전용", "バンドル — バンドル積込み専用", "货件——仅限货件装柜", "Грузоместо — только для загрузки грузоместами", "Volume — somente carregamento por volumes", "Collo — alleen bij laden per collo"],
+"Bundle labels — bundle loading only":["Étiquettes de colis — chargement en colis uniquement", "Etiquetas de bulto — solo carga por bultos", "ملصقات الطرود — للتحميل بالطرود فقط", "번들 라벨 — 번들 적재 전용", "バンドルラベル — バンドル積込み専用", "货件标签——仅限货件装柜", "Этикетки грузомест — только для загрузки грузоместами", "Etiquetas de volume — somente carregamento por volumes", "Collolabels — alleen bij laden per collo"],
+"A product combines the fields that change often:":["Un produit regroupe les champs qui changent souvent :", "Un producto agrupa los campos que cambian a menudo:", "يجمع المنتج الحقول التي تتغيّر كثيراً:", "제품은 자주 바뀌는 항목을 묶은 것입니다:", "製品はよく変わる項目の組み合わせです：", "产品由经常变化的字段组成：", "Продукт объединяет часто меняющиеся поля:", "Um produto reúne os campos que mudam com frequência:", "Een product bundelt de velden die vaak veranderen:"],
+"All product fields are always the same, so there is nothing to register. Set some fields to “Changes often” in step 1.":["Tous les champs produit sont toujours identiques : il n'y a rien à enregistrer. Passez certains champs sur « Change souvent » à l'étape 1.", "Todos los campos del producto son siempre iguales, así que no hay nada que registrar. Ponga algunos campos en «Cambia a menudo» en el paso 1.", "كل حقول المنتج ثابتة دائماً، فلا شيء يُسجَّل. اجعل بعض الحقول «يتغيّر كثيراً» في الخطوة 1.", "모든 제품 항목이 항상 같아서 등록할 것이 없습니다. 1단계에서 일부 항목을 “자주 바뀜”으로 바꾸세요.", "製品の項目がすべて常に同じなので、登録するものはありません。手順1で一部を「よく変わる」にしてください。", "所有产品字段始终相同，无需登记。请在第 1 步把部分字段设为“经常变化”。", "Все поля продукта всегда одинаковы, регистрировать нечего. В шаге 1 отметьте некоторые поля как «Часто меняется».", "Todos os campos do produto são sempre iguais, então não há nada a registrar. Marque alguns campos como «Muda com frequência» no passo 1.", "Alle productvelden zijn altijd gelijk, er valt niets te registreren. Zet in stap 1 enkele velden op ‘Verandert vaak’."],
+"Each product saves the fields that change often:":["Chaque produit enregistre les champs qui changent souvent :", "Cada producto guarda los campos que cambian a menudo:", "يحفظ كل منتج الحقول التي تتغيّر كثيراً:", "각 제품은 자주 바뀌는 항목을 저장합니다:", "各製品はよく変わる項目を保存します：", "每个产品保存经常变化的字段：", "Каждый продукт сохраняет часто меняющиеся поля:", "Cada produto salva os campos que mudam com frequência:", "Elk product bewaart de velden die vaak veranderen:"],
+"Change this in Setup.":["Modifiable dans Configuration.", "Se cambia en Configuración.", "يمكن تغيير ذلك في الإعداد.", "설정에서 바꿀 수 있습니다.", "セットアップで変更できます。", "可在设置中更改。", "Это меняется в настройке.", "Altere isso em Configuração.", "Wijzig dit bij Instellingen."],
+'Setup':['Configuration','Configuración','الإعداد','설정','セットアップ','设置','Настройка','Configuração','Instellingen'],
+'Set up the app once: the choices in each list, which fields stay the same, extra fields, your common products and your preferred label formats. Every label page then starts from these settings.':["Configurez l'application une fois : les choix de chaque liste, les champs qui ne changent pas, les champs supplémentaires, vos produits courants et vos formats d'étiquette préférés. Chaque page d'étiquettes part ensuite de ces réglages.",'Configure la aplicación una vez: las opciones de cada lista, los campos que no cambian, los campos adicionales, sus productos habituales y sus formatos de etiqueta preferidos. Cada página de etiquetas parte luego de estos ajustes.','اضبط التطبيق مرة واحدة: خيارات كل قائمة، والحقول الثابتة، والحقول الإضافية، ومنتجاتك المعتادة، وتنسيقات الملصقات المفضّلة. تبدأ كل صفحة ملصقات بعد ذلك من هذه الإعدادات.','앱을 한 번만 설정하세요: 각 목록의 선택지, 바뀌지 않는 항목, 추가 항목, 자주 쓰는 제품, 선호하는 라벨 형식. 이후 모든 라벨 페이지가 이 설정으로 시작합니다.','アプリを一度だけ設定します：各リストの選択肢、変わらない項目、追加項目、よく使う製品、好みのラベル形式。以降、すべてのラベルページがこの設定から始まります。','一次性设置应用：各列表的选项、保持不变的字段、附加字段、常用产品以及首选标签格式。之后每个标签页面都从这些设置开始。','Настройте приложение один раз: варианты в каждом списке, неизменные поля, дополнительные поля, ваши частые продукты и предпочитаемые форматы этикеток. Каждая страница этикеток будет начинаться с этих настроек.','Configure o app uma vez: as opções de cada lista, os campos que não mudam, os campos extras, seus produtos habituais e seus formatos de etiqueta preferidos. Cada página de etiquetas parte dessas configurações.','Stel de app één keer in: de keuzes in elke lijst, welke velden gelijk blijven, extra velden, uw vaste producten en uw voorkeurslabelformaten. Elke labelpagina start daarna vanuit deze instellingen.'],
+'1 · Fields and their choices':['1 · Champs et leurs choix','1 · Campos y sus opciones','1 · الحقول وخياراتها','1 · 항목과 선택지','1 · 項目と選択肢','1 · 字段及其选项','1 · Поля и их варианты','1 · Campos e suas opções','1 · Velden en hun keuzes'],
+'For each field, list the entries you use. Then say if it is always the same (kept from one label to the next) or changes often (filled in for each label).':["Pour chaque champ, listez les valeurs que vous utilisez. Indiquez ensuite s'il est toujours identique (conservé d'une étiquette à l'autre) ou s'il change souvent (rempli à chaque étiquette).",'Para cada campo, enumere los valores que usa. Luego indique si siempre es igual (se conserva de una etiqueta a otra) o si cambia a menudo (se completa en cada etiqueta).','لكل حقل، أدرج القيم التي تستخدمها. ثم حدّد إن كان ثابتاً دائماً (يُحتفظ به من ملصق لآخر) أو يتغيّر كثيراً (يُملأ لكل ملصق).','항목마다 사용하는 값을 등록하세요. 그리고 항상 같은지(다음 라벨에도 유지) 자주 바뀌는지(라벨마다 입력) 정하세요.','項目ごとに使う値を登録します。次に、常に同じ（次のラベルでも保持）か、よく変わる（ラベルごとに入力）かを選びます。','为每个字段列出常用值，然后说明它是始终相同（在标签之间保留）还是经常变化（每张标签填写）。','Для каждого поля укажите используемые значения. Затем отметьте, всегда ли оно одинаково (сохраняется от этикетки к этикетке) или часто меняется (заполняется для каждой этикетки).','Para cada campo, liste os valores que você usa. Depois indique se é sempre igual (mantido de uma etiqueta para a outra) ou se muda com frequência (preenchido em cada etiqueta).','Vermeld per veld de waarden die u gebruikt. Geef dan aan of het altijd gelijk is (behouden van label tot label) of vaak verandert (per label ingevuld).'],
+'Field':['Champ','Campo','الحقل','항목','項目','字段','Поле','Campo','Veld'],
+'Choices in the list':['Choix de la liste','Opciones de la lista','الخيارات في القائمة','목록의 선택지','リストの選択肢','列表中的选项','Варианты в списке','Opções da lista','Keuzes in de lijst'],
+'Always the same or changes often?':['Toujours identique ou change souvent ?','¿Siempre igual o cambia a menudo?','ثابت دائماً أم يتغيّر كثيراً؟','항상 같음 또는 자주 바뀜?','常に同じ？よく変わる？','始终相同还是经常变化？','Всегда одинаково или часто меняется?','Sempre igual ou muda com frequência?','Altijd gelijk of verandert vaak?'],
+'Value used':['Valeur utilisée','Valor usado','القيمة المستخدمة','사용 값','使用する値','使用的值','Используемое значение','Valor usado','Gebruikte waarde'],
+'Bundle':['Colis','Bulto','الطرد','번들','バンドル','货件','Грузоместо','Volume','Collo'],
+'Package contents':['Contenu du colis','Contenido del paquete','محتويات العبوة','포장 내용물','包装の内容','包装内容','Содержимое упаковки','Conteúdo da embalagem','Inhoud verpakking'],
+'Additional fields':['Champs supplémentaires','Campos adicionales','حقول إضافية','추가 항목','追加項目','附加字段','Дополнительные поля','Campos adicionais','Extra velden'],
+'Standard choice — cannot be deleted':['Choix standard — ne peut pas être supprimé','Opción estándar: no se puede eliminar','خيار قياسي — لا يمكن حذفه','표준 선택지 — 삭제할 수 없음','標準の選択肢 — 削除できません','标准选项——不可删除','Стандартный вариант — нельзя удалить','Opção padrão — não pode ser excluída','Standaardkeuze — kan niet worden verwijderd'],
+'Add a choice':['Ajouter un choix','Agregar una opción','أضف خياراً','선택지 추가','選択肢を追加','添加选项','Добавить вариант','Adicionar opção','Keuze toevoegen'],
+'Add':['Ajouter','Agregar','إضافة','추가','追加','添加','Добавить','Adicionar','Toevoegen'],
+'No choices yet':['Aucun choix pour le moment','Sin opciones todavía','لا خيارات بعد','아직 선택지 없음','選択肢はまだありません','暂无选项','Пока нет вариантов','Nenhuma opção ainda','Nog geen keuzes'],
+'Any country — type to search':['Tout pays — tapez pour chercher','Cualquier país: escriba para buscar','أي بلد — اكتب للبحث','모든 국가 — 입력해 검색','すべての国 — 入力して検索','任意国家——输入以搜索','Любая страна — начните вводить','Qualquer país — digite para buscar','Elk land — typ om te zoeken'],
+'Production date +':['Date de production +','Fecha de producción +','تاريخ الإنتاج +','생산일 +','製造日 +','生产日期 +','Дата производства +','Data de produção +','Productiedatum +'],
+'Typed on each label':['Saisi sur chaque étiquette','Se escribe en cada etiqueta','يُكتب على كل ملصق','라벨마다 입력','ラベルごとに入力','每张标签填写','Вводится на каждой этикетке','Digitado em cada etiqueta','Per label ingetypt'],
+'Always the same':['Toujours identique','Siempre igual','ثابت دائماً','항상 같음','常に同じ','始终相同','Всегда одинаково','Sempre igual','Altijd gelijk'],
+'Changes often':['Change souvent','Cambia a menudo','يتغيّر كثيراً','자주 바뀜','よく変わる','经常变化','Часто меняется','Muda com frequência','Verandert vaak'],
+'Chosen on each label':['Choisi sur chaque étiquette','Se elige en cada etiqueta','يُختار لكل ملصق','라벨마다 선택','ラベルごとに選択','每张标签选择','Выбирается для каждой этикетки','Escolhido em cada etiqueta','Per label gekozen'],
+'2 · Additional fields':['2 · Champs supplémentaires','2 · Campos adicionales','2 · حقول إضافية','2 · 추가 항목','2 · 追加項目','2 · 附加字段','2 · Дополнительные поля','2 · Campos adicionais','2 · Extra velden'],
+'Tick the extra fields to print on the label and in the QR code. Ticked fields are added to step 1, where you can list their choices.':["Cochez les champs supplémentaires à imprimer sur l'étiquette et dans le QR code. Les champs cochés s'ajoutent à l'étape 1, où vous pouvez lister leurs choix.",'Marque los campos extra que se imprimirán en la etiqueta y en el código QR. Los campos marcados se agregan al paso 1, donde puede enumerar sus opciones.','ضع علامة على الحقول الإضافية لطباعتها على الملصق وفي رمز QR. تُضاف الحقول المحددة إلى الخطوة 1 حيث يمكنك إدراج خياراتها.','라벨과 QR 코드에 인쇄할 추가 항목을 체크하세요. 체크한 항목은 1단계에 추가되어 선택지를 등록할 수 있습니다.','ラベルとQRコードに印刷する追加項目にチェックします。チェックした項目は手順1に追加され、選択肢を登録できます。','勾选要打印在标签和二维码中的附加字段。勾选的字段会加入第 1 步，可在那里列出其选项。','Отметьте дополнительные поля для печати на этикетке и в QR-коде. Отмеченные поля добавятся в шаг 1, где можно указать их варианты.','Marque os campos extras a imprimir na etiqueta e no código QR. Os campos marcados entram no passo 1, onde você pode listar suas opções.','Vink de extra velden aan die op het label en in de QR-code komen. Aangevinkte velden komen bij stap 1, waar u hun keuzes kunt invullen.'],
+'Create field':['Créer le champ','Crear campo','إنشاء الحقل','항목 만들기','項目を作成','创建字段','Создать поле','Criar campo','Veld maken'],
+'3 · Your common products':['3 · Vos produits courants','3 · Sus productos habituales','3 · منتجاتك المعتادة','3 · 자주 쓰는 제품','3 · よく使う製品','3 · 常用产品','3 · Ваши частые продукты','3 · Seus produtos habituais','3 · Uw vaste producten'],
+'Register the products you label most often. They appear in “Saved product” on every label page, for selection in one click.':["Enregistrez les produits que vous étiquetez le plus souvent. Ils apparaissent dans « Produit enregistré » sur chaque page d'étiquettes, pour être choisis en un clic.",'Registre los productos que etiqueta con más frecuencia. Aparecen en «Producto guardado» en cada página de etiquetas, para elegirlos con un clic.','سجّل المنتجات التي تلصقها أكثر من غيرها. تظهر في «منتج محفوظ» في كل صفحة ملصقات لاختيارها بنقرة واحدة.','가장 자주 라벨을 붙이는 제품을 등록하세요. 모든 라벨 페이지의 “저장된 제품”에 나타나 한 번에 선택할 수 있습니다.','よくラベルを貼る製品を登録します。すべてのラベルページの「保存済み製品」に表示され、ワンクリックで選べます。','登记最常贴标的产品。它们会出现在每个标签页面的“已保存产品”中，一键即可选择。','Зарегистрируйте продукты, которые вы маркируете чаще всего. Они появятся в «Сохранённый продукт» на каждой странице этикеток для выбора одним щелчком.','Registre os produtos que você etiqueta com mais frequência. Eles aparecem em «Produto salvo» em cada página de etiquetas, para escolher com um clique.','Registreer de producten die u het vaakst labelt. Ze verschijnen bij ‘Opgeslagen product’ op elke labelpagina, te kiezen met één klik.'],
+'No products registered yet.':['Aucun produit enregistré pour le moment.','Todavía no hay productos registrados.','لا منتجات مسجّلة بعد.','아직 등록된 제품이 없습니다.','登録された製品はまだありません。','尚未登记产品。','Продуктов пока нет.','Nenhum produto registrado ainda.','Nog geen producten geregistreerd.'],
+'Register product':['Enregistrer le produit','Registrar producto','تسجيل المنتج','제품 등록','製品を登録','登记产品','Зарегистрировать продукт','Registrar produto','Product registreren'],
+'Open Saved products':['Ouvrir Produits enregistrés','Abrir Productos guardados','فتح المنتجات المحفوظة','저장된 제품 열기','保存済み製品を開く','打开已保存产品','Открыть сохранённые продукты','Abrir Produtos salvos','Opgeslagen producten openen'],
+'4 · Preferred label format':["4 · Format d'étiquette préféré",'4 · Formato de etiqueta preferido','4 · تنسيق الملصق المفضّل','4 · 선호 라벨 형식','4 · 好みのラベル形式','4 · 首选标签格式','4 · Предпочитаемый формат этикетки','4 · Formato de etiqueta preferido','4 · Voorkeurslabelformaat'],
+'Chosen here once, these formats are preselected each time individual or bundle labels are opened. They can still be changed for one print.':['Choisis ici une fois, ces formats sont présélectionnés à chaque ouverture des étiquettes individuelles ou de colis. Ils restent modifiables pour une impression.','Elegidos aquí una vez, estos formatos se preseleccionan cada vez que se abren las etiquetas individuales o de bulto. Se pueden cambiar para una impresión.','تُختار هنا مرة واحدة، وتُحدَّد مسبقاً في كل مرة تُفتح فيها الملصقات الفردية أو ملصقات الطرود. يمكن تغييرها لطباعة واحدة.','여기서 한 번 고르면 개별·번들 라벨을 열 때마다 미리 선택됩니다. 한 번의 인쇄에 한해 바꿀 수도 있습니다.','ここで一度選ぶと、個別ラベルやバンドルラベルを開くたびに事前選択されます。1回の印刷だけ変更することもできます。','在此选择一次，之后每次打开单件或货件标签时都会预先选中。单次打印时仍可更改。','Выбранные здесь один раз, эти форматы предварительно выбираются при каждом открытии индивидуальных этикеток или этикеток грузомест. Для одной печати их можно изменить.','Escolhidos aqui uma vez, esses formatos ficam pré-selecionados sempre que as etiquetas individuais ou de volume são abertas. Ainda podem ser alterados para uma impressão.','Hier één keer gekozen, worden deze formaten voorgeselecteerd telkens als losse labels of collolabels worden geopend. Voor één print kunt u ze nog wijzigen.'],
+'Individual labels':['Étiquettes individuelles','Etiquetas individuales','الملصقات الفردية','개별 라벨','個別ラベル','单件标签','Индивидуальные этикетки','Etiquetas individuais','Losse labels'],
+'Set up lists, kept fields, extra fields, products and label formats once.':["Configurez une fois les listes, les champs conservés, les champs supplémentaires, les produits et les formats d'étiquette.",'Configure una vez las listas, los campos conservados, los campos extra, los productos y los formatos de etiqueta.','اضبط مرة واحدة القوائم والحقول المحفوظة والحقول الإضافية والمنتجات وتنسيقات الملصقات.','목록·유지 항목·추가 항목·제품·라벨 형식을 한 번에 설정합니다.','リスト・保持項目・追加項目・製品・ラベル形式を一度に設定します。','一次性设置列表、保留字段、附加字段、产品和标签格式。','Один раз настройте списки, постоянные поля, дополнительные поля, продукты и форматы этикеток.','Configure uma vez listas, campos mantidos, campos extras, produtos e formatos de etiqueta.','Stel lijsten, behouden velden, extra velden, producten en labelformaten één keer in.'],
+'↪ Jump to':['↪ Aller à','↪ Ir a','↪ انتقل إلى','↪ 이동','↪ ジャンプ','↪ 跳转','↪ Перейти','↪ Ir para','↪ Ga naar'],
+'Replace what is in':['Remplacer le contenu de','¿Reemplazar lo que hay en','استبدال ما في','다음 내용을 바꿀까요:','次の内容を置き換えますか：','替换以下内容：','Заменить содержимое','Substituir o que está em','Vervangen wat in'],
+'with the labels printed on':['par les étiquettes imprimées le','por las etiquetas impresas el','بالملصقات المطبوعة في','→ 인쇄일','→ 印刷日','→ 打印日期','этикетками, напечатанными','pelas etiquetas impressas em','staat door de labels geprint op'],
+'Loaded the labels printed on':['Étiquettes chargées, imprimées le','Etiquetas cargadas, impresas el','تم تحميل الملصقات المطبوعة في','불러온 라벨 인쇄일','読み込んだラベルの印刷日','已载入打印于','Загружены этикетки, напечатанные','Etiquetas carregadas, impressas em','Labels geladen, geprint op'],
+'check them, then print':['vérifiez-les, puis imprimez','revíselas y luego imprima','تحقّق منها ثم اطبع','확인 후 인쇄하세요','確認してから印刷してください','请核对后再打印','проверьте их и печатайте','confira e depois imprima','controleer ze en print dan'],
+'products added to Saved products':['produits ajoutés aux produits enregistrés','productos agregados a Productos guardados','منتجات أُضيفت إلى المنتجات المحفوظة','개 제품이 저장된 제품에 추가됨','件の製品を保存済み製品に追加','个产品已添加到已保存产品','продуктов добавлено в сохранённые','produtos adicionados aos Produtos salvos','producten toegevoegd aan Opgeslagen producten'],
+'These labels are too large to be loaded again':['Ces étiquettes sont trop volumineuses pour être rechargées','Estas etiquetas son demasiado grandes para cargarlas de nuevo','هذه الملصقات أكبر من أن يُعاد تحميلها','라벨이 너무 많아 다시 불러올 수 없습니다','ラベルが大きすぎて再読み込みできません','这些标签太大，无法重新载入','Эти этикетки слишком велики для повторной загрузки','Estas etiquetas são grandes demais para recarregar','Deze labels zijn te groot om opnieuw te laden'],
 'Cold chain — off by default':['Chaîne du froid — désactivé par défaut','Cadena de frío: desactivado por defecto','سلسلة التبريد — معطّل افتراضياً','콜드체인 — 기본값 꺼짐','コールドチェーン — 初期設定はオフ','冷链——默认关闭','Холодовая цепь — по умолчанию выкл.','Cadeia de frio — desativado por padrão','Koudeketen — standaard uit'],
 'To create your own new fields, switch to <b>Advanced</b>.':['Pour créer vos propres champs, passez en mode <b>Avancé</b>.','Para crear sus propios campos, cambie a <b>Avanzado</b>.','لإنشاء حقولك الخاصة، انتقل إلى الوضع <b>المتقدّم</b>.','직접 항목을 만들려면 <b>고급</b>으로 전환하세요.','独自の項目を作るには <b>詳細</b> に切り替えてください。','如需创建自己的字段，请切换到<b>高级</b>。','Чтобы создать свои поля, перейдите в <b>Расширенный</b> режим.','Para criar seus próprios campos, mude para <b>Avançado</b>.','Schakel naar <b>Geavanceerd</b> om eigen velden te maken.'],
 'Cold chain — on by default':['Chaîne du froid — activé par défaut','Cadena de frío: activado por defecto','سلسلة التبريد — مفعّلة افتراضياً','콜드체인 — 기본으로 켜짐','コールドチェーン — 既定でオン','冷链——默认开启','Холодовая цепь — включено по умолчанию','Cadeia de frio — ativado por padrão','Koudeketen — standaard aan'],
@@ -14545,7 +14685,7 @@ const UIT={
 'The lot code written by the producer on the carton.':['Le code de lot écrit par le producteur sur le carton.','El código de lote escrito por el productor en la caja.','رمز الدفعة الذي كتبه المنتِج على الكرتونة.','생산자가 상자에 적은 로트 코드.','生産者がカートンに記したロットコード。','生产商在纸箱上标注的批次代码。','Код партии, указанный производителем на коробке.','O código do lote escrito pelo produtor na caixa.','De partijcode die de producent op de doos schreef.'],
 'Fish count, e.g. 10-15ppk (pieces per kg).':['Nombre de poissons, ex. 10-15ppk (pièces par kg).','Número de piezas, p. ej. 10-15ppk (piezas por kg).','عدد الأسماك، مثلاً 10-15ppk (قطعة لكل كغ).','마릿수, 예: 10-15ppk (kg당 개수).','尾数、例：10-15ppk（1kgあたり尾数）。','条数，例如 10-15ppk（每公斤条数）。','Штук на кг, напр. 10-15ppk.','Contagem de peixes, ex. 10-15ppk (peças por kg).','Aantal vissen, bv. 10-15ppk (stuks per kg).'],
 'Production / freezing date on the carton.':['Date de production / congélation sur le carton.','Fecha de producción / congelación en la caja.','تاريخ الإنتاج / التجميد على الكرتونة.','상자에 적힌 생산·냉동일.','カートン記載の製造・凍結日。','纸箱上的生产／冷冻日期。','Дата производства / заморозки на коробке.','Data de produção / congelamento na caixa.','Productie-/invriesdatum op de doos.'],
-'Net weight of one carton.':["Poids net d'un carton.",'Peso neto de una caja.','الوزن الصافي لكرتونة واحدة.','상자 1개의 순중량.','カートン1個の正味重量。','单箱净重。','Вес нетто одной коробки.','Peso líquido de uma caixa.','Nettogewicht van één doos.'],
+'Net weight of 1 labelled individual unit.':["Poids net d'1 unité individuelle étiquetée.", "Peso neto de 1 unidad individual etiquetada.", "الوزن الصافي لوحدة فردية واحدة مُلصَقة.", "라벨을 붙인 개별 단위 1개의 순중량.", "ラベルを貼った個別単位1つの正味重量。", "1 个贴标单件的净重。", "Вес нетто 1 маркированной индивидуальной единицы.", "Peso líquido de 1 unidade individual etiquetada.", "Nettogewicht van 1 gelabelde losse eenheid."],
 'Who produced the fish.':['Qui a produit le poisson.','Quién produjo el pescado.','الجهة التي أنتجت السمك.','생선을 생산한 곳.','魚の生産者。','鱼的生产方。','Кто произвёл рыбу.','Quem produziu o peixe.','Wie de vis produceerde.'],
 'Purchase order number.':["Numéro du bon de commande.",'Número de orden de compra.','رقم أمر الشراء.','구매 주문 번호.','発注番号。','采购订单号。','Номер заказа на покупку.','Número do pedido de compra.','Inkoopordernummer.'],
 'Country where the fish was produced.':['Pays où le poisson a été produit.','País donde se produjo el pescado.','البلد الذي أُنتج فيه السمك.','생선이 생산된 국가.','魚が生産された国。','鱼的生产国。','Страна производства рыбы.','País onde o peixe foi produzido.','Land waar de vis is geproduceerd.'],
@@ -14634,6 +14774,8 @@ const UIT={
 'This language only':['Cette langue seulement','Solo este idioma','هذه اللغة فقط','이 언어만','この言語のみ','仅该语言','Только этот язык','Só este idioma','Alleen deze taal']
 };
 function uiDict(en){const r=UIT[en];return r?r[LI[O.lang]]:''}
+function tr1(en){if(!O.lang||O.lang==='en')return en;return uiDict(en)||en}
+function trMsg(fn,sep){const a=fn(tr1);return O.lang&&O.lang!=='en'&&O.langMode!=='only'?a+(sep||' / ')+fn(x=>x):a}
 function trText(en){if(!O.lang||O.lang==='en')return en;const x=uiDict(en);if(!x)return en;if(O.langMode==='only')return x;const iso=isRTL(O.lang)?'⁧'+x+'⁩':x;return iso+' / '+en}
 const biOn=()=>O.lang&&O.lang!=='en'&&O.langMode!=='only';
 function biHTML(en){const x=uiDict(en);if(!x)return esc(en);return `<span class="trbi${en.length>38?' long':''}"${isRTL(O.lang)?' dir="rtl"':''}><span class="bt">${esc(x)}</span><span class="be" dir="ltr">${esc(en)}</span></span>`}
@@ -14683,7 +14825,7 @@ $('#o-lblLang').onchange=e=>{O.lblLang=e.target.value;QRC.clear();persist();upda
 
 /* ================= DEMO / GUIDED TOUR ================= */
 let TS=null;
-function tourMode(ui,lm,out){O.ui=ui;if(lm)O.lm=lm;if(out)O.out=out;VIEW=0;syncOut();renderSpecs();renderForm();renderPlan();renderIlist();renderProducts();renderHist();renderScans();update();applyLang()}
+function tourMode(ui,lm,out){O.ui=ui;if(lm)O.lm=lm;if(out)O.out=out;VIEW=0;setTimeout(renderSetup,0);syncOut();renderSpecs();renderForm();renderPlan();renderIlist();renderProducts();renderHist();renderScans();update();applyLang()}
 
 const TOURTX={
 welcome:{
@@ -14963,6 +15105,20 @@ skip:{en:'Not now',fr:'Plus tard',es:'Ahora no',ar:'ليس الآن',ko:'나중�
 later:{en:'You can start it later with the Demo button at the top.',fr:'Vous pourrez la lancer plus tard avec le bouton Démo en haut.',es:'Puede iniciarla después con el botón Demo de arriba.',ar:'يمكنك بدؤه لاحقاً بزر العرض التوضيحي في الأعلى.',ko:'나중에 위쪽 데모 버튼으로 시작할 수 있습니다.',ja:'後で上部のデモボタンから開始できます。',zh:'之后可用顶部的演示按钮开始。',ru:'Позже её можно запустить кнопкой «Демо» вверху.',pt:'Você pode iniciá-la depois com o botão Demo no topo.',nl:'U kunt hem later starten met de knop Demo bovenaan.'},
 done:{en:'Demo finished — replay it any time with the Demo button',fr:'Démo terminée — relancez-la à tout moment avec le bouton Démo',es:'Demostración terminada: vuelva a verla con el botón Demo',ar:'انتهى العرض — أعده في أي وقت بزر العرض التوضيحي',ko:'데모가 끝났습니다 — 데모 버튼으로 언제든 다시 보세요',ja:'デモ終了 — デモボタンでいつでも再生できます',zh:'演示结束——可随时用演示按钮重新观看',ru:'Демонстрация окончена — повторите её кнопкой «Демо»',pt:'Demonstração concluída — reveja quando quiser com o botão Demo',nl:'Demo klaar — bekijk hem opnieuw met de knop Demo'}
 };
+Object.assign(TOURTX,{
+setup:{
+en:["Setup — do this first","The <b>⚙ Setup</b> button at the top opens this page, in Basic and Advanced mode. Four steps, done once: <b>1</b> the choices in each list, and whether each field is <b>always the same</b> or <b>changes often</b>; <b>2</b> your common products, made of the fields that change often; <b>3</b> your preferred format for individual labels and for bundle labels (bundle loading only); <b>4</b> additional fields (exporter, expiry date, plant approval, several units per package…)."],
+fr:["Configuration — à faire en premier","Le bouton <b>⚙ Configuration</b> en haut ouvre cette page, en mode Simple comme Avancé. Quatre étapes, une seule fois : <b>1</b> les choix de chaque liste, et si chaque champ est <b>toujours identique</b> ou <b>change souvent</b> ; <b>2</b> vos produits courants, composés des champs qui changent souvent ; <b>3</b> votre format préféré pour les étiquettes individuelles et de colis (chargement en colis uniquement) ; <b>4</b> les champs supplémentaires (exportateur, date d'expiration, agrément, plusieurs unités par colis…)."],
+es:["Configuración: hágala primero","El botón <b>⚙ Configuración</b> de arriba abre esta página, en modo Básico y Avanzado. Cuatro pasos, una sola vez: <b>1</b> las opciones de cada lista, y si cada campo es <b>siempre igual</b> o <b>cambia a menudo</b>; <b>2</b> sus productos habituales, formados por los campos que cambian a menudo; <b>3</b> su formato preferido para etiquetas individuales y de bulto (solo carga por bultos); <b>4</b> campos adicionales (exportador, fecha de vencimiento, aprobación de planta, varias unidades por paquete…)."],
+ar:["الإعداد — ابدأ به","يفتح زر <b>⚙ الإعداد</b> في الأعلى هذه الصفحة في الوضعين الأساسي والمتقدّم. أربع خطوات مرة واحدة: <b>1</b> خيارات كل قائمة، وهل كل حقل <b>ثابت دائماً</b> أم <b>يتغيّر كثيراً</b>؛ <b>2</b> منتجاتك المعتادة من الحقول التي تتغيّر كثيراً؛ <b>3</b> تنسيقك المفضّل للملصقات الفردية وملصقات الطرود (للتحميل بالطرود فقط)؛ <b>4</b> حقول إضافية (المصدِّر، تاريخ الانتهاء، اعتماد المصنع، عدة وحدات في العبوة…)."],
+ko:["설정 — 가장 먼저","위쪽 <b>⚙ 설정</b> 버튼은 기본·고급 모드 모두에서 이 페이지를 엽니다. 한 번만 하는 네 단계: <b>1</b> 각 목록의 선택지와 각 항목이 <b>항상 같은지</b> <b>자주 바뀌는지</b>; <b>2</b> 자주 바뀌는 항목으로 구성된 자주 쓰는 제품; <b>3</b> 개별 라벨과 번들 라벨(번들 적재 전용)의 선호 형식; <b>4</b> 추가 항목(수출자·유통기한·공장 승인·한 포장에 여러 단위 등)."],
+ja:["セットアップ — 最初に行う","上部の <b>⚙ セットアップ</b> ボタンで、ベーシックでも詳細でもこのページが開きます。一度だけ行う4つの手順：<b>1</b> 各リストの選択肢と、各項目が <b>常に同じ</b> か <b>よく変わる</b> か；<b>2</b> よく変わる項目で構成するよく使う製品；<b>3</b> 個別ラベルとバンドルラベル（バンドル積込み専用）の好みの形式；<b>4</b> 追加項目（輸出者・賞味期限・工場認定・1包装に複数単位など）。"],
+zh:["设置——请先完成","顶部的<b>⚙ 设置</b>按钮可在基础和高级模式下打开此页面。一次完成的四步：<b>1</b> 各列表的选项，以及每个字段是<b>始终相同</b>还是<b>经常变化</b>；<b>2</b> 由经常变化的字段组成的常用产品；<b>3</b> 单件标签和货件标签（仅限货件装柜）的首选格式；<b>4</b> 附加字段（出口商、有效期、工厂批准号、一个包装含多个单位…）。"],
+ru:["Настройка — сначала","Кнопка <b>⚙ Настройка</b> вверху открывает эту страницу в базовом и расширенном режимах. Четыре шага, один раз: <b>1</b> варианты в каждом списке и то, <b>всегда ли поле одинаково</b> или <b>часто меняется</b>; <b>2</b> ваши частые продукты из часто меняющихся полей; <b>3</b> предпочитаемый формат индивидуальных этикеток и этикеток грузомест (только для загрузки грузоместами); <b>4</b> дополнительные поля (экспортёр, срок годности, одобрение предприятия, несколько единиц в упаковке…)."],
+pt:["Configuração — faça primeiro","O botão <b>⚙ Configuração</b> no topo abre esta página, nos modos Básico e Avançado. Quatro passos, uma única vez: <b>1</b> as opções de cada lista, e se cada campo é <b>sempre igual</b> ou <b>muda com frequência</b>; <b>2</b> seus produtos habituais, formados pelos campos que mudam com frequência; <b>3</b> seu formato preferido para etiquetas individuais e de volume (somente carregamento por volumes); <b>4</b> campos adicionais (exportador, data de validade, aprovação da planta, várias unidades por embalagem…)."],
+nl:["Instellingen — doe dit eerst","De knop <b>⚙ Instellingen</b> bovenaan opent deze pagina, in Basis en Geavanceerd. Vier stappen, één keer: <b>1</b> de keuzes in elke lijst, en of elk veld <b>altijd gelijk</b> is of <b>vaak verandert</b>; <b>2</b> uw vaste producten, samengesteld uit de velden die vaak veranderen; <b>3</b> uw voorkeursformaat voor losse labels en collolabels (alleen bij laden per collo); <b>4</b> extra velden (exporteur, houdbaarheidsdatum, erkenningsnummer, meerdere eenheden per verpakking…)."]}
+});
+
 
 const WEBTX={
 badge:{en:'App · saved on this device',fr:'App · enregistré sur cet appareil',es:'App · guardado en este equipo',ar:'التطبيق · محفوظ على هذا الجهاز',ko:'앱 · 이 기기에 저장됨',ja:'アプリ · この端末に保存',zh:'应用 · 保存在本设备',ru:'Приложение · сохранено на устройстве',pt:'App · salvo neste aparelho',nl:'App · opgeslagen op dit apparaat'},
@@ -15023,6 +15179,7 @@ const TOUR=[
   `You are using the <b>offline HTML file</b>. Do this once on each PC:<ol><li>Open the file in <b>Chrome or Edge</b>.</li><li>Click this badge, then <b>Link this file</b>.</li><li>Choose <b>this same HTML file</b> and allow editing (pick “Allow on every visit” if offered).</li></ol>The badge then shows <b>“Saved in this file”</b>: products, lists and history are written inside the file, so clearing browser data loses nothing. In Firefox or Safari use <b>Download a copy with my data</b> instead.`},
  {k:'lang',t:'Language',sel:'.langw',b:'Choose the app language: English, French, Spanish, Arabic, Korean, Japanese, Chinese, Russian, Portuguese or Dutch. Show it <b>with English</b> underneath in small grey, or <b>on its own</b>. The choice is remembered on each computer.'},
  {k:'mode',t:'Basic and Advanced',sel:'.uimode',b:'<b>Basic</b> is for operators: one label type at a time, every printed label identical, with hints under each field.<br><b>Advanced</b> adds lists, saved-product management, optional fields, scan check and print history. Every print is recorded in both modes.'},
+ {k:'setup',t:'Setup',sel:'#setupPanel',b:'',prep:()=>tourMode('basic','setup')},
  {k:'pick',t:'1 · What are you labelling?',sel:'.bpick',b:'Pick <b>Individual label</b> for a carton, bag or block, or <b>Bundle label</b> for a pallet, slip sheet, tote or packet.',prep:()=>tourMode('basic','carton')},
  {k:'prod',t:'2 · Pick a saved product',sel:'#prodBar',b:'Choose the product from the list — name, form, format, net weight, producer and order number fill in by themselves. Saved products are created once in Advanced → <b>Saved products</b>.'},
  {k:'fill',t:'3 · Fill in for each label',sel:'.sec.quick',b:'This blue box holds everything that changes from one label to the next (lot, size, dates…). <b>Red striped</b> fields are required, <b>orange dashed</b> fields are empty and would print blank. Press <b>Enter</b> to jump to the next field. Expiry fills itself: production + 18 months.'},
@@ -15086,8 +15243,89 @@ function tourWelcome(){if(LS.get('lg.tourDone',false))return;
 
 for(const l of B.lots)if(l.size==null)l.size=S.size||'';for(const c of PLAN.containers)for(const bb of c.bundles)for(const l of bb.lines)if(l.size==null)l.size=S.size||'';
 if(S.expA!==false&&isDate(S.prod))S.exp=autoExp(S.prod);for(const l of B.lots)if(l.expA!==false&&isDate(l.prod)){l.exp=autoExp(l.prod);l.expA=true}
-if(O.lm==='products'&&!SPECS.length)O.lm='carton';if(O.ui==='basic'&&!['carton','bundle'].includes(O.lm))O.lm='carton';
-renderSpecs();renderForm();syncOut();renderPlan();renderIlist();update();renderProducts();renderSerial();renderHist();renderScans();initShared();fsInit();applyLang();trObs.observe(document.body,{childList:true,subtree:true,characterData:true});setTimeout(tourWelcome,700);
+
+/* ================= SETUP: lists, kept fields, extra fields, products, preferred label formats ================= */
+let FMT_AT=null;
+const fmtKind=()=>['bundle','list'].includes(O.lm)?'B':['carton','ilist'].includes(O.lm)?'I':null;
+const FMT_KEYS=['out','paper','porient','printer','dpi','lorient','cw','cl'];
+function applyFmt(){const fk=fmtKind();if(!fk||fk===FMT_AT)return;FMT_AT=fk;const f=O['fmt'+fk];if(!f)return;
+ for(const k of FMT_KEYS)if(f[k]!=null&&f[k]!=='')O[k]=f[k];if(f.per)O[fk==='B'?'bper':'per']=f.per;
+ for(const k of FMT_KEYS){const el=document.getElementById('o-'+k);if(el&&O[k]!=null)el.value=O[k]}}
+function fmtCur(K){return O['fmt'+K]||{out:O.out,paper:O.paper,porient:O.porient,per:K==='B'?O.bper:O.per,printer:O.printer,dpi:O.dpi,lorient:O.lorient,cw:O.cw,cl:O.cl}}
+const SU_GROUPS=()=>[['Product',['product','form','format','weight','mfr','order','country',...(tempOn()?['temp']:[]),...optFields().filter(o=>OPTS.on[o.k]&&o.group==='prod').map(o=>o.k)]],['Lot',['lot','size','prod',...(expOn()?['exp']:[])]],...(OPTS.packOn?[['Package contents — individual labels',['innerq','innert','innerw']]]:[]),['Shipment',optFields().filter(o=>OPTS.on[o.k]&&o.group!=='prod').map(o=>o.k)],['Bundle — bundle loading only',['btype']]];
+function suChoices(k){const f=FDEF(k),hid=f.locked?[]:getHidden(k);const pre=(f.presets||[]).map(String).filter(c=>!hid.includes(c)).map(v=>({v,lock:!!f.locked}));
+ return [...pre,...getChips(k).filter(v=>!pre.some(p=>sameV(k,p.v,v))).map(v=>({v}))]}
+function suRow(k){const f=FDEF(k);if(!f)return '';const kept=isKept(k),u=f.unit?' '+f.unit:'';let list;
+ if(f.type==='chips'||f.type==='textchips')list=`<div class="suchips">${suChoices(k).map(c=>`<span class="suchip${c.lock?' lock':''}">${esc(c.v+u)}${c.lock?`<i class="sulock" title="Standard choice — cannot be deleted">🔒</i>`:`<button type="button" class="sux" data-sudel="${k}" data-v="${esc(c.v)}" title="Delete" aria-label="Delete">×</button>`}</span>`).join('')||'<span class="mute">No choices yet</span>'}</div><div class="suadd"><input type="text" data-suin="${k}" placeholder="Add a choice"${f.num?' inputmode="decimal"':''} aria-label="Add a choice"><button type="button" class="btn sm ghost" data-suadd="${k}">Add</button></div>`;
+ else if(f.type==='country')list='<span class="mute">Any country — type to search</span>';
+ else if(k==='exp')list=`<span class="mute"><span>Production date +</span> ${+O.shelf||18} <span>months</span></span>`;
+ else list='<span class="mute">Typed on each label</span>';
+ const seg=k==='exp'?'<span class="mute">—</span>':`<div class="suseg" role="group"><button type="button" data-sukeep="${k}" data-on="1" class="${kept?'on':''}" aria-pressed="${kept}">${PINSVG}<span>Always the same</span></button><button type="button" data-sukeep="${k}" data-on="0" class="${kept?'':'on'}" aria-pressed="${!kept}"><span>Changes often</span></button></div>`;
+ let val=k==='exp'?'<span class="mute">—</span>':!kept&&specKeys().includes(k)&&!specAllKept()?'<span class="suprod">Saved with each product (step 2)</span>':'<span class="mute">Chosen on each label</span>';
+ if(kept&&k!=='exp'){if(f.type==='chips')val=ddHTML(k,S[k]??'','S:'+k,'su-v-'+k);
+  else if(f.type==='country'){const n=CBY[S.country];val=`<input type="text" list="countries" data-sucountry="1" value="${esc(n?n+' ('+S.country+')':S.country||'')}" placeholder="Start typing a country" aria-label="Country of origin">`}
+  else val=`<input type="${f.type==='date'?'date':'text'}" data-suval="${k}" value="${esc(S[k]??'')}" aria-label="${esc(f.label)}">`}
+ return `<tr class="${kept?'kept':''}"><th scope="row">${esc(f.label)}${u?` <em>${esc(f.unit)}</em>`:''}${BH[k]?`<div class="fhint">${esc(BH[k])}</div>`:''}</th><td>${list}</td><td>${seg}</td><td class="suval">${val}</td></tr>`}
+function suOpts(){return `<div class="suopts">
+ <label><input type="checkbox" data-suopt="__pack"${OPTS.packOn?' checked':''}> <span>Several units in one package (individual labels)</span><span class="di">Q · 22Z</span></label>
+ <label><input type="checkbox" data-suopt="exp"${expOn()?' checked':''}> <span>Expiry date</span> <span class="mute">Production date +</span> <select data-sushelf aria-label="Shelf life in months">${[6,9,12,18,24,36].map(m=>`<option${m===(+O.shelf||18)?' selected':''}>${m}</option>`).join('')}</select> <span class="mute">months</span><span class="di">14D</span></label>
+ <label><input type="checkbox" data-suopt="temp"${tempOn()?' checked':''}> <span>Storage temperature</span> <span class="mute">default</span> <select data-sutdef aria-label="Default storage temperature">${[...new Set([...TEMPS,String(O.tempDef||'-18')])].map(v=>`<option value="${v}"${v===String(O.tempDef||'-18')?' selected':''}>${v} °C</option>`).join('')}</select><span class="di">2E</span></label>
+ ${optFields().map(o=>`<label><input type="checkbox" data-suopt="${o.k}"${OPTS.on[o.k]?' checked':''}> <span>${esc(o.label)}</span> <span class="mute">· ${o.group==='prod'?'product':'shipment'}</span><span class="di">${esc(o.di)}</span>${o.custom?`<button type="button" class="sux" data-sudelopt="${o.k}" title="Delete" aria-label="Delete">×</button>`:''}</label>`).join('')}</div>
+ <div class="addbox" style="margin-top:10px"><input type="text" id="suNewOpt" placeholder="New field name, e.g. Vessel" aria-label="New field name"><select id="suNewOptG" style="flex:0 0 130px" aria-label="Field group"><option value="ship">Shipment</option><option value="prod">Product</option></select><button type="button" class="btn sm" id="suAddOpt">Create field</button></div>`}
+function suProducts(){if(specAllKept())return '<p class="suwarn">All product fields are always the same, so there is nothing to register. Set some fields to “Changes often” in step 1.</p>';
+ return `<p class="hint" style="margin:0 0 8px"><span>A product combines the fields that change often:</span> <b>${specKeys().map(k=>esc(FDEF(k)?.label||k)).join(' · ')}</b></p><div class="suchips" style="margin-bottom:10px">${SPECS.length?SPECS.map(s=>`<span class="suchip prod">${esc(s.name)}<button type="button" class="sux" data-supdel="${s.id}" title="Delete" aria-label="Delete">×</button></span>`).join(''):'<span class="mute">No products registered yet.</span>'}</div>
+ <div class="pcard newp"><div class="pcg">${SPEC_COLS().map(k=>`<div class="fl"><label for="su-np-${k}">${esc(FDEF(k).label)}${FDEF(k).unit?' <em>'+esc(FDEF(k).unit)+'</em>':''}</label>${ddHTML(k,NEWP[k]??'','newp:x:'+k,'su-np-'+k)}</div>`).join('')}</div>
+ <div class="actions" style="margin-top:8px"><input type="text" id="suNpName" placeholder="Name (filled in automatically if left blank)" aria-label="Product name" style="flex:1;min-width:220px"><button type="button" class="btn" id="suNpSave">Register product</button><button type="button" class="btn ghost adv-only" id="suGoProd">Open Saved products</button></div></div>`}
+function suFmt(K,title){const f=fmtCur(K);const sel=(key,opts)=>`<select data-sufmt="${K}.${key}">${opts.map(([v,l])=>`<option value="${esc(v)}"${String(f[key])===String(v)?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+ return `<div class="sufmt"><h4>${title}</h4>
+ <div class="suseg">${[['paper','Paper sheet (PDF)'],['printer','Label printer']].map(([v,l])=>`<button type="button" data-sufmt="${K}.out" data-v="${v}" class="${f.out===v?'on':''}">${l}</button>`).join('')}</div>
+ <div class="sugrid">${f.out==='paper'?`<label>Paper size${sel('paper',[['A4','A4 (210 × 297 mm)'],['Letter','US Letter (8.5 × 11 in)']])}</label><label>Page orientation${sel('porient',[['p','Portrait'],['l','Landscape']])}</label><label>Labels per page${sel('per',Object.keys(PER).filter(k=>k!=='custom').map(k=>[k,k+' per page']))}</label>`
+ :`<label class="wide">Printer and label stock<select data-sufmt="${K}.printer">${PRINTERS.map(g=>`<optgroup label="${esc(g.g)}">${g.items.map(i=>`<option value="${i[0]}"${f.printer===i[0]?' selected':''}>${esc(i[1])}</option>`).join('')}</optgroup>`).join('')}</select></label>${(PFLAT[f.printer]||{}).zpl?`<label>Printer resolution (ZPL)${sel('dpi',[['203','203 dpi (8 dots/mm)'],['300','300 dpi (12 dots/mm)'],['600','600 dpi (24 dots/mm)']])}</label>`:''}`}
+ <label>Label orientation${sel('lorient',[['auto','Auto (follow label shape)'],['portrait','Portrait'],['landscape','Landscape']])}</label></div></div>`}
+function renderSetup(){const el=$('#setupBody');if(!el||O.lm!=='setup')return;const y=window.scrollY,ae=document.activeElement,aid=ae&&(ae.dataset.suin||ae.id);
+ el.innerHTML=`<div class="sustep"><h3>1 · Choices, and what stays the same</h3><p class="hint">For each field, list the entries you use. Then say if it is always the same (kept from one label to the next) or changes often (filled in for each label).</p><p class="sunote">More fields (exporter, expiry date, storage temperature, plant approval, several units in one package…) can be added in step 4, at the bottom.</p>
+ <div class="tblwrap"><table class="sut"><colgroup><col style="width:21%"><col style="width:36%"><col style="width:19%"><col style="width:24%"></colgroup><thead><tr><th>Field</th><th>Choices in the list</th><th>Always the same or changes often?</th><th>Value used</th></tr></thead>${SU_GROUPS().filter(g=>g[1].length).map(([g,ks])=>`<tbody><tr class="sug"><th colspan="4">${esc(g)}</th></tr>${ks.map(suRow).join('')}</tbody>`).join('')}</table></div></div>
+ <div class="sustep"><h3>2 · Your common products</h3><p class="hint">Register the products you label most often. They appear in “Saved product” on every label page, for selection in one click.</p>${suProducts()}</div>
+ <div class="sustep"><h3>3 · Preferred label format</h3><p class="hint">Chosen here once, these formats are preselected each time individual or bundle labels are opened. They can still be changed for one print.</p><div class="sufmts">${suFmt('I','Individual labels')}${suFmt('B','Bundle labels — bundle loading only')}</div></div>
+ <div class="sustep" id="suAdditional"><h3>4 · Additional fields</h3><p class="hint">Add fields to the label and the QR code, in addition to the standard ones. Added fields appear in step 1, where you can list their choices.</p>${suOpts()}</div>`;
+ window.scrollTo(0,y);if(aid){const n=el.querySelector(`[data-suin="${aid}"]`)||document.getElementById(aid);if(n&&el.contains(n))n.focus()}}
+function suAdd(k){const i=$('#setupBody').querySelector(`[data-suin="${k}"]`);if(!i)return;const f=FDEF(k);let v=i.value.trim();if(!v)return;
+ if(f.num){v=numFmt(v.replace(',','.'));if(v===''){toast('Enter a number');return}}
+ const hd=getHidden(k);if(hd.includes(v))setHidden(k,hd.filter(x=>x!==v));const c=getChips(k);if(!isListed(k,v)&&!c.includes(v)){c.push(v);setChips(k,c)}
+ if(isKept(k)&&!String(S[k]??'').trim())S[k]=v;persist();renderSetup();const n=$('#setupBody').querySelector(`[data-suin="${k}"]`);if(n)n.focus();toast(`Added “${v}${f.unit?' '+f.unit:''}”`)}
+function suSetFmt(K,key,v){const f={...fmtCur(K)};f[key]=v;if(key==='printer'&&!(PFLAT[v]||{}).zpl)f.dpi=f.dpi||'203';O['fmt'+K]=f;FMT_AT=null;persist();renderSetup()}
+function goLm(lm){if(O.ui==='basic'&&!['carton','bundle','setup'].includes(lm))lm='carton';O.lm=lm;VIEW=0;syncOut();renderSpecs();renderForm();renderPlan();renderIlist();update();renderProducts();renderHist();renderScans();renderSetup();persist();window.scrollTo(0,0)}
+$('#setupBtn').onclick=()=>{if(O.lm==='setup'){goLm(O.prevLm||'carton');return}O.prevLm=O.lm;goLm('setup')};
+$('#suBack').onclick=()=>goLm(O.prevLm&&O.prevLm!=='setup'?O.prevLm:'carton');
+const suEl=$('#setupPanel');
+suEl.addEventListener('click',e=>{const t=e.target;
+ const kp=t.closest('[data-sukeep]');if(kp){const k=kp.dataset.sukeep,on=kp.dataset.on==='1';const ks=new Set(O.keep||[]);if(on)ks.add(k);else ks.delete(k);O.keep=[...ks];
+  if(on&&FDEF(k).type==='chips'&&!String(S[k]??'').trim()){const c=suChoices(k);if(c.length===1)S[k]=c[0].v}
+  if(O.lm==='setup'){for(const l of B.lots||[])if(on)l[k]=S[k]??''}persist();renderSetup();return}
+ const dl=t.closest('[data-sudel]');if(dl){const k=dl.dataset.sudel,v=dl.dataset.v,f=FDEF(k);if(isLockedChoice(k,v))return;
+  if((f.presets||[]).map(String).some(c=>sameV(k,c,v)))setHidden(k,[...getHidden(k),v]);setChips(k,getChips(k).filter(c=>!sameV(k,c,v)));
+  if(sameV(k,S[k],v))S[k]='';persist();renderSetup();return}
+ const ad=t.closest('[data-suadd]');if(ad){suAdd(ad.dataset.suadd);return}
+ const dop=t.closest('[data-sudelopt]');if(dop){e.preventDefault();const k=dop.dataset.sudelopt;OPTS.custom=OPTS.custom.filter(c=>c.k!==k);delete OPTS.on[k];O.keep=(O.keep||[]).filter(x=>x!==k);persist();renderSetup();return}
+ if(t.closest('#suAddOpt')){addOpt('#suNewOpt','#suNewOptG');persist();renderSetup();return}
+ const fb=t.closest('button[data-sufmt]');if(fb){const [K,key]=fb.dataset.sufmt.split('.');suSetFmt(K,key,fb.dataset.v);return}
+ const pd=t.closest('[data-supdel]');if(pd){if(!pd.dataset.arm){pd.dataset.arm=1;pd.textContent='?';pd.classList.add('arm');pd.title=tr1('Click again');setTimeout(()=>{if(pd.isConnected){delete pd.dataset.arm;pd.textContent='×';pd.classList.remove('arm')}},3000);return}
+  const id=pd.dataset.supdel,s=SPECS.find(y=>y.id===id);SPECS=SPECS.filter(y=>y.id!==id);if(S._spec===id)S._spec='';persist();renderSpecs();renderPlan();renderSetup();toast(`Deleted “${s?s.name:''}”`);return}
+ if(t.closest('#suNpSave')){if(saveNewP($('#suNpName')))renderSetup();return}
+ if(t.closest('#suGoProd')){const b=document.querySelector('#lmTabs [data-lm="products"]');if(b)b.click();return}});
+suEl.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.suopt==='__pack'){OPTS.packOn=t.checked;if(t.checked&&!S.innert)S.innert='Blocks';persist();renderSetup();return}
+ if(t.dataset.suopt){const k=t.dataset.suopt,on=t.checked;if(k==='temp'&&on&&!String(S.temp||'').trim())S.temp=String(O.tempDef||'-18');
+  if(k==='exp'){OPTS.on.exp=on;if(on){if(S.expA!==false)S.exp=autoExp(S.prod);for(const l of B.lots)if(l.expA!==false){l.exp=autoExp(l.prod);l.expA=true}}}else OPTS.on[k]=on;persist();renderSetup();return}
+ if(t.hasAttribute('data-sushelf')){O.shelf=+t.value;if(S.expA!==false)S.exp=autoExp(S.prod);for(const l of B.lots)if(l.expA!==false&&l.prod){l.exp=autoExp(l.prod);l.expA=true}persist();renderSetup();return}
+ if(t.hasAttribute('data-sutdef')){const old=String(O.tempDef||'-18');O.tempDef=t.value;if(!String(S.temp||'').trim()||String(S.temp)===old)S.temp=t.value;persist();renderSetup();return}
+ if(t.matches('select[data-sufmt]')){const [K,key]=t.dataset.sufmt.split('.');suSetFmt(K,key,t.value);return}
+ if(t.dataset.suval){S[t.dataset.suval]=t.value;persist();return}
+ if(t.dataset.sucountry){const c=parseCountry(t.value);if(c){S.country=c;t.value=CBY[c]+' ('+c+')';persist()}else if(!t.value.trim()){S.country='';persist()}}});
+suEl.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t.dataset&&t.dataset.suin){e.preventDefault();suAdd(t.dataset.suin)}else if(t.id==='suNewOpt'){e.preventDefault();addOpt('#suNewOpt','#suNewOptG');persist();renderSetup()}});
+
+if(O.lm==='products'&&!SPECS.length)O.lm='carton';if(O.ui==='basic'&&!['carton','bundle','setup'].includes(O.lm))O.lm='carton';
+renderSpecs();renderForm();syncOut();renderPlan();renderIlist();update();renderProducts();renderSetup();renderSerial();renderHist();renderScans();initShared();fsInit();applyLang();trObs.observe(document.body,{childList:true,subtree:true,characterData:true});setTimeout(tourWelcome,700);
 }
 </script>
 </body>

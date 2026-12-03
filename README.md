@@ -2,7 +2,7 @@
 
 ISO/IEC 15434 QR labels (format 06, ANSI MH10.8.2 data identifiers) for frozen fish — Maison Denis.
 
-**Version: v1.35 — 2 December 2026.** The app shows its version at the top right of the blue header.
+**Version: v1.39 — 3 December 2026.** The app shows its version at the top right of the blue header.
 
 This folder is the web version. It can be installed as an app in Chrome, Edge and Safari, and it works without internet once installed.
 
@@ -13,6 +13,7 @@ This folder is the web version. It can be installed as an app in Chrome, Edge an
    - Visibility: **Public**. The free GitHub plan only publishes public repositories. Only the app is public: no labels, products or history are ever uploaded, because they stay on each computer.
    - Click **Create repository**.
 2. On the new repository page, click **uploading an existing file**. Drag in **everything in this folder**: `index.html`, `manifest.webmanifest`, `sw.js`, `README.md` and the **`icons` folder**. Then click **Commit changes**.
+   Also create an empty file named **`.nojekyll`** (Add file → Create new file → name `.nojekyll` → Commit). It tells GitHub to publish the files as they are, which makes publishing faster and avoids builds that hang. It is included in this folder but may be hidden on a Mac.
 3. Go to **Settings** → **Pages**. Under **Build and deployment**, set Source to **Deploy from a branch**, Branch to **main** and folder **/ (root)**, then click **Save**.
 4. Wait 1–2 minutes and refresh the page. The link appears at the top:
    **`https://<your-github-name>.github.io/denis-label-generator/`**
@@ -43,7 +44,11 @@ The same steps are inside the app, in 10 languages: **⤓ Install as an app** at
 
 | Version | Date | Changes |
 |---|---|---|
-| **v1.35** | 2026-12-02 | Expiry date and storage temperature are off on first opening for everyone, including people who used an earlier version (switching them on again is kept). Label orientation available in Basic mode |
+| **v1.39** | 2026-12-03 | Setup order: 1 choices and what stays the same (with a note that more fields can be added in step 4), 2 common products, 3 preferred formats, 4 additional fields (last). Net weight explained as “net weight of 1 labelled individual unit” |
+| v1.38 | 2026-12-03 | **⚙ Setup** button at the top, in Basic and Advanced mode (no longer a tab). Setup reorganised: 1 fields on the label (now including “several units in one package”), 2 choices and what stays the same, 3 common products, 4 preferred formats. Saved products now hold only the fields that change often (fields that are always the same come from Setup); existing saved products keep working. Bundle labels marked “bundle loading only”. Picking a saved product on a bundle label fills its lot cards |
+| v1.37 | 2026-12-03 | New **Setup** page (first tab in Advanced mode): choices in each list, “always the same” or “changes often” for each field with its value, additional fields, common products, and the preferred label format for individual and bundle labels (preselected each time those pages open) |
+| v1.36 | 2026-12-02 | History: new **Jump to** button loads the printed labels back into the module they came from (individual label, individual list, individual bundle or bundle list) to check, change or print again. Unused serial number column removed |
+| v1.35 | 2026-12-02 | Expiry date and storage temperature are off on first opening for everyone, including people who used an earlier version (switching them on again is kept). Label orientation available in Basic mode |
 | v1.34 | 2026-12-02 | Scan check: an individual label with several units in one package is no longer read as a bundle label |
 | v1.33 | 2026-12-02 | Web version: installable as an app (Chrome, Edge, Safari), works offline, backup and restore of data, install guide in 10 languages |
 | v1.32 | 2026-12-02 | Expiry date (+18 months) and storage temperature (−18 °C) become optional fields, off by default. Optional fields available in Basic mode, folded shut |
