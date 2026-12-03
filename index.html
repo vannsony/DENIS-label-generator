@@ -219,7 +219,7 @@ body.basic .sec.quick{border:2px solid var(--blue)}
 .syncw{position:relative}
 button.sync{border:0;color:#fff;font:600 13px Inter,sans-serif;cursor:pointer}
 button.sync:hover{background:#ffffff38}
-.fsp{position:absolute;right:0;top:calc(100% + 8px);width:min(380px,90vw);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px #0a1d4440;padding:14px;z-index:30;font-size:14px}
+.fsp{position:absolute;right:auto;left:0;top:calc(100% + 8px);width:min(380px,calc(100vw - 16px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px #0a1d4440;padding:14px;z-index:30;font-size:14px}
 .fsp p{margin:0}
 .cd{font-size:12px;color:var(--mute);font-weight:400;margin-left:4px}
 .ddl li .cd{display:block;margin:0;font-size:12px}.ddl li span{white-space:normal}
@@ -318,13 +318,15 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
 @keyframes suPulse{0%,100%{outline-color:light-dark(#f59e0b,#fbbf24)}50%{outline-color:transparent}}
 .susafe{border-color:light-dark(#c9dafc,#2b4a80)}.susafe .suwarn{margin:0 0 8px}.susafe .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sunever{color:var(--warn)}
 .suother{margin-top:6px;font-weight:400}.suother summary{cursor:pointer;font-weight:600}.suother ul{margin:6px 0 0;padding-inline-start:18px}.suother li{margin:3px 0}
+.npname{flex:1;min-width:200px;min-height:38px;display:flex;align-items:center;padding:6px 12px;border:1px dashed var(--line);border-radius:8px;background:var(--tint);color:var(--ink);font-weight:600;font-size:14px}.npname.empty{color:var(--mute);font-weight:400;font-style:italic}input.npname{font-family:inherit}
+.supv{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.supvh{margin:0 0 8px;font-size:12px;color:var(--mute)}.supvsvg{display:block;width:100%;max-width:300px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.08)}.supvsvg.lbl{width:100%}.supvcap{text-align:center;margin:6px 0 0;font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>
 <header>
   <div class="brand" aria-label="Maison Denis"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small></div>
   <h1>Label generator<span class="sub">QR code to ISO/IEC 15434 (format 06, ANSI MH10.8.2 data identifiers)</span></h1>
-  <span class="ver" id="appVer" title="App version" data-notr>v1.43</span>
+  <span class="ver" id="appVer" title="App version" data-notr>v1.46</span>
   <div class="langw"><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
   <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="deskBtn" hidden title="Show the full computer layout on this phone or tablet. Zoom with two fingers.">🖥 Desktop view</button><button type="button" class="tourbtn" id="setupBtn" title="Set up lists, kept fields, extra fields, products and label formats once.">⚙ Setup</button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
   <div class="uimode" role="group" aria-label="Interface"><button type="button" data-ui="basic">Basic</button><button type="button" data-ui="advanced">Advanced</button></div>
@@ -362,13 +364,13 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
     <div class="curprod adv-only" id="curProd" aria-live="polite"></div>
     <div class="pbtns adv-only"><button type="button" class="btn sm" id="specNew">Save as new</button><button type="button" class="btn sm ghost" id="specUpd">Update</button></div>
     <span id="specState" class="mute adv-only"></span>
-    <div id="specNameBox" class="addbox" hidden style="grid-column:1/-1"><input type="text" id="specName" aria-label="Name for the saved product"><button type="button" class="btn sm" id="specSave">Save</button><button type="button" class="btn sm ghost" id="specCancel">Cancel</button></div>
+    <div id="specNameBox" class="addbox" hidden style="grid-column:1/-1"><input type="text" id="specName" readonly tabindex="-1" class="npname" aria-label="Name for the saved product"><button type="button" class="btn sm" id="specSave">Save</button><button type="button" class="btn sm ghost" id="specCancel">Cancel</button></div>
   </section>
 
   <section class="panel" id="prodPanel" aria-labelledby="h-prods" hidden>
     <div class="dh"><h2 id="h-prods">Saved products</h2><button type="button" class="btn sm ghost" id="pNew">Copy the product from the label form</button></div>
     <p class="hint" style="margin:0 0 10px">Create a product in the <b>New product</b> card, then pick it from “Saved product” on any label page. Saved products below can be edited directly (changes save at once), duplicated or deleted. “Use” loads one into the label form.</p>
-    <div class="pcard newp"><div class="pch"><b style="font-size:15px">New product</b><input type="text" id="npName" placeholder="Name (filled in automatically if left blank)" aria-label="New product name"><button type="button" class="btn sm" id="npSave">Save product</button><button type="button" class="btn sm ghost" id="npReset">Clear</button></div><div class="pcg" id="npFields"></div></div>
+    <div class="pcard newp"><div class="pch"><b style="font-size:15px">New product</b><div id="npName" class="npname empty" aria-live="polite">The name is built from the fields you choose</div><button type="button" class="btn sm" id="npSave">Save product</button><button type="button" class="btn sm ghost" id="npReset">Clear</button></div><div class="pcg" id="npFields"></div></div>
     <p class="hint" id="specChooser" style="margin:8px 0 0"><span>Each product saves the fields that change often:</span> <b id="specChooserSum"></b>. <span>Change this in Setup.</span></p>
     <h3 class="plh" id="prodListH">Saved products</h3>
     <div id="prodList"></div>
@@ -387,7 +389,7 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
       <button type="button" class="btn sm danger" id="ilClear">Clear list</button>
     </div>
     <div id="ilPasteBox" hidden style="margin-top:12px">
-      <p class="hint" style="margin:0 0 6px">Columns, in this order (a header row is ignored): <b>Product · Lot · Size · Production date · Expiry date · Copies</b>. Product must match a saved product name, or leave it blank to use the product in the form. A blank expiry date is set to production + the shelf life.</p>
+      <p class="hint" style="margin:0 0 6px">Columns, in this order (a header row is ignored): <b>Product · Production code · Quality · Production date · Expiry date · Copies</b>. Product must match a saved product name, or leave it blank to use the product in the form. A blank expiry date is set to production + the shelf life.</p>
       <textarea id="ilPasteArea" placeholder="Frozen sardine WR IQF · 10 kg · ALPHA SEAFOOD · order M-4832	DKM573/6019	10-15ppk	2026-12-12		40"></textarea>
       <div class="actions"><button type="button" class="btn sm" id="ilPasteGo">Import rows</button><label class="inl"><input type="checkbox" id="ilPasteReplace"> Replace the current list</label></div>
     </div>
@@ -432,7 +434,7 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
       <button type="button" class="btn sm danger" id="clearList">Clear list</button>
     </div>
     <div id="pasteBox" hidden style="margin-top:12px">
-      <p class="hint" style="margin:0 0 6px">Copy rows from Excel with these columns, in this order (a header row is ignored): <b>Container no. · Bundle # · Type · Product · Lot · Size · Production date · Expiry date · Units · Total kg</b>. A blank expiry date is set to production + the shelf life. Product must match a saved product name; leave it blank to use the product in the form. Units and total kg may be blank.</p>
+      <p class="hint" style="margin:0 0 6px">Copy rows from Excel with these columns, in this order (a header row is ignored): <b>Container no. · Bundle # · Type · Product · Production code · Quality · Production date · Expiry date · Units · Total kg</b>. A blank expiry date is set to production + the shelf life. Product must match a saved product name; leave it blank to use the product in the form. Units and total kg may be blank.</p>
       <textarea id="pasteArea" placeholder="MSKU1234567	1	Pallet	Frozen sardine WR IQF · 10 kg · ALPHA SEAFOOD	DKM573/6019	10-15ppk	2026-12-12	2027-12-12	120	1200"></textarea>
       <div class="actions"><button type="button" class="btn sm" id="pasteGo">Import rows</button><label class="inl"><input type="checkbox" id="pasteReplace" checked> Replace the current list</label></div>
     </div>
@@ -13313,7 +13315,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='v1.43';
+const APP_VERSION='v1.46';
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const s=JSON.stringify(v);if(localStorage.getItem(k)===s)return;localStorage.setItem(k,s);localStorage.setItem('lg.__at',String(Date.now()));if(window.__lgSave)window.__lgSave()}catch(e){}}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -13333,7 +13335,8 @@ const BASEF={
  country:{label:'Country of origin',type:'country'},
  temp:{label:'Storage temperature',type:'chips',unit:'°C',num:true,presets:['-18','-20','-21','-23','-25']},
  order:{label:'Order number',type:'chips',presets:[]},
- lot:{label:'Product lot number',type:'text',ph:'e.g. DKM573/6019'},
+ lot:{label:'Production code (lot number)',type:'text',ph:'e.g. DKM573/6019'},
+ qual:{label:'Quality',type:'chips',presets:['P','A','B','C'],locked:true},
  prod:{label:'Production date',type:'date'},
  exp:{label:'Expiry date',type:'date',quick:true},
  innerq:{label:'Quantity inside',type:'text',ph:'no. of units, e.g. 2'},
@@ -13351,9 +13354,9 @@ const OPT_BUILTIN=[
  {k:'supplier',label:'Supplier',type:'chips',presets:[],group:'prod',di:'21Z'}
 ];
 const SPEC_DEFAULT=['product','form','format','weight','mfr','order'];
-const SPEC_CANDS=()=>['product','form','format','weight','mfr','order','size','country','temp','innerq','innert','innerw',...optFields().map(o=>o.k)];
+const SPEC_CANDS=()=>['product','form','format','size','weight','mfr','order','country','temp','innerq','innert','innerw',...optFields().map(o=>o.k)];
 /* A saved product holds the product fields that CHANGE OFTEN. Fields that are always the same (kept) come from the form/Setup. */
-const SPEC_POOL=()=>['product','form','format','weight','mfr','order','country',...(OPTS.on&&OPTS.on.temp===true?['temp']:[]),...(OPTS.packOn?['innerq','innert','innerw']:[]),...optFields().filter(o=>OPTS.on[o.k]&&o.group==='prod').map(o=>o.k)];
+const SPEC_POOL=()=>['product','form','format','size','weight','mfr','order','country',...(OPTS.on&&OPTS.on.temp===true?['temp']:[]),...(OPTS.packOn?['innerq','innert','innerw']:[]),...optFields().filter(o=>OPTS.on[o.k]&&o.group==='prod').map(o=>o.k)];
 const specKeys=()=>{const ks=SPEC_POOL().filter(k=>!(O.keep||[]).includes(k));return ks.length?ks:['product']};
 const specAllKept=()=>SPEC_POOL().every(k=>(O.keep||[]).includes(k));
 const PROD_KEYS=SPEC_DEFAULT;
@@ -13369,7 +13372,7 @@ const optFields=()=>[...OPT_BUILTIN,...OPTS.custom.map(c=>({...c,type:'chips',pr
 const optOn=()=>optFields().filter(o=>OPTS.on[o.k]);
 const FDEF=k=>BASEF[k]||optFields().find(o=>o.k===k);
 
-/* First start: every field empty, so nothing wrong is printed by default (v1.43) */
+/* First start: every field empty, so nothing wrong is printed by default (v1.46) */
 const SAMPLE={product:'',form:'',format:'',size:'',weight:'',lot:'',prod:'',exp:'',expA:true,mfr:'',country:'',order:'',temp:'-18',btype:''};
 if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  try{const c=LS.get('lg.chips.mfr',[]).filter(x=>x!==OLD);LS.set('lg.chips.mfr',c);const st=LS.get('lg.state',null);if(st&&st.mfr===OLD){st.mfr=NEW;LS.set('lg.state',st)}
@@ -13398,6 +13401,7 @@ const DEFMAP=[
  {id:'order',di:'K',name:'Order number (PO)',k:'cb'},
  {id:'temp',di:'2E',name:'Max storage temperature °C',k:'cb'},
  {id:'size',di:'11Z',name:'Size (free text)',k:'cb'},
+ {id:'qual',di:'10Z',name:'Quality grade (free text)',k:'cb'},
  {id:'mfr',di:'12Z',name:'Producer (free text)',k:'cb'},
  {id:'btype',di:'13Z',name:'Bundle type (free text)',k:'b'},
  {id:'container',di:'14Z',name:'Container no. (free text)',k:'cb'}
@@ -13441,7 +13445,12 @@ const setChips=(k,a)=>{LS.set('lg.chips.'+k,a);markList(k)};
 const setHidden=(k,a)=>{LS.set('lg.hide.'+k,a);markList(k)};
 const desc=d=>[d.product,d.form,d.format].map(x=>String(x||'').trim()).filter(Boolean).join(' ');
 const totalKg=d=>{const k=numFmt(d.kg);if(k)return k;const u=intFmt(d.units),w=numFmt(d.weight);return u&&w?numFmt(+u*+w):''};
-const specName=f=>[desc(f),numFmt(f.weight)?numFmt(f.weight)+' kg':'',f.mfr,f.order?'order '+f.order:''].filter(Boolean).join(' · ');
+/* A saved product's name is built from its fields (the ones that change often), in field order — it is never typed. */
+function specName(f){f=f||{};const ks=(typeof specKeys==='function'?specKeys():['product','form','format','size','weight','mfr','order']);const out=[];let d=false;
+ for(const k of ks){const v=String(f[k]??'').trim();if(['product','form','format'].includes(k)){if(!d){d=true;const x=desc(f);if(x)out.push(x)}continue}if(!v)continue;
+  if(k==='weight'||k==='innerw'){const n=numFmt(v);if(n)out.push(n+' kg')}else if(k==='temp')out.push(v+' °C');else if(k==='order')out.push('order '+v);else if(k==='country')out.push(CBY[v]||v);else if(k==='innerq')out.push(v+' ×');else out.push(v)}
+ return out.join(' · ')}
+function syncSpecNames(){for(const s of SPECS){const n=specName(s.f);if(n)s.name=n}}
 function parseCountry(t){t=String(t||'').trim();if(!t)return '';let m=t.match(/\(([A-Za-z]{2})\)\s*$/);if(m&&CBY[m[1].toUpperCase()])return m[1].toUpperCase();
  const u=t.toUpperCase();if(u.length===2&&CBY[u])return u;const hit=COUNTRIES.find(x=>x.n.toUpperCase()===u);return hit?hit.c:null}
 function parseDate(t){t=String(t||'').trim();let m;if(m=t.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/))return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
@@ -13459,7 +13468,7 @@ const cdesc=(k,v)=>(CDESC[k]||{})[String(v)]||'';
 function ddLabel(k,v){const f=FDEF(k);if(v&&cdesc(k,v))return esc(v)+' <small class="cd">'+esc(cdesc(k,v).split(' — ')[0])+'</small>';if(k==='sci'&&v)return '<i>'+esc(v)+'</i>';return v!==''&&v!=null?esc(v)+(f.unit?' '+esc(f.unit):''):esc(trText(f.group?'— none —':'Choose…'))}
 function ddHTML(k,v,bind,id){ensureListed(k,v);return `<button type="button" class="ddb${v?'':' empty'}" id="${id}" data-dd="${k}" data-bind="${bind}" aria-haspopup="listbox" aria-expanded="false"><span>${ddLabel(k,v)}</span>${CHEV}</button>`}
 function getBind(b){const [t,a,f]=b.split(':');if(t==='newp')return NEWP[f]??'';if(t==='S')return S[a]??'';if(t==='spec'){const s=SPECS.find(x=>x.id===a);return s?s.f[f]??'':''}if(t==='il'){return (ILIST[+a]||{})[f]??''}if(t==='lot')return (B.lots[+a]||{})[f]??'';if(t==='plan'){const [ci,bi,li]=a.split('.').map(Number);const l=PLAN.containers[ci]?.bundles[bi]?.lines[li];return l?l[f]??'':''}return ''}
-function setBind(b,v){const [t,a,f]=b.split(':');if(t==='newp'){NEWP[f]=v;const n=$('#npName');if(n)n.placeholder=specName(NEWP)||'Name (filled in automatically if left blank)';return}if(t==='S')S[a]=v;else if(t==='il'){if(ILIST[+a])ILIST[+a][f]=v}else if(t==='spec'){const s=SPECS.find(x=>x.id===a);if(s){const auto=s.name===specName(s.f);s.f[f]=v;if(auto){s.name=specName(s.f);const i=document.querySelector(`[data-spn="${a}"]`);if(i)i.value=s.name}}}else if(t==='lot'){if(B.lots[+a])B.lots[+a][f]=v}else if(t==='plan'){const [ci,bi,li]=a.split('.').map(Number);const l=PLAN.containers[ci]?.bundles[bi]?.lines[li];if(l)l[f]=v}}
+function setBind(b,v){const [t,a,f]=b.split(':');if(t==='newp'){NEWP[f]=v;for(const id of ['#npName','#suNpName']){const n=$(id);if(n){const s=specName(NEWP);n.textContent=s||tr1('The name is built from the fields you choose');n.classList.toggle('empty',!s)}}return}if(t==='S')S[a]=v;else if(t==='il'){if(ILIST[+a])ILIST[+a][f]=v}else if(t==='spec'){const s=SPECS.find(x=>x.id===a);if(s){const auto=s.name===specName(s.f);s.f[f]=v;if(auto){s.name=specName(s.f);const i=document.querySelector(`[data-spn="${a}"]`);if(i)i.value=s.name}}}else if(t==='lot'){if(B.lots[+a])B.lots[+a][f]=v}else if(t==='plan'){const [ci,bi,li]=a.split('.').map(Number);const l=PLAN.containers[ci]?.bundles[bi]?.lines[li];if(l)l[f]=v}}
 const ddp=document.createElement('div');ddp.className='ddp';ddp.hidden=true;document.body.appendChild(ddp);
 let DD=null;
 function openDD(btn,initial){closeDD();DD={btn,k:btn.dataset.dd,bind:btn.dataset.bind,hi:0,q:initial||''};btn.setAttribute('aria-expanded','true');
@@ -13496,7 +13505,7 @@ function afterBind(b){if(O.lm==='setup')setTimeout(renderSetup,0);const [t,a,f]=
  if(t==='S'&&a==='weight'&&O.lm!=='carton'){if(O.lm==='bundle')renderForm();else renderPlan()}
  if(t==='S'&&a==='btype'&&O.lm==='list')renderPlan();
  if(t==='newp')return;
- if(t==='spec'){persist();renderSpecs();renderPlan();return}
+ if(t==='spec'){syncSpecNames();persist();renderSpecs();renderPlan();const s=SPECS.find(x=>x.id===a);const e=s&&document.querySelector(`[data-spn="${s.id}"]`);if(e)e.textContent=s.name;return}
  if(t==='il'){LS.set('lg.ilist',ILIST);schedule();return}
  if(t==='plan')schedule();else update()}
 document.addEventListener('click',e=>{const t=e.target;
@@ -13552,8 +13561,8 @@ function lotExtra(l,i){const ks=lotKeys();if(!ks.length)return '';
 function lotsTable(){
  const ex=expOn();
  const rows=(O.ui==='basic'?B.lots.slice(0,1):B.lots).map((l,i)=>{const auto=totalKg({...S,...l,kg:''});return `<div class="lotc">
-  <div class="fl"><div class="flh"><label for="lt-${i}">Lot ${B.lots.length>1?i+1:''}</label>${i===0?pinBtn('lot'):''}</div><input type="text" id="lt-${i}" data-lot="${i}.lot" value="${esc(l.lot)}" placeholder="Lot number"></div>
-  <div class="fl"><div class="flh"><label for="lz-${i}">Size</label>${i===0?pinBtn('size'):''}</div>${ddHTML('size',l.size||'','lot:'+i+':size','lz-'+i)}</div>
+  <div class="fl"><div class="flh"><label for="lt-${i}"><span>Production code (lot number)</span>${B.lots.length>1?' '+(i+1):''}</label>${i===0?pinBtn('lot'):''}</div><input type="text" id="lt-${i}" data-lot="${i}.lot" value="${esc(l.lot)}" placeholder="e.g. DKM573/6019"></div>
+  <div class="fl"><div class="flh"><label for="lz-${i}">Quality</label>${i===0?pinBtn('qual'):''}</div>${ddHTML('qual',l.qual||'','lot:'+i+':qual','lz-'+i)}</div>
   <div class="fl lx">${B.lots.length>1?`<button type="button" class="xbtn" data-dellot="${i}" tabindex="-1" aria-label="Remove lot ${i+1}">×</button>`:''}</div>
   <div class="fl"><div class="flh"><label for="lp-${i}">Production date</label>${i===0?pinBtn('prod'):''}</div><input type="date" id="lp-${i}" data-lot="${i}.prod" value="${esc(l.prod)}"></div>
   ${ex?`<div class="fl"><div class="flh"><label for="le-${i}">Expiry date <em>${l.expA===false?'by hand':'auto +'+(+O.shelf||18)+' mo'}</em></label>${i===0?pinBtn('exp'):''}</div><input type="date" id="le-${i}" data-lot="${i}.exp" value="${esc(l.exp)}"></div>`:''}
@@ -13584,10 +13593,10 @@ function bxField(k){
 const BUNDLE_LEVEL=['btype','bTot','bCont'];
 function lotKeys(){if(O.lm!=='bundle')return [];return formKeys().filter(k=>!BUNDLE_LEVEL.includes(k)&&!isKept(k))}
 function formKeys(){
- const on=optOn();const prodF=['product','form','format','weight','mfr','order','country',...(tempOn()?['temp']:[]),...on.filter(o=>o.group==='prod').map(o=>o.k)];const ship=on.filter(o=>o.group!=='prod').map(o=>o.k);
+ const on=optOn();const prodF=['product','form','format','size','weight','mfr','order','country',...(tempOn()?['temp']:[]),...on.filter(o=>o.group==='prod').map(o=>o.k)];const ship=on.filter(o=>o.group!=='prod').map(o=>o.k);
  if(O.lm==='bundle')return ['btype','bTot','bCont',...prodF,...ship];
  if(O.lm==='list')return ['btype',...prodF,...ship];
- return ['lot','size','prod',...(expOn()?['exp']:[]),...(OPTS.packOn?['innerq','innert','innerw']:[]),...prodF,...ship];
+ return ['lot','qual','prod',...(expOn()?['exp']:[]),...(OPTS.packOn?['innerq','innert','innerw']:[]),...prodF,...ship];
 }
 function renderForm(){
  const keys=formKeys();const vary=keys.filter(k=>!isKept(k)),kept=keys.filter(k=>isKept(k));
@@ -13629,11 +13638,11 @@ form.addEventListener('click',e=>{
  const dc=t.closest('[data-delchoice]');
  if(dc){const k=dc.dataset.delchoice,f=FDEF(k),v=String(S[k]??'');if(!isListed(k,v))return;const same=c=>f.num?numFmt(c)===numFmt(v):c===v;
   setChips(k,getChips(k).filter(c=>!same(c)));const pm=(f.presets||[]).map(String).filter(same);if(pm.length){const h=getHidden(k);setHidden(k,[...h,...pm])}S[k]='';rerenderField(k);update();toast(`Removed “${v}” from the list`);return}
- const pn=t.closest('[data-pin]');if(pn){const k=pn.dataset.pin;if(O.lm==='bundle'&&!['lot','size','prod','exp','bTot','bCont','btype'].includes(k)){if(!isKept(k)){const v=B.lots[0]?.[k];if(v!=null)S[k]=v}else for(const l of B.lots)l[k]=S[k]??''}O.keep=isKept(k)?O.keep.filter(x=>x!==k):[...(O.keep||[]),k];persist();renderForm();const el=form.querySelector(`[data-pin="${k}"]`);if(el){el.closest('.fl').classList.add('moved');el.focus({preventScroll:false})}toast(isKept(k)?'Kept — it stays the same for every label':'Moved up — it will be cleared for each new label');return}
+ const pn=t.closest('[data-pin]');if(pn){const k=pn.dataset.pin;if(O.lm==='bundle'&&!['lot','qual','prod','exp','bTot','bCont','btype'].includes(k)){if(!isKept(k)){const v=B.lots[0]?.[k];if(v!=null)S[k]=v}else for(const l of B.lots)l[k]=S[k]??''}O.keep=isKept(k)?O.keep.filter(x=>x!==k):[...(O.keep||[]),k];persist();renderForm();const el=form.querySelector(`[data-pin="${k}"]`);if(el){el.closest('.fl').classList.add('moved');el.focus({preventScroll:false})}toast(isKept(k)?'Kept — it stays the same for every label':'Moved up — it will be cleared for each new label');return}
  const ok=t.closest('[data-addok]');if(ok){addChoice(ok.dataset.addok);return}
  const cc=t.closest('[data-addcancel]');if(cc){form.querySelector(`[data-box="${cc.dataset.addcancel}"]`).hidden=true;$('#in-'+cc.dataset.addcancel).focus();return}
  if(t.closest('[data-expauto]')){S.expA=true;S.exp=autoExp(S.prod);rerenderField('exp');update();return}
- if(t.id==='addLot'){const last=B.lots[B.lots.length-1]||{};B.lots.push({...Object.fromEntries(lotKeys().map(k=>[k,last[k]??S[k]??''])),id:uid(),lot:'',size:last.size||'',prod:last.prod||'',exp:last.exp||'',expA:last.expA,units:'',kg:''});renderForm();update();const n=form.querySelector(`[data-lot="${B.lots.length-1}.lot"]`);if(n)n.focus();return}
+ if(t.id==='addLot'){const last=B.lots[B.lots.length-1]||{};B.lots.push({...Object.fromEntries(lotKeys().map(k=>[k,last[k]??S[k]??''])),id:uid(),lot:'',qual:last.qual||'',prod:last.prod||'',exp:last.exp||'',expA:last.expA,units:'',kg:''});renderForm();update();const n=form.querySelector(`[data-lot="${B.lots.length-1}.lot"]`);if(n)n.focus();return}
  const dl=t.closest('[data-dellot]');if(dl){B.lots.splice(+dl.dataset.dellot,1);renderForm();update();return}
  const dop=t.closest('[data-delopt]');if(dop){e.preventDefault();const k=dop.dataset.delopt;OPTS.custom=OPTS.custom.filter(c=>c.k!==k);delete OPTS.on[k];renderForm();update();return}
  if(t.id==='addOpt'){addOpt();return}
@@ -13691,7 +13700,7 @@ function validate(){
  for(const el of form.querySelectorAll('.ddb[data-bind^="S:"]')){const k=el.dataset.dd;el.classList.toggle('bad',['product','weight'].includes(k)&&!String(S[k]??'').trim())}
  for(const el of form.querySelectorAll('[data-in],[data-sel],[data-country]')){const k=el.dataset.in||el.dataset.sel||'country';const f=FDEF(k);if(!f||f.group||k==='exp')continue;
   let bad;if(k==='country')bad=!CBY[S.country];else if(f.type==='date')bad=!isDate(S[k]);else bad=!String(S[k]??'').trim();
-  if(['size','mfr','order','temp','btype','format','form','innerq','innert','innerw'].includes(k))bad=false;
+  if(['qual','size','mfr','order','temp','btype','format','form','innerq','innert','innerw'].includes(k))bad=false;
   el.classList.toggle('bad',bad)}
  for(const el of form.querySelectorAll('[data-lot]')){const [i,f]=el.dataset.lot.split('.');const v=B.lots[+i][f];if(f==='lot')el.classList.toggle('bad',!String(v).trim());if(f==='prod')el.classList.toggle('bad',!isDate(v))}
  markEmpty();
@@ -13701,8 +13710,9 @@ function validate(){
 /* ---------- saved products (full-width bar) ---------- */
 const specSel=$('#specSel');
 const specOf=()=>{const f={};for(const k of specKeys())f[k]=S[k]??'';return f};
-const specApply=f=>{const o={};for(const k of specKeys())if(k in f)o[k]=f[k];return o};
-function renderSpecs(){
+/* only the fields a saved choice actually holds are applied — empty ones stay to be chosen on the label */
+const specApply=f=>{const o={};for(const k of specKeys())if(k in f&&String(f[k]??'').trim()!=='')o[k]=f[k];return o};
+function renderSpecs(){syncSpecNames();
  specSel.innerHTML=`<option value="">${O.ui==='basic'?'— Choose a product —':'— Not saved: product as entered in the form —'}</option>`+SPECS.map(s=>`<option value="${s.id}"${s.id===S._spec?' selected':''}>${esc(s.name)}</option>`).join('');
  if(!SPECS.find(s=>s.id===S._spec))S._spec='';
  specState();
@@ -13719,7 +13729,7 @@ specSel.addEventListener('change',()=>{if(O.ui==='basic')setTimeout(()=>{const l
  renderForm();toast(`Loaded “${s.name}”`)}update()});
 $('#specNew').onclick=()=>{$('#specNameBox').hidden=false;const i=$('#specName');i.value=specName(S);i.focus();i.select()};
 $('#specCancel').onclick=()=>{$('#specNameBox').hidden=true};
-function saveSpec(){const name=($('#specName').value||'').trim()||specName(S);if(!name)return;
+function saveSpec(){const name=specName(S);if(!name)return;
  const ex=SPECS.find(s=>s.name.toLowerCase()===name.toLowerCase());if(ex){ex.f=specOf();S._spec=ex.id;toast(`Updated “${name}”`)}else{const s={id:uid(),name,f:specOf()};SPECS.push(s);S._spec=s.id;toast(`Saved “${name}”`)}
  $('#specNameBox').hidden=true;renderSpecs();renderPlan();update()}
 $('#specSave').onclick=saveSpec;$('#specName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveSpec()}if(e.key==='Escape')$('#specNameBox').hidden=true});
@@ -13733,18 +13743,18 @@ function renderProducts(){
  if(!SPECS.length){el.innerHTML='<p class="hint">No saved products yet. Fill in the New product card above and click Save product.</p>';return}
  const cols=SPEC_COLS();
  el.innerHTML=SPECS.map(s=>`<div class="pcard${s.id===S._spec?' cur':''}">
-  <div class="pch"><input type="text" data-spn="${s.id}" value="${esc(s.name)}" aria-label="Saved product name"><button type="button" class="btn sm" data-puse="${s.id}">Use</button><button type="button" class="btn sm ghost" data-pdup="${s.id}">Duplicate</button><button type="button" class="btn sm danger" data-pdel="${s.id}">Delete</button></div>
+  <div class="pch"><div class="npname" data-spn="${s.id}">${esc(s.name)}</div><button type="button" class="btn sm" data-puse="${s.id}">Use</button><button type="button" class="btn sm ghost" data-pdup="${s.id}">Duplicate</button><button type="button" class="btn sm danger" data-pdel="${s.id}">Delete</button></div>
   <div class="pcg">${cols.map(k=>`<div class="fl"><label for="sp-${s.id}-${k}">${esc(FDEF(k).label)}${FDEF(k).unit?' <em>'+esc(FDEF(k).unit)+'</em>':''}</label>${ddHTML(k,s.f[k]??'','spec:'+s.id+':'+k,'sp-'+s.id+'-'+k)}</div>`).join('')}</div></div>`).join('');
 }
 let NEWP={};
 function renderChooser(){const e=$('#specChooserSum');if(e)e.textContent=specKeys().map(k=>tr1(FDEF(k)?.label||k)).join(', ')}
-function renderNewP(){renderChooser();const cols=SPEC_COLS();$('#npFields').innerHTML=cols.map(k=>`<div class="fl"><label for="np-${k}">${esc(FDEF(k).label)}${FDEF(k).unit?' <em>'+esc(FDEF(k).unit)+'</em>':''}${['product','weight'].includes(k)?' <em class="req">required</em>':''}</label>${ddHTML(k,NEWP[k]??'','newp:x:'+k,'np-'+k)}</div>`).join('');$('#npName').placeholder=specName(NEWP)||'Name (filled in automatically if left blank)'}
-function saveNewP(nameEl){if(!String(NEWP.product||'').trim()||!numFmt(NEWP.weight)){toast('Choose at least the product name and the net weight');return false}
- const f={};for(const k of SPEC_COLS())f[k]=NEWP[k]??'';const name=(nameEl.value||'').trim()||specName(f);
+function renderNewP(){renderChooser();const cols=SPEC_COLS();$('#npFields').innerHTML=cols.map(k=>`<div class="fl"><label for="np-${k}">${esc(FDEF(k).label)}${FDEF(k).unit?' <em>'+esc(FDEF(k).unit)+'</em>':''}</label>${ddHTML(k,NEWP[k]??'','newp:x:'+k,'np-'+k)}</div>`).join('');(()=>{const n=$('#npName'),s=specName(NEWP);n.textContent=s||tr1('The name is built from the fields you choose');n.classList.toggle('empty',!s)})()}
+function saveNewP(){if(!SPEC_COLS().some(k=>String(NEWP[k]??'').trim())){toast(trMsg(T=>T('Choose at least one field')));return false}
+ const f={};for(const k of SPEC_COLS())f[k]=NEWP[k]??'';const name=specName(f);
  if(SPECS.some(s=>s.name.toLowerCase()===name.toLowerCase())){toast(`“${name}” already exists — give it another name`);return false}
- const s={id:uid(),name,f};SPECS.unshift(s);NEWP={};nameEl.value='';persist();renderSpecs();renderProducts();renderPlan();toast(`Saved “${name}”`);return true}
-$('#npSave').onclick=()=>saveNewP($('#npName'));
-$('#npReset').onclick=()=>{NEWP={};$('#npName').value='';renderNewP()};
+ const s={id:uid(),name,f};SPECS.unshift(s);NEWP={};persist();renderSpecs();renderProducts();renderPlan();toast(`Saved “${name}”`);return true}
+$('#npSave').onclick=()=>saveNewP();
+$('#npReset').onclick=()=>{NEWP={};renderNewP()};
 $('#prodList').addEventListener('input',e=>{const t=e.target;if(t.dataset.spn){const s=SPECS.find(x=>x.id===t.dataset.spn);if(s){s.name=t.value;persist();renderSpecs();renderPlan()}}});
 $('#prodList').addEventListener('click',e=>{const t=e.target;
  const u=t.closest('[data-puse]');if(u){const s=SPECS.find(x=>x.id===u.dataset.puse);if(!s)return;Object.assign(S,specApply(s.f));S._spec=s.id;O.lm=O.lastLm&&O.lastLm!=='products'?O.lastLm:'carton';VIEW=0;syncOut();renderSpecs();renderForm();renderPlan();update();toast(`Using “${s.name}”`);return}
@@ -13755,7 +13765,7 @@ $('#pNew').onclick=()=>{const s={id:uid(),name:specName(S)||'New product',f:spec
 
 /* ---------- bundle list ---------- */
 const planEl=$('#plan');
-function newBundle(c,lines){const n=Math.max(0,...c.bundles.map(b=>+intFmt(b.num)||0))+1;return {id:uid(),num:String(n),type:S.btype||'Pallet',lines:lines||[{id:uid(),pid:SPECS[0]?SPECS[0].id:'',lot:'',size:'',prod:'',exp:'',expA:true,units:'',kg:''}]}}
+function newBundle(c,lines){const n=Math.max(0,...c.bundles.map(b=>+intFmt(b.num)||0))+1;return {id:uid(),num:String(n),type:S.btype||'Pallet',lines:lines||[{id:uid(),pid:SPECS[0]?SPECS[0].id:'',lot:'',qual:'',prod:'',exp:'',expA:true,units:'',kg:''}]}}
 function specFields(pid){const s=SPECS.find(x=>x.id===pid);if(s)return specApply(s.f);return specOf()}
 function renderPlan(){setTimeout(markEmpty,0);
  if(O.lm!=='list')return;
@@ -13769,7 +13779,7 @@ function renderPlan(){setTimeout(markEmpty,0);
    <td>${li===0?`<select data-b="${ci}.${bi}.type" aria-label="Bundle type">${types.map(t=>`<option ${t===b.type?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}</td>
    <td><select data-l="${p}.pid" aria-label="Product">${opts(l.pid)}</select></td>
    <td><input type="text" data-l="${p}.lot" value="${esc(l.lot)}" placeholder="Lot" aria-label="Lot" class="${l.lot.trim()?'':'bad'}"></td>
-   <td>${ddHTML('size',l.size||'','plan:'+ci+'.'+bi+'.'+li+':size','pz-'+p.replace(/\./g,'-'))}</td>
+   <td>${ddHTML('qual',l.qual||'','plan:'+ci+'.'+bi+'.'+li+':qual','pz-'+p.replace(/\./g,'-'))}</td>
    <td><input type="date" data-l="${p}.prod" value="${esc(l.prod)}" aria-label="Production date" class="${isDate(l.prod)?'':'bad'}"></td>
    ${expOn()?`<td><input type="date" data-l="${p}.exp" value="${esc(l.exp)}" aria-label="Expiry date" title="Auto: production + ${+O.shelf||18} months unless you change it"></td>`:''}
    <td><input class="num" type="text" inputmode="numeric" data-l="${p}.units" value="${esc(l.units)}" placeholder="blank" aria-label="Units"></td>
@@ -13777,7 +13787,7 @@ function renderPlan(){setTimeout(markEmpty,0);
    <td style="white-space:nowrap">${li===0?`<button type="button" class="btn sm ghost" data-act2="addline" data-p="${ci}.${bi}">+ Lot</button> <span class="dupg"><button type="button" class="btn sm ghost" data-act2="dupb" data-p="${ci}.${bi}">Duplicate</button><span class="dup"><span class="mute">×</span><input type="number" class="dupn" min="1" max="500" value="1" inputmode="numeric" aria-label="How many copies to add" title="How many copies to add"></span></span> <button type="button" class="btn sm danger icon" data-act2="delb" data-p="${ci}.${bi}" aria-label="Delete bundle">×</button>`:`<button type="button" class="btn sm danger icon" data-act2="delline" data-p="${p}" aria-label="Remove lot line">×</button>`}</td></tr>`}).join('')).join('');
   const open=!c.collapsed;
   return `<div class="ctn${open?'':' closed'}"><div class="ctnh"><button type="button" class="ctog" data-act2="togc" data-p="${ci}" aria-expanded="${open}" aria-label="${open?'Hide':'Show'} the bundles of container ${ci+1}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 5l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Container ${ci+1}</b></button><input type="text" data-c="${ci}" value="${esc(c.ref)}" placeholder="Container no. (optional)" aria-label="Container number"><span class="sum">${c.bundles.length} bundle${c.bundles.length===1?'':'s'} · ${lines} lot line${lines===1?'':'s'} · ${thou(units)} units · ${thou(+kg.toFixed(3))} kg (known)</span><button type="button" class="btn sm danger" data-act2="delc" data-p="${ci}">Remove container</button></div>
-  ${open?`<div class="scroll"><table class="pl"><thead><tr><th>Bundle #</th><th>Type</th><th>Product</th><th>Lot</th><th>Size</th><th>Production</th>${expOn()?'<th>Expiry</th>':''}<th>Qty (units)</th><th>Total kg</th><th></th></tr></thead><tbody>${body||''}</tbody></table></div>
+  ${open?`<div class="scroll"><table class="pl"><thead><tr><th>Bundle #</th><th>Type</th><th>Product</th><th>Production code</th><th>Quality</th><th>Production</th>${expOn()?'<th>Expiry</th>':''}<th>Qty (units)</th><th>Total kg</th><th></th></tr></thead><tbody>${body||''}</tbody></table></div>
   <div class="ctnf"><button type="button" class="btn sm" data-act2="addb" data-p="${ci}">+ Bundle</button><span class="mute small">Adds bundle ${Math.max(0,...c.bundles.map(x=>+intFmt(x.num)||0))+1} to container ${ci+1}</span></div>`:''}</div>`}).join('');
 }
 planEl.addEventListener('input',e=>{const t=e.target;
@@ -13793,7 +13803,7 @@ planEl.addEventListener('click',e=>{const b=e.target.closest('[data-act2]');if(!
  if(a==='togc'){C.collapsed=!C.collapsed;LS.set('lg.plan',PLAN);renderPlan();return}
  if(a==='addb'){C.bundles.push(newBundle(C));C.collapsed=false}
  if(a==='delc'){PLAN.containers.splice(p[0],1)}
- if(a==='addline'){const bb=C.bundles[p[1]];const last=bb.lines[bb.lines.length-1];bb.lines.push({id:uid(),pid:last?last.pid:'',lot:'',size:last?last.size||'':'',prod:last?last.prod:'',exp:last?last.exp:'',expA:last?last.expA:true,units:'',kg:''})}
+ if(a==='addline'){const bb=C.bundles[p[1]];const last=bb.lines[bb.lines.length-1];bb.lines.push({id:uid(),pid:last?last.pid:'',lot:'',qual:last?last.qual||'':'',prod:last?last.prod:'',exp:last?last.exp:'',expA:last?last.expA:true,units:'',kg:''})}
  if(a==='dupb'){const src=C.bundles[p[1]];const n=dupCount(b);let at=p[1]+1;for(let k=0;k<n;k++){const nb=newBundle(C,src.lines.map(l=>({...l,id:uid()})));nb.type=src.type;C.bundles.splice(at++,0,nb)}if(n>1)toast(`Added ${n} copies of bundle ${src.num}`)}
  if(a==='delb')C.bundles.splice(p[1],1);
  if(a==='delline')C.bundles[p[1]].lines.splice(p[2],1);
@@ -13808,20 +13818,20 @@ $('#pasteGo').onclick=()=>{
  const rows=txt.split(/\r?\n/).map(r=>r.split(r.includes('\t')?'\t':(r.includes(';')?';':','))).filter(r=>r.some(c=>c.trim()));
  if(rows.length&&/container|bundle|lot/i.test(rows[0].join(' '))&&!/\d{4}-\d{2}/.test(rows[0].join(' ')))rows.shift();
  const plan=$('#pasteReplace').checked?{containers:[]}:JSON.parse(JSON.stringify(PLAN));let bad=[],n=0;
- for(const [i,r] of rows.entries()){const [cref='',bn='',type='',prod='',lot='',sz='',pd='',ed='',un='',kg='']=r.map(c=>c.trim());if(sz)ensureListed('size',sz);
+ for(const [i,r] of rows.entries()){const [cref='',bn='',type='',prod='',lot='',sz='',pd='',ed='',un='',kg='']=r.map(c=>c.trim());if(sz)ensureListed('qual',sz);
   let pid='';if(prod){const s=SPECS.find(x=>x.name.toLowerCase()===prod.toLowerCase());if(!s){bad.push(`row ${i+1}: product “${prod}” not saved`);continue}pid=s.id}
   let C=plan.containers.find(c=>c.ref===cref);if(!C){C={id:uid(),ref:cref,bundles:[]};plan.containers.push(C)}
   const num=intFmt(bn)||String(Math.max(0,...C.bundles.map(b=>+b.num||0))+1);
   let Bd=C.bundles.find(b=>b.num===num);if(!Bd){Bd={id:uid(),num,type:type||S.btype||'Pallet',lines:[]};C.bundles.push(Bd)}
-  const P=parseDate(pd),E=parseDate(ed);Bd.lines.push({id:uid(),pid,lot,size:sz,prod:P,exp:E||autoExp(P),expA:!E,units:intFmt(un),kg:numFmt(kg)});n++}
+  const P=parseDate(pd),E=parseDate(ed);Bd.lines.push({id:uid(),pid,lot,qual:sz,prod:P,exp:E||autoExp(P),expA:!E,units:intFmt(un),kg:numFmt(kg)});n++}
  PLAN=plan;renderPlan();update();toast(`Imported ${n} line${n===1?'':'s'}`+(bad.length?` · skipped ${bad.length}: ${bad.slice(0,3).join('; ')}`:''));if(!bad.length){$('#pasteArea').value='';$('#pasteBox').hidden=true}
 };
 $('#saveList').onclick=()=>{const used=new Set(PLAN.containers.flatMap(c=>c.bundles.flatMap(b=>b.lines.map(l=>l.pid))));saveFile(`bundle_list_${ascii(S.order)||'order'}.json`.replace(/[^A-Za-z0-9._-]+/g,'-'),JSON.stringify({kind:'denis-bundle-list',v:1,plan:PLAN,specs:SPECS.filter(s=>used.has(s.id)),shipment:Object.fromEntries(['order','btype',...optFields().filter(o=>o.group!=='prod').map(o=>o.k)].map(k=>[k,S[k]??'']))},null,1),'application/json')};
 $('#openList').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.kind!=='denis-bundle-list')throw 0;
  for(const s of j.specs||[])if(!SPECS.find(x=>x.id===s.id))SPECS.push(s);Object.assign(S,j.shipment||{});PLAN=j.plan||{containers:[]};renderForm();renderPlan();update();toast('List opened')}catch(err){toast('That file is not a saved bundle list')}e.target.value=''};
 $('#csvList').onclick=()=>{const q=v=>{v=String(v??'');return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
- const out=[['Container','Container no.','Bundle #','Type','Product','Size','Producer','Lot','Production date','Expiry date','Units','Unit kg','Total kg'].join(',')];
- PLAN.containers.forEach((c,ci)=>c.bundles.forEach(b=>b.lines.forEach(l=>{const d={...specFields(l.pid),...l};out.push([ci+1,c.ref,b.num,b.type,desc(d),l.size||'',d.mfr,l.lot,l.prod,l.exp,intFmt(l.units),numFmt(d.weight),totalKg(d)].map(q).join(','))})));
+ const out=[['Container','Container no.','Bundle #','Type','Product','Size','Producer','Production code','Quality','Production date','Expiry date','Units','Unit kg','Total kg'].join(',')];
+ PLAN.containers.forEach((c,ci)=>c.bundles.forEach(b=>b.lines.forEach(l=>{const d={...specFields(l.pid),...l};const sz=d.size||S.size||'';out.push([ci+1,c.ref,b.num,b.type,desc(d),sz,d.mfr,l.lot,l.qual||'',l.prod,l.exp,intFmt(l.units),numFmt(d.weight),totalKg(d)].map(q).join(','))})));
  if(out.length<2){toast('The list is empty');return}saveFile(`packing_list_${ascii(S.order)||'order'}.csv`.replace(/[^A-Za-z0-9._-]+/g,'-'),'﻿'+out.join('\r\n'),'text/csv')};
 const dupCount=btn=>{const i=btn.closest('.dupg')?.querySelector('.dupn');return Math.max(1,Math.min(500,parseInt(i&&i.value,10)||1))};
 let schT;const schedule=()=>{clearTimeout(schT);schT=setTimeout(update,180)};
@@ -13829,15 +13839,15 @@ let schT;const schedule=()=>{clearTimeout(schT);schT=setTimeout(update,180)};
 /* ---------- jobs ---------- */
 function jobsView(){const J=jobs();if(O.serOn)for(const j of J)if(j.kind==='carton')j.d={...j.d,serial:fmtSerial(SERNEXT)};return J}
 function jobs(){
- const ship={...S};for(const k of ['lot','size','prod','exp','units','kg','_spec','expA'])delete ship[k];
+ const ship={...S};for(const k of ['lot','qual','prod','exp','units','kg','_spec','expA'])delete ship[k];
  const fix=j=>{if(!expOn())j.d.exp='';if(!tempOn())j.d.temp='';if(!OPTS.packOn||j.kind==='bundle'){delete j.d.innerq;delete j.d.innert;delete j.d.innerw}return j};
  if(O.lm==='carton')return [fix({kind:'carton',d:{...S},copies:Math.max(1,+O.copies||1)})];
- if(O.lm==='ilist')return ILIST.map(r=>fix({kind:'carton',d:{...ship,...rowFields(r),...(r.pack||{innerq:'',innert:'',innerw:''}),lot:r.lot,size:r.size||'',prod:r.prod,exp:r.exp},copies:Math.max(1,+intFmt(r.copies)||1)}));
+ if(O.lm==='ilist')return ILIST.map(r=>fix({kind:'carton',d:{...ship,...rowFields(r),...(r.pack||{innerq:'',innert:'',innerw:''}),lot:r.lot,qual:r.qual||'',prod:r.prod,exp:r.exp},copies:Math.max(1,+intFmt(r.copies)||1)}));
  const cp=Math.max(1,+O.bcopies||1);
- if(O.lm==='bundle')return (O.ui==='basic'?B.lots.slice(0,1):B.lots).map(l=>fix({kind:'bundle',d:{...S,...Object.fromEntries(lotKeys().map(k=>[k,l[k]??S[k]??''])),lot:l.lot,size:l.size||'',prod:l.prod,exp:l.exp,units:l.units,kg:l.kg,bnum:intFmt(B.num),bof:intFmt(B.total),btype:S.btype,container:B.container},copies:cp}));
+ if(O.lm==='bundle')return (O.ui==='basic'?B.lots.slice(0,1):B.lots).map(l=>fix({kind:'bundle',d:{...S,...Object.fromEntries(lotKeys().map(k=>[k,l[k]??S[k]??''])),lot:l.lot,qual:l.qual||'',prod:l.prod,exp:l.exp,units:l.units,kg:l.kg,bnum:intFmt(B.num),bof:intFmt(B.total),btype:S.btype,container:B.container},copies:cp}));
  const out=[];
  for(const c of PLAN.containers)for(const b of c.bundles)for(const l of b.lines){
-  const d={...ship,...specFields(l.pid),lot:l.lot,size:l.size||'',prod:l.prod,exp:l.exp,units:l.units,kg:l.kg,bnum:b.num,bof:String(c.bundles.length),btype:b.type,container:c.ref};
+  const d={...ship,...specFields(l.pid),lot:l.lot,qual:l.qual||'',prod:l.prod,exp:l.exp,units:l.units,kg:l.kg,bnum:b.num,bof:String(c.bundles.length),btype:b.type,container:c.ref};
   fix({d});
   if(O.what!=='carton')out.push({kind:'bundle',d,copies:cp});
   if(O.what!=='bundle'){const u=+intFmt(l.units)||0;if(u)out.push({kind:'carton',d,copies:u})}}
@@ -13868,7 +13878,7 @@ function qrFor(J){const p=payloadFor(J),key=O.ecc+p;if(QRC.has(key))return QRC.g
 function rowsFor(J){const d=J.d,w=numFmt(d.weight),r=[];
  r.push(['Producer',d.mfr],['Product',desc(d)],['Size',d.size]);
  if(J.kind==='carton')r.push(['Net weight',w?w+' kg':'']);
- r.push(['Production lot',d.lot],['Production date',d.prod],...(expOn()?[['Expiry date',d.exp]]:[]),['Origin',(CBY[d.country]||'').toUpperCase()]);
+ r.push(['Production code',d.lot],...(String(d.qual||'').trim()?[['Quality',d.qual]]:[]),['Production date',d.prod],...(expOn()?[['Expiry date',d.exp]]:[]),['Origin',(CBY[d.country]||'').toUpperCase()]);
  if(J.kind==='bundle'){const u=intFmt(d.units),k=totalKg(d);
   r.push(['Quantity (units)',u?`${thou(u)}${w?' × '+w+' kg':''}`:'',u?'':(w?`× ${w} kg`:'')]);
   r.push(['Total net weight',k?thou(k)+' kg':'',k?'':'kg'])}
@@ -14081,7 +14091,7 @@ function syncOut(){
 /* ---------- keep / clear for next label ---------- */
 function clearUnkept(){
  if(O.lm==='list')return;
- const keys=formKeys().filter(k=>!['bTot','bCont','exp'].includes(k));if(O.lm==='bundle')keys.push('lot','size','prod');
+ const keys=formKeys().filter(k=>!['bTot','bCont','exp'].includes(k));if(O.lm==='bundle')keys.push('lot','qual','prod');
  let prodCleared=false;
  for(const k of keys){if(isKept(k))continue;if(S[k]!==''&&specKeys().includes(k))prodCleared=true;S[k]=k==='temp'?String(O.tempDef||'-18'):''}
  if(!isKept('exp')){if(isKept('prod')&&S.expA!==false)S.exp=autoExp(S.prod);else{S.exp='';S.expA=true}}
@@ -14160,7 +14170,7 @@ function addFormToList(){
  if(miss.length){toast('Missing: '+miss.join(', '));return}
  const s=SPECS.find(x=>x.id===S._spec);const cur=specOf();const same=s&&Object.keys(cur).every(k=>String(s.f[k]??'')===String(cur[k]??''));
  const cp=Math.max(1,+intFmt($('#addCopies')?.value)||1);
- ILIST.push({id:uid(),pid:same?s.id:'',f:same?null:cur,lot:S.lot,size:S.size||'',prod:S.prod,exp:S.exp||'',expA:S.expA!==false,copies:String(cp),pack:OPTS.packOn?{innerq:S.innerq||'',innert:S.innert||'',innerw:S.innerw||''}:null});
+ ILIST.push({id:uid(),pid:same?s.id:'',f:same?null:cur,lot:S.lot,qual:S.qual||'',prod:S.prod,exp:S.exp||'',expA:S.expA!==false,copies:String(cp),pack:OPTS.packOn?{innerq:S.innerq||'',innert:S.innert||'',innerw:S.innerw||''}:null});
  LS.set('lg.ilist',ILIST);renderIlist();toast(`Added to the list — ${ILIST.length} row${ILIST.length>1?'s':''}, ${thou(ilistTotal())} labels`);
  if(O.autoclear)clearUnkept();else update();
 }
@@ -14171,11 +14181,11 @@ function renderIlist(){setTimeout(markEmpty,0);
  if(!ILIST.length){ilistEl.innerHTML='<p class="hint" style="margin-top:12px">The list is empty. Fill in the form below and click <b>Add to list</b>, or paste rows from Excel.</p>';$('#ilistSum').textContent='';return}
  $('#ilistSum').textContent=`${ILIST.length} row${ILIST.length>1?'s':''} · ${thou(ilistTotal())} labels`;
  const opts=r=>(r.f||!r.pid?`<option value="" ${!r.pid?'selected':''}>${esc(r.f?specName(r.f)+' (not saved)':'Product in the form')}</option>`:'')+SPECS.map(s=>`<option value="${s.id}" ${s.id===r.pid?'selected':''}>${esc(s.name)}</option>`).join('');
- ilistEl.innerHTML=`<div class="scroll"><table class="pl il"><thead><tr><th>#</th><th>Product</th><th>Lot</th><th>Size</th><th>Production</th>${ex?'<th>Expiry</th>':''}<th>Copies</th><th></th></tr></thead><tbody>${ILIST.map((r,i)=>`<tr>
+ ilistEl.innerHTML=`<div class="scroll"><table class="pl il"><thead><tr><th>#</th><th>Product</th><th>Production code</th><th>Quality</th><th>Production</th>${ex?'<th>Expiry</th>':''}<th>Copies</th><th></th></tr></thead><tbody>${ILIST.map((r,i)=>`<tr>
   <td class="mute">${i+1}</td>
   <td><select data-il="${i}.pid" aria-label="Product">${opts(r)}</select></td>
   <td><input type="text" data-il="${i}.lot" value="${esc(r.lot)}" aria-label="Lot" class="${String(r.lot).trim()?'':'bad'}"></td>
-  <td>${ddHTML('size',r.size||'','il:'+i+':size','ilz-'+i)}</td>
+  <td>${ddHTML('qual',r.qual||'','il:'+i+':qual','ilz-'+i)}</td>
   <td><input type="date" data-il="${i}.prod" value="${esc(r.prod)}" aria-label="Production date" class="${isDate(r.prod)?'':'bad'}"></td>
   ${ex?`<td><input type="date" data-il="${i}.exp" value="${esc(r.exp)}" aria-label="Expiry date"></td>`:''}
   <td><input class="num" type="text" inputmode="numeric" data-il="${i}.copies" value="${esc(r.copies)}" aria-label="Copies"></td>
@@ -14196,8 +14206,8 @@ $('#ilPasteGo').onclick=()=>{const txt=$('#ilPasteArea').value.trim();if(!txt)re
  let n=0,bad=[];if($('#ilPasteReplace').checked)ILIST=[];
  for(const [i,r] of rows.entries()){const [prod='',lot='',sz='',pd='',ed='',cp='']=r.map(c=>c.trim());let pid='';
   if(prod){const s=SPECS.find(x=>x.name.toLowerCase()===prod.toLowerCase());if(!s){bad.push(`row ${i+1}: “${prod}” is not a saved product`);continue}pid=s.id}
-  if(sz)ensureListed('size',sz);const P=parseDate(pd),E=parseDate(ed);
-  ILIST.push({id:uid(),pid,f:pid?null:specOf(),lot,size:sz,prod:P,exp:E||autoExp(P),expA:!E,copies:intFmt(cp)||'1'});n++}
+  if(sz)ensureListed('qual',sz);const P=parseDate(pd),E=parseDate(ed);
+  ILIST.push({id:uid(),pid,f:pid?null:specOf(),lot,qual:sz,prod:P,exp:E||autoExp(P),expA:!E,copies:intFmt(cp)||'1'});n++}
  LS.set('lg.ilist',ILIST);renderIlist();update();toast(`Imported ${n} row${n===1?'':'s'}`+(bad.length?` · skipped ${bad.length}: ${bad.slice(0,2).join('; ')}`:''));if(!bad.length){$('#ilPasteArea').value='';$('#ilPasteBox').hidden=true}};
 
 /* ================= SERIAL NUMBERS ================= */
@@ -14224,7 +14234,7 @@ let HIST=LS.get('lg.hist',[]);
 const NAMES={};
 async function resolveNames(ids){if(!USERX)return;const need=[...new Set(ids)].filter(x=>x&&!(x in NAMES));if(!need.length)return;try{const ps=await USERX.profiles(need);for(const id of need)NAMES[id]=(ps&&ps[id]&&ps[id].name)||'Someone'}catch(e){}}
 const whoName=id=>id?(NAMES[id]||'…'):(O.myName||'This device');
-function compactJob(j){const keep=['product','form','format','size','weight','mfr','country','temp','order','lot','prod','exp','units','kg','bnum','bof','btype','container','innerq','innert','innerw',...optFields().map(o=>o.k)];const d={};for(const k of keep)if(j.d[k]!=null&&j.d[k]!=='')d[k]=j.d[k];return {kind:j.kind,d,copies:j.copies,...(j.ser0!=null?{ser0:j.ser0,sy:j.sy}:{})}}
+function compactJob(j){const keep=['product','form','format','size','qual','weight','mfr','country','temp','order','lot','prod','exp','units','kg','bnum','bof','btype','container','innerq','innert','innerw',...optFields().map(o=>o.k)];const d={};for(const k of keep)if(j.d[k]!=null&&j.d[k]!=='')d[k]=j.d[k];return {kind:j.kind,d,copies:j.copies,...(j.ser0!=null?{ser0:j.ser0,sy:j.sy}:{})}}
 async function logHistory(stored,act,reprintOf){
  const total=stored.reduce((a,j)=>a+j.copies,0);
  const sj=stored.filter(j=>j.ser0!=null);const serFrom=sj.length?fmtSerial(sj[0].ser0,sj[0].sy):'';const last=sj[sj.length-1];const serTo=sj.length?fmtSerial(last.ser0+last.copies-1,last.sy):'';
@@ -14251,7 +14261,7 @@ function renderHist(){
 function inSerialRange(e,q){const n=serNum(q);if(!e.jobs||isNaN(n))return false;return e.jobs.some(j=>j.ser0!=null&&n>=j.ser0&&n<j.ser0+j.copies)}
 
 /* ---------- History → Jump to: load what was printed back into its module ---------- */
-const JSKIP=new Set(['lot','prod','exp','units','kg','bnum','bof','container','size','serial','innerq','innert','innerw','btype']);
+const JSKIP=new Set(['lot','prod','exp','units','kg','bnum','bof','container','qual','serial','innerq','innert','innerw','btype']);
 function jSame(a,b){return String(a??'').trim().toUpperCase()===String(b??'').trim().toUpperCase()}
 function jMatchSpec(d){const ks=specKeys();return SPECS.find(s=>{const c=ks.filter(k=>k in s.f);return c.length&&c.every(k=>jSame(s.f[k],d[k]))})}
 function jProd(d){const f={};for(const k of specKeys())f[k]=d[k]??'';return f}
@@ -14265,14 +14275,14 @@ function jJump(h){
  if(J.some(j=>String(j.d.exp||'').trim())){OPTS.on.exp=true}
  if(J.some(j=>String(j.d.temp||'').trim())){OPTS.on.temp=true}
  const expA=d=>!d.exp||d.exp===autoExp(d.prod);
- if(mode==='carton'){const d=first;jSetShared(d);Object.assign(S,{lot:d.lot||'',size:d.size||'',prod:d.prod||'',exp:d.exp||'',expA:expA(d),innerq:d.innerq||'',innert:d.innert||'',innerw:d.innerw||''});
+ if(mode==='carton'){const d=first;jSetShared(d);Object.assign(S,{lot:d.lot||'',qual:d.qual||'',prod:d.prod||'',exp:d.exp||'',expA:expA(d),innerq:d.innerq||'',innert:d.innert||'',innerw:d.innerw||''});
   if(d.innerq)OPTS.packOn=true;O.copies=J[0].copies||1}
  else if(mode==='ilist'){jSetShared(first);
-  ILIST=J.map(j=>{const d=j.d,m=jMatchSpec(d);return {id:uid(),pid:m?m.id:'',f:m?null:jProd(d),lot:d.lot||'',size:d.size||'',prod:d.prod||'',exp:d.exp||'',expA:expA(d),copies:String(j.copies||1),pack:d.innerq?{innerq:d.innerq,innert:d.innert||'',innerw:d.innerw||''}:null}});
+  ILIST=J.map(j=>{const d=j.d,m=jMatchSpec(d);return {id:uid(),pid:m?m.id:'',f:m?null:jProd(d),lot:d.lot||'',qual:d.qual||'',prod:d.prod||'',exp:d.exp||'',expA:expA(d),copies:String(j.copies||1),pack:d.innerq?{innerq:d.innerq,innert:d.innert||'',innerw:d.innerw||''}:null}});
   if(J.some(j=>j.d.innerq))OPTS.packOn=true;LS.set('lg.ilist',ILIST)}
  else if(mode==='bundle'){const bj=J.filter(j=>j.kind==='bundle');const L=bj.length?bj:J;const d=L[0].d;jSetShared(d);
   S.btype=d.btype||'';B.num=d.bnum||'';B.total=d.bof||'';B.container=d.container||'';O.bcopies=L[0].copies||1;
-  B.lots=L.map(j=>{const x=j.d,l={id:uid(),lot:x.lot||'',size:x.size||'',prod:x.prod||'',exp:x.exp||'',expA:expA(x),units:x.units||'',kg:x.kg||''};for(const k of lotKeys())if(!(k in l))l[k]=x[k]??'';return l})}
+  B.lots=L.map(j=>{const x=j.d,l={id:uid(),lot:x.lot||'',qual:x.qual||'',prod:x.prod||'',exp:x.exp||'',expA:expA(x),units:x.units||'',kg:x.kg||''};for(const k of lotKeys())if(!(k in l))l[k]=x[k]??'';return l})}
  else if(mode==='list'){const bj=J.filter(j=>j.kind==='bundle'),cj=J.filter(j=>j.kind==='carton');
   O.what=bj.length&&cj.length?'both':bj.length?'bundle':'carton';
   const src=bj.length?bj.map(j=>({d:j.d,units:j.d.units||''})):cj.map(j=>({d:j.d,units:String(j.copies||'')}));
@@ -14285,7 +14295,7 @@ function jJump(h){
   for(const s of src){const d=s.d,ref=d.container||'';let C=plan.containers.find(c=>c.ref===ref);if(!C){C={id:uid(),ref,bundles:[]};plan.containers.push(C)}
    const num=d.bnum||String(C.bundles.length+1);let Bd=C.bundles.find(b=>b.num===num);if(!Bd){Bd={id:uid(),num,type:d.btype||S.btype||'Pallet',lines:[]};C.bundles.push(Bd)}
    const m=jMatchSpec(d);if(Bd.lines.some(l=>l.lot===(d.lot||'')&&l.prod===(d.prod||'')&&l.pid===(m?m.id:'')))continue;
-   Bd.lines.push({id:uid(),pid:m?m.id:'',lot:d.lot||'',size:d.size||'',prod:d.prod||'',exp:d.exp||'',expA:expA(d),units:s.units,kg:d.kg||''})}
+   Bd.lines.push({id:uid(),pid:m?m.id:'',lot:d.lot||'',qual:d.qual||'',prod:d.prod||'',exp:d.exp||'',expA:expA(d),units:s.units,kg:d.kg||''})}
   PLAN=plan;LS.set('lg.plan',PLAN);if(added){renderSpecs();renderProducts();toast(trMsg(T=>added+' '+T('products added to Saved products')))}}
  else return;
  LS.set('lg.opts',OPTS);
@@ -14309,7 +14319,7 @@ $('#histCsv').onclick=()=>{if(!HIST.length){toast('History is empty');return}con
 
 /* ================= SCAN CHECK ================= */
 let SCANS=[];
-const FIELDN={desc:'Product',weight:'Net weight',bkg:'Total net weight',units:'Quantity (units)',innerq:'Units in package',inner:'Package contents',bnum:'Bundle #',serial:'Serial no.',lot:'Lot',prod:'Production date',exp:'Expiry date',country:'Origin',order:'Order number',temp:'Max temperature °C',size:'Size',mfr:'Producer',btype:'Bundle type',container:'Container no.'};
+const FIELDN={qual:'Quality',desc:'Product',weight:'Net weight',bkg:'Total net weight',units:'Quantity (units)',innerq:'Units in package',inner:'Package contents',bnum:'Bundle #',serial:'Serial no.',lot:'Production code',prod:'Production date',exp:'Expiry date',country:'Origin',order:'Order number',temp:'Max temperature °C',size:'Size',mfr:'Producer',btype:'Bundle type',container:'Container no.'};
 function parse15434(raw){
  let s=String(raw||'');
  s=s.replace(/<RS>|\{RS\}|␞|\[RS\]/gi,'\x1e').replace(/<GS>|\{GS\}|␝|\[GS\]/gi,'\x1d').replace(/<EOT>|\{EOT\}|␄|\[EOT\]/gi,'\x04');
@@ -14469,7 +14479,11 @@ async function fsLink(){if(!FS_API){toast('Use Chrome or Edge to link the file')
   FS.h=h;FS.ok=true;FS.name=h.name;await idbSet(h);localStorage.setItem('lg.__at',String(Date.now()));await fsSave();toast('Linked — data is now saved inside '+h.name)}
  catch(e){if(e&&e.name!=='AbortError')toast('Could not link the file')}fsBadge()}
 async function fsReconnect(){try{if((await FS.h.requestPermission({mode:'readwrite'}))==='granted'){FS.ok=true;await fsSave();toast('Reconnected to '+FS.name)}}catch(e){await fsLink()}fsBadge()}
-$('#syncBadge').addEventListener('click',e=>{if(inArtifact)return;e.stopPropagation();const p=$('#fsPanel');p.hidden=!p.hidden;fsBadge()});
+/* keep the storage panel fully inside the window, whatever the badge position or window width */
+function placeFsp(){const p=$('#fsPanel'),w=document.querySelector('.syncw');if(!p||p.hidden||!w)return;p.style.right='auto';p.style.left='0px';
+ const wr=w.getBoundingClientRect(),pw=p.offsetWidth,vw=document.documentElement.clientWidth;let x=wr.left;if(x+pw>vw-8)x=vw-8-pw;if(x<8)x=8;p.style.left=(x-wr.left)+'px'}
+window.addEventListener('resize',placeFsp);
+$('#syncBadge').addEventListener('click',e=>{if(inArtifact)return;e.stopPropagation();const p=$('#fsPanel');p.hidden=!p.hidden;fsBadge();placeFsp()});
 document.addEventListener('click',e=>{const p=$('#fsPanel');if(!p.hidden&&!e.target.closest('.syncw'))p.hidden=true});
 $('#fsLink').onclick=()=>{FS.h&&!FS.ok?fsReconnect():fsLink()};
 $('#fsCopy').onclick=()=>{const html=withData(SRC0);const url=URL.createObjectURL(new Blob([html],{type:'text/html'}));const a=document.createElement('a');a.href=url;a.download='DENIS Label Generator '+APP_VERSION+' (with data '+new Date().toISOString().slice(0,10)+').html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Copy downloaded — open that file from now on')};
@@ -14535,6 +14549,8 @@ const LANGS=[['en','English'],['fr','Français'],['es','Español (Latinoamérica
 const LI={fr:0,es:1,ar:2,ko:3,ja:4,zh:5,ru:6,pt:7,nl:8};
 /* printed label text */
 const LBLT={
+'Production code':['Code de production','Código de producción','رمز الإنتاج','생산 코드','製造コード','生产代码','Код производства','Código de produção','Productiecode'],
+'Quality':['Qualité','Calidad','الجودة','품질','品質','品质','Качество','Qualidade','Kwaliteit'],
 'Producer':['Producteur','Productor','المنتِج','생산자','生産者','生产商','Производитель','Produtor','Producent'],
 'Product':['Produit','Producto','الصنف','제품','製品','产品','Продукт','Produto','Product'],
 'Size':['Calibre','Calibre','الحجم','크기','サイズ','规格','Размер','Calibre','Maat'],
@@ -14572,6 +14588,20 @@ const countryIn=(code,lang)=>{try{return new Intl.DisplayNames([lang],{type:'reg
 
 /* app interface text */
 const UIT={
+"2 · Your common product choices":["2 · Vos choix de produits courants", "2 · Sus combinaciones de producto habituales", "2 · اختيارات منتجاتك المعتادة", "2 · 자주 쓰는 제품 선택", "2 · よく使う製品の組み合わせ", "2 · 常用产品选择", "2 · Ваши частые наборы продукта", "2 · Suas escolhas de produto habituais", "2 · Uw vaste productkeuzes"],
+"Save the combinations of “Changes often” fields that you use most. Every field is optional: leave empty what you prefer to choose on each label. Each combination then appears in “Saved product” on every label page, for selection in one click.":["Enregistrez les combinaisons de champs « Change souvent » que vous utilisez le plus. Chaque champ est facultatif : laissez vide ce que vous préférez choisir sur chaque étiquette. Chaque combinaison apparaît ensuite dans « Produit enregistré » sur chaque page d'étiquettes, à choisir en un clic.", "Guarde las combinaciones de campos «Cambia a menudo» que más usa. Todos los campos son opcionales: deje vacío lo que prefiera elegir en cada etiqueta. Cada combinación aparece luego en «Producto guardado» en cada página de etiquetas, para elegirla con un clic.", "احفظ تركيبات حقول «يتغيّر كثيراً» التي تستخدمها أكثر. كل الحقول اختيارية: اترك فارغاً ما تفضّل اختياره لكل ملصق. تظهر كل تركيبة بعدها في «منتج محفوظ» في كل صفحة ملصقات لاختيارها بنقرة واحدة.", "가장 자주 쓰는 “자주 바뀜” 항목 조합을 저장하세요. 모든 항목은 선택 사항입니다: 라벨마다 고르고 싶은 항목은 비워 두세요. 각 조합은 모든 라벨 페이지의 “저장된 제품”에 나타나 한 번에 선택할 수 있습니다.", "よく使う「よく変わる」項目の組み合わせを保存します。どの項目も任意です：ラベルごとに選びたい項目は空欄のままにします。各組み合わせはすべてのラベルページの「保存済み製品」に表示され、ワンクリックで選べます。", "保存最常用的“经常变化”字段组合。每个字段都是可选的：希望在每张标签上再选的内容可留空。每个组合会出现在每个标签页面的“已保存产品”中，一键即可选择。", "Сохраняйте наборы часто меняющихся полей, которые вы используете чаще всего. Все поля необязательны: оставьте пустым то, что хотите выбирать на каждой этикетке. Каждый набор появится в «Сохранённый продукт» на каждой странице этикеток для выбора одним щелчком.", "Salve as combinações de campos «Muda com frequência» que você mais usa. Todos os campos são opcionais: deixe vazio o que preferir escolher em cada etiqueta. Cada combinação aparece em «Produto salvo» em cada página de etiquetas, para escolher com um clique.", "Bewaar de combinaties van ‘Verandert vaak’-velden die u het meest gebruikt. Elk veld is optioneel: laat leeg wat u liever per label kiest. Elke combinatie verschijnt dan bij ‘Opgeslagen product’ op elke labelpagina, te kiezen met één klik."],
+"Save this choice":["Enregistrer ce choix", "Guardar esta combinación", "احفظ هذا الاختيار", "이 선택 저장", "この組み合わせを保存", "保存此选择", "Сохранить этот набор", "Salvar esta escolha", "Deze keuze bewaren"],
+"Choose at least one field":["Choisissez au moins un champ", "Elija al menos un campo", "اختر حقلاً واحداً على الأقل", "항목을 하나 이상 고르세요", "少なくとも1つの項目を選んでください", "请至少选择一个字段", "Выберите хотя бы одно поле", "Escolha pelo menos um campo", "Kies minstens één veld"],
+"Preview — only the values that are always the same are filled in":["Aperçu — seules les valeurs toujours identiques sont remplies", "Vista previa: solo se completan los valores que siempre son iguales", "معاينة — تُملأ فقط القيم الثابتة دائماً", "미리보기 — 항상 같은 값만 채워집니다", "プレビュー — 常に同じ値だけが入ります", "预览——仅填入始终相同的值", "Предпросмотр — заполнены только неизменные значения", "Pré-visualização — só os valores sempre iguais são preenchidos", "Voorbeeld — alleen de waarden die altijd gelijk zijn, zijn ingevuld"],
+"Label":["Étiquette", "Etiqueta", "الملصق", "라벨", "ラベル", "标签", "Этикетка", "Etiqueta", "Label"],
+"per page":["par page", "por página", "في الصفحة", "페이지당", "ページあたり", "每页", "на странице", "por página", "per pagina"],
+"(rotated 90°)":["(tournée de 90°)", "(girada 90°)", "(مُدار 90°)", "(90° 회전)", "（90°回転）", "（旋转 90°）", "(повёрнута на 90°)", "(girada 90°)", "(90° gedraaid)"],
+"Production code (lot number)":["Code de production (numéro de lot)", "Código de producción (número de lote)", "رمز الإنتاج (رقم الدفعة)", "생산 코드 (로트 번호)", "製造コード（ロット番号）", "生产代码（批次号）", "Производственный код (номер партии)", "Código de produção (número do lote)", "Productiecode (partijnummer)"],
+"Production code":["Code de production", "Código de producción", "رمز الإنتاج", "생산 코드", "製造コード", "生产代码", "Производственный код", "Código de produção", "Productiecode"],
+"Quality":["Qualité", "Calidad", "الجودة", "품질", "品質", "品质", "Качество", "Qualidade", "Kwaliteit"],
+"The name is built from the fields you choose":["Le nom est composé à partir des champs choisis", "El nombre se forma con los campos elegidos", "يتكوّن الاسم من الحقول التي تختارها", "이름은 선택한 항목으로 만들어집니다", "名前は選んだ項目から作られます", "名称由所选字段自动生成", "Название составляется из выбранных полей", "O nome é formado pelos campos escolhidos", "De naam wordt gevormd uit de gekozen velden"],
+"Product · Production code · Quality · Production date · Expiry date · Copies":["Produit · Code de production · Qualité · Date de production · Date d'expiration · Copies", "Producto · Código de producción · Calidad · Fecha de producción · Fecha de vencimiento · Copias", "الصنف · رمز الإنتاج · الجودة · تاريخ الإنتاج · تاريخ الانتهاء · النسخ", "제품 · 생산 코드 · 품질 · 생산일 · 유통기한 · 매수", "製品 · 製造コード · 品質 · 製造日 · 賞味期限 · 枚数", "产品 · 生产代码 · 品质 · 生产日期 · 有效期 · 份数", "Продукт · Производственный код · Качество · Дата производства · Срок годности · Копии", "Produto · Código de produção · Qualidade · Data de produção · Validade · Cópias", "Product · Productiecode · Kwaliteit · Productiedatum · Houdbaarheidsdatum · Kopieën"],
+"Container no. · Bundle # · Type · Product · Production code · Quality · Production date · Expiry date · Units · Total kg":["N° de conteneur · Colis n° · Type · Produit · Code de production · Qualité · Date de production · Date d'expiration · Unités · Total kg", "N.º de contenedor · Bulto n.º · Tipo · Producto · Código de producción · Calidad · Fecha de producción · Vencimiento · Unidades · Total kg", "رقم الحاوية · رقم الطرد · النوع · الصنف · رمز الإنتاج · الجودة · تاريخ الإنتاج · تاريخ الانتهاء · الوحدات · إجمالي كغ", "컨테이너 번호 · 번들 번호 · 종류 · 제품 · 생산 코드 · 품질 · 생산일 · 유통기한 · 단위 · 총 kg", "コンテナ番号 · バンドル番号 · 種類 · 製品 · 製造コード · 品質 · 製造日 · 賞味期限 · 単位 · 合計 kg", "集装箱号 · 货件编号 · 类型 · 产品 · 生产代码 · 品质 · 生产日期 · 有效期 · 单位 · 总公斤", "№ контейнера · № грузоместа · Тип · Продукт · Производственный код · Качество · Дата производства · Срок годности · Единицы · Всего кг", "N.º do contêiner · Volume n.º · Tipo · Produto · Código de produção · Qualidade · Data de produção · Validade · Unidades · Total kg", "Containernr. · Collonr. · Type · Product · Productiecode · Kwaliteit · Productiedatum · Houdbaarheidsdatum · Eenheden · Totaal kg"],
 "Your setup is stored in this browser, on this device only. Clearing the browser's cookies and site data erases it. Untick that option when clearing, or keep a backup.":["Votre configuration est stockée dans ce navigateur, sur cet appareil uniquement. Effacer les cookies et données de site du navigateur la supprime. Décochez cette option lors du nettoyage, ou gardez une sauvegarde.", "Su configuración se guarda en este navegador, solo en este equipo. Borrar las cookies y datos de sitios del navegador la elimina. Desmarque esa opción al borrar, o guarde una copia de seguridad.", "إعدادك محفوظ في هذا المتصفح وعلى هذا الجهاز فقط. مسح ملفات تعريف الارتباط وبيانات المواقع في المتصفح يحذفه. ألغِ تحديد هذا الخيار عند المسح، أو احتفظ بنسخة احتياطية.", "설정은 이 브라우저, 이 기기에만 저장됩니다. 브라우저의 쿠키 및 사이트 데이터를 삭제하면 지워집니다. 삭제할 때 이 항목의 체크를 해제하거나 백업을 보관하세요.", "セットアップはこのブラウザ、この端末にのみ保存されています。ブラウザの Cookie とサイトデータを削除すると消えます。削除時にこの項目のチェックを外すか、バックアップを保管してください。", "您的设置仅保存在此设备的此浏览器中。清除浏览器的 Cookie 和网站数据会将其删除。清除时请取消勾选此项，或保留备份。", "Настройка хранится в этом браузере и только на этом устройстве. Очистка файлов cookie и данных сайтов в браузере удаляет её. Снимите эту галочку при очистке или храните резервную копию.", "Sua configuração fica neste navegador, somente neste aparelho. Limpar os cookies e dados de sites do navegador a apaga. Desmarque essa opção ao limpar, ou guarde um backup.", "Uw instellingen staan in deze browser, alleen op dit apparaat. Cookies en sitegegevens van de browser wissen verwijdert ze. Vink die optie uit bij het wissen, of bewaar een back-up."],
 "Chrome (Windows, Mac, Android, iPhone): ⋮ → Delete browsing data → untick “Cookies and other site data” → Delete data.":["Chrome (Windows, Mac, Android, iPhone) : ⋮ → Effacer les données de navigation → décochez « Cookies et autres données de site » → Effacer les données.", "Chrome (Windows, Mac, Android, iPhone): ⋮ → Borrar datos de navegación → desmarque «Cookies y otros datos de sitios» → Borrar datos.", "Chrome ‏(Windows وMac وAndroid وiPhone): ⋮ ← حذف بيانات التصفح ← ألغِ تحديد «ملفات تعريف الارتباط وبيانات المواقع الأخرى» ← حذف البيانات.", "Chrome(Windows·Mac·Android·iPhone): ⋮ → 인터넷 사용 기록 삭제 → “쿠키 및 기타 사이트 데이터” 체크 해제 → 데이터 삭제.", "Chrome（Windows・Mac・Android・iPhone）：⋮ →「閲覧履歴データを削除」→「Cookie と他のサイトデータ」のチェックを外す →「データを削除」。", "Chrome（Windows、Mac、Android、iPhone）：⋮ → 删除浏览数据 → 取消勾选“Cookie 及其他网站数据” → 删除数据。", "Chrome (Windows, Mac, Android, iPhone): ⋮ → Удалить данные о работе в браузере → снимите «Файлы cookie и другие данные сайтов» → Удалить данные.", "Chrome (Windows, Mac, Android, iPhone): ⋮ → Excluir dados de navegação → desmarque «Cookies e outros dados do site» → Excluir dados.", "Chrome (Windows, Mac, Android, iPhone): ⋮ → Browsegegevens verwijderen → vink ‘Cookies en andere sitegegevens’ uit → Gegevens verwijderen."],
 "Edge (Windows, Mac, Android, iPhone): ⋯ → Settings → Privacy, search and services → Clear browsing data → untick “Cookies and other site data” → Clear now.":["Edge (Windows, Mac, Android, iPhone) : ⋯ → Paramètres → Confidentialité, recherche et services → Effacer les données de navigation → décochez « Cookies et autres données de site » → Effacer maintenant.", "Edge (Windows, Mac, Android, iPhone): ⋯ → Configuración → Privacidad, búsqueda y servicios → Borrar datos de exploración → desmarque «Cookies y otros datos del sitio» → Borrar ahora.", "Edge ‏(Windows وMac وAndroid وiPhone): ⋯ ← الإعدادات ← الخصوصية والبحث والخدمات ← مسح بيانات الاستعراض ← ألغِ تحديد «ملفات تعريف الارتباط وبيانات المواقع الأخرى» ← مسح الآن.", "Edge(Windows·Mac·Android·iPhone): ⋯ → 설정 → 개인 정보, 검색 및 서비스 → 검색 데이터 지우기 → “쿠키 및 기타 사이트 데이터” 체크 해제 → 지금 지우기.", "Edge（Windows・Mac・Android・iPhone）：⋯ →「設定」→「プライバシー、検索、サービス」→「閲覧データをクリア」→「Cookie およびその他のサイト データ」のチェックを外す →「今すぐクリア」。", "Edge（Windows、Mac、Android、iPhone）：⋯ → 设置 → 隐私、搜索和服务 → 清除浏览数据 → 取消勾选“Cookie 和其他站点数据” → 立即清除。", "Edge (Windows, Mac, Android, iPhone): ⋯ → Параметры → Конфиденциальность, поиск и службы → Очистить данные браузера → снимите «Файлы cookie и другие данные сайтов» → Удалить сейчас.", "Edge (Windows, Mac, Android, iPhone): ⋯ → Configurações → Privacidade, pesquisa e serviços → Limpar dados de navegação → desmarque «Cookies e outros dados do site» → Limpar agora.", "Edge (Windows, Mac, Android, iPhone): ⋯ → Instellingen → Privacy, zoeken en services → Browsegegevens wissen → vink ‘Cookies en andere sitegegevens’ uit → Nu wissen."],
@@ -14649,7 +14679,7 @@ const UIT={
 '3 · Your common products':['3 · Vos produits courants','3 · Sus productos habituales','3 · منتجاتك المعتادة','3 · 자주 쓰는 제품','3 · よく使う製品','3 · 常用产品','3 · Ваши частые продукты','3 · Seus produtos habituais','3 · Uw vaste producten'],
 'Register the products you label most often. They appear in “Saved product” on every label page, for selection in one click.':["Enregistrez les produits que vous étiquetez le plus souvent. Ils apparaissent dans « Produit enregistré » sur chaque page d'étiquettes, pour être choisis en un clic.",'Registre los productos que etiqueta con más frecuencia. Aparecen en «Producto guardado» en cada página de etiquetas, para elegirlos con un clic.','سجّل المنتجات التي تلصقها أكثر من غيرها. تظهر في «منتج محفوظ» في كل صفحة ملصقات لاختيارها بنقرة واحدة.','가장 자주 라벨을 붙이는 제품을 등록하세요. 모든 라벨 페이지의 “저장된 제품”에 나타나 한 번에 선택할 수 있습니다.','よくラベルを貼る製品を登録します。すべてのラベルページの「保存済み製品」に表示され、ワンクリックで選べます。','登记最常贴标的产品。它们会出现在每个标签页面的“已保存产品”中，一键即可选择。','Зарегистрируйте продукты, которые вы маркируете чаще всего. Они появятся в «Сохранённый продукт» на каждой странице этикеток для выбора одним щелчком.','Registre os produtos que você etiqueta com mais frequência. Eles aparecem em «Produto salvo» em cada página de etiquetas, para escolher com um clique.','Registreer de producten die u het vaakst labelt. Ze verschijnen bij ‘Opgeslagen product’ op elke labelpagina, te kiezen met één klik.'],
 'No products registered yet.':['Aucun produit enregistré pour le moment.','Todavía no hay productos registrados.','لا منتجات مسجّلة بعد.','아직 등록된 제품이 없습니다.','登録された製品はまだありません。','尚未登记产品。','Продуктов пока нет.','Nenhum produto registrado ainda.','Nog geen producten geregistreerd.'],
-'Register product':['Enregistrer le produit','Registrar producto','تسجيل المنتج','제품 등록','製品を登録','登记产品','Зарегистрировать продукт','Registrar produto','Product registreren'],
+'Save this choice':['Enregistrer le produit','Registrar producto','تسجيل المنتج','제품 등록','製品を登録','登记产品','Зарегистрировать продукт','Registrar produto','Product registreren'],
 'Open Saved products':['Ouvrir Produits enregistrés','Abrir Productos guardados','فتح المنتجات المحفوظة','저장된 제품 열기','保存済み製品を開く','打开已保存产品','Открыть сохранённые продукты','Abrir Produtos salvos','Opgeslagen producten openen'],
 '4 · Preferred label format':["4 · Format d'étiquette préféré",'4 · Formato de etiqueta preferido','4 · تنسيق الملصق المفضّل','4 · 선호 라벨 형식','4 · 好みのラベル形式','4 · 首选标签格式','4 · Предпочитаемый формат этикетки','4 · Formato de etiqueta preferido','4 · Voorkeurslabelformaat'],
 'Chosen here once, these formats are preselected each time individual or bundle labels are opened. They can still be changed for one print.':['Choisis ici une fois, ces formats sont présélectionnés à chaque ouverture des étiquettes individuelles ou de colis. Ils restent modifiables pour une impression.','Elegidos aquí una vez, estos formatos se preseleccionan cada vez que se abren las etiquetas individuales o de bulto. Se pueden cambiar para una impresión.','تُختار هنا مرة واحدة، وتُحدَّد مسبقاً في كل مرة تُفتح فيها الملصقات الفردية أو ملصقات الطرود. يمكن تغييرها لطباعة واحدة.','여기서 한 번 고르면 개별·번들 라벨을 열 때마다 미리 선택됩니다. 한 번의 인쇄에 한해 바꿀 수도 있습니다.','ここで一度選ぶと、個別ラベルやバンドルラベルを開くたびに事前選択されます。1回の印刷だけ変更することもできます。','在此选择一次，之后每次打开单件或货件标签时都会预先选中。单次打印时仍可更改。','Выбранные здесь один раз, эти форматы предварительно выбираются при каждом открытии индивидуальных этикеток или этикеток грузомест. Для одной печати их можно изменить.','Escolhidos aqui uma vez, esses formatos ficam pré-selecionados sempre que as etiquetas individuais ou de volume são abertas. Ainda podem ser alterados para uma impressão.','Hier één keer gekozen, worden deze formaten voorgeselecteerd telkens als losse labels of collolabels worden geopend. Voor één print kunt u ze nog wijzigen.'],
@@ -15298,7 +15328,7 @@ function tourWelcome(){if(LS.get('lg.tourDone',false))return;
  document.body.insertAdjacentHTML('beforeend',`<div class="twel" id="tourWel" role="dialog" aria-labelledby="twT" data-notr><div class="twc"${tourRTL(w.L)?' dir="rtl"':''}><h3 id="twT">${esc(w.t)}${bi?`<span class="tEn" dir="ltr">${esc(w.et)}</span>`:''}</h3><p>${two(inArtifact?'welp_on':HOSTED?'welp_web':'welp_off')}</p><div class="actions"><button type="button" class="btn" id="twGo">${esc(U('go'))}</button><button type="button" class="btn ghost" id="twSkip">${esc(U('skip'))}</button></div><p class="hint">${two('later')}</p></div></div>`);
  $('#twGo').onclick=()=>{$('#tourWel').remove();tourStart()};$('#twSkip').onclick=()=>{$('#tourWel').remove();LS.set('lg.tourDone',true)};$('#twGo').focus()}
 
-for(const l of B.lots)if(l.size==null)l.size=S.size||'';for(const c of PLAN.containers)for(const bb of c.bundles)for(const l of bb.lines)if(l.size==null)l.size=S.size||'';
+for(const l of B.lots){if(l.qual==null)l.qual=''}for(const c of PLAN.containers)for(const bb of c.bundles)for(const l of bb.lines)if(l.size==null)l.size=S.size||'';
 if(S.expA!==false&&isDate(S.prod))S.exp=autoExp(S.prod);for(const l of B.lots)if(l.expA!==false&&isDate(l.prod)){l.exp=autoExp(l.prod);l.expA=true}
 
 /* ================= SETUP: lists, kept fields, extra fields, products, preferred label formats ================= */
@@ -15309,7 +15339,7 @@ function applyFmt(){const fk=fmtKind();if(!fk||fk===FMT_AT)return;FMT_AT=fk;cons
  for(const k of FMT_KEYS)if(f[k]!=null&&f[k]!=='')O[k]=f[k];if(f.per)O[fk==='B'?'bper':'per']=f.per;
  for(const k of FMT_KEYS){const el=document.getElementById('o-'+k);if(el&&O[k]!=null)el.value=O[k]}}
 function fmtCur(K){return O['fmt'+K]||{out:O.out,paper:O.paper,porient:O.porient,per:K==='B'?O.bper:O.per,printer:O.printer,dpi:O.dpi,lorient:O.lorient,cw:O.cw,cl:O.cl}}
-const SU_GROUPS=()=>[['Product',['product','form','format','weight','mfr','order','country',...(tempOn()?['temp']:[]),...optFields().filter(o=>OPTS.on[o.k]&&o.group==='prod').map(o=>o.k)]],['Lot',['lot','size','prod',...(expOn()?['exp']:[])]],...(OPTS.packOn?[['Package contents — individual labels',['innerq','innert','innerw']]]:[]),['Shipment',optFields().filter(o=>OPTS.on[o.k]&&o.group!=='prod').map(o=>o.k)],['Bundle — bundle loading only',['btype']]];
+const SU_GROUPS=()=>[['Product',['product','form','format','size','weight','mfr','order','country',...(tempOn()?['temp']:[]),...optFields().filter(o=>OPTS.on[o.k]&&o.group==='prod').map(o=>o.k)]],['Lot',['lot','qual','prod',...(expOn()?['exp']:[])]],...(OPTS.packOn?[['Package contents — individual labels',['innerq','innert','innerw']]]:[]),['Shipment',optFields().filter(o=>OPTS.on[o.k]&&o.group!=='prod').map(o=>o.k)],['Bundle — bundle loading only',['btype']]];
 function suChoices(k){const f=FDEF(k),hid=f.locked?[]:getHidden(k);const pre=(f.presets||[]).map(String).filter(c=>!hid.includes(c)).map(v=>({v,lock:!!f.locked}));
  return [...pre,...getChips(k).filter(v=>!pre.some(p=>sameV(k,p.v,v))).map(v=>({v}))]}
 function suRow(k){const f=FDEF(k);if(!f)return '';const kept=isKept(k)&&k!=='exp',u=f.unit?' '+f.unit:'',cur=String(S[k]??'').trim();let list,need=false;
@@ -15333,17 +15363,31 @@ function suOpts(){return `<div class="suopts">
 function suProducts(){if(specAllKept())return '<p class="suwarn">All product fields are always the same, so there is nothing to register. Set some fields to “Changes often” in step 1.</p>';
  return `<p class="hint" style="margin:0 0 8px"><span>A product combines the fields that change often:</span> <b>${specKeys().map(k=>esc(FDEF(k)?.label||k)).join(' · ')}</b></p><div class="suchips" style="margin-bottom:10px">${SPECS.length?SPECS.map(s=>`<span class="suchip prod">${esc(s.name)}<button type="button" class="sux" data-supdel="${s.id}" title="Delete" aria-label="Delete">×</button></span>`).join(''):'<span class="mute">No products registered yet.</span>'}</div>
  <div class="pcard newp"><div class="pcg">${SPEC_COLS().map(k=>`<div class="fl"><label for="su-np-${k}">${esc(FDEF(k).label)}${FDEF(k).unit?' <em>'+esc(FDEF(k).unit)+'</em>':''}</label>${ddHTML(k,NEWP[k]??'','newp:x:'+k,'su-np-'+k)}</div>`).join('')}</div>
- <div class="actions" style="margin-top:8px"><input type="text" id="suNpName" placeholder="Name (filled in automatically if left blank)" aria-label="Product name" style="flex:1;min-width:220px"><button type="button" class="btn" id="suNpSave">Register product</button><button type="button" class="btn ghost adv-only" id="suGoProd">Open Saved products</button></div></div>`}
+ <div class="actions" style="margin-top:8px"><div id="suNpName" class="npname${specName(NEWP)?'':' empty'}" aria-live="polite" style="flex:1;min-width:220px">${esc(specName(NEWP)||'The name is built from the fields you choose')}</div><button type="button" class="btn" id="suNpSave">Save this choice</button><button type="button" class="btn ghost adv-only" id="suGoProd">Open Saved products</button></div></div>`}
+
+/* Setup step 3: preview of the preferred formats, filled only with the values that are always the same */
+function suPreview(K){const f=fmtCur(K),kind=K==='B'?'bundle':'carton';const keys=['out','paper','porient','per','bper','printer','dpi','lorient','cw','cl','lm'];const save={};for(const k of keys)save[k]=O[k];
+ const FF="Helvetica,Arial,'Segoe UI','Noto Sans','Malgun Gothic','Yu Gothic','Microsoft YaHei',sans-serif";
+ try{for(const k of ['out','paper','porient','printer','dpi','lorient','cw','cl'])if(f[k]!=null&&f[k]!=='')O[k]=f[k];O.lm=K==='B'?'bundle':'carton';if(f.per)O[K==='B'?'bper':'per']=f.per;
+  const d={};for(const k of (O.keep||[]))if(String(S[k]??'').trim())d[k]=S[k];if(K==='B'&&isKept('btype')&&S.btype)d.btype=S.btype;
+  if(!tempOn())delete d.temp;if(!expOn())delete d.exp;if(!OPTS.packOn||K==='B'){delete d.innerq;delete d.innert;delete d.innerw}
+  const J={kind,d,copies:1};
+  if(O.out==='paper'){const g=paperGeom();if(g.lw<25||g.lh<18)return '<p class="hint">Labels are too small with these settings.</p>';const L=labelFor(J,g.lw,g.lh);
+   return `<svg class="supvsvg lbl" style="max-width:${Math.round(Math.min(300,300*g.lw/g.lh))}px" viewBox="0 0 ${g.lw} ${g.lh}" xmlns="http://www.w3.org/2000/svg" font-family="${FF}" role="img" aria-label="Label preview">${labelSVG(L)}</svg><p class="supvcap"><span>Label</span> ${g.lw.toFixed(0)} × ${g.lh.toFixed(0)} mm · ${g.per} <span>per page</span></p>`}
+  const {w,l}=printerGeom();const L=labelFor(J,w,l);
+  return `<svg class="supvsvg lbl" style="max-width:${Math.round(Math.min(300,300*w/l))}px" viewBox="0 0 ${w} ${l}" xmlns="http://www.w3.org/2000/svg" font-family="${FF}" role="img" aria-label="Label preview">${labelSVG(L)}</svg><p class="supvcap"><span>Label</span> ${w} × ${l} mm${L.P.rot?' <span>(rotated 90°)</span>':''}</p>`}
+ catch(e){console.error(e);return ''}
+ finally{for(const k of keys)O[k]=save[k]}}
 function suFmt(K,title){const f=fmtCur(K);const sel=(key,opts)=>`<select data-sufmt="${K}.${key}">${opts.map(([v,l])=>`<option value="${esc(v)}"${String(f[key])===String(v)?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
  return `<div class="sufmt"><h4>${title}</h4>
  <div class="suseg">${[['paper','Paper sheet (PDF)'],['printer','Label printer']].map(([v,l])=>`<button type="button" data-sufmt="${K}.out" data-v="${v}" class="${f.out===v?'on':''}">${l}</button>`).join('')}</div>
  <div class="sugrid">${f.out==='paper'?`<label>Paper size${sel('paper',[['A4','A4 (210 × 297 mm)'],['Letter','US Letter (8.5 × 11 in)']])}</label><label>Page orientation${sel('porient',[['p','Portrait'],['l','Landscape']])}</label><label>Labels per page${sel('per',Object.keys(PER).filter(k=>k!=='custom').map(k=>[k,k+' per page']))}</label>`
  :`<label class="wide">Printer and label stock<select data-sufmt="${K}.printer">${PRINTERS.map(g=>`<optgroup label="${esc(g.g)}">${g.items.map(i=>`<option value="${i[0]}"${f.printer===i[0]?' selected':''}>${esc(i[1])}</option>`).join('')}</optgroup>`).join('')}</select></label>${(PFLAT[f.printer]||{}).zpl?`<label>Printer resolution (ZPL)${sel('dpi',[['203','203 dpi (8 dots/mm)'],['300','300 dpi (12 dots/mm)'],['600','600 dpi (24 dots/mm)']])}</label>`:''}`}
- <label>Label orientation${sel('lorient',[['auto','Auto (follow label shape)'],['portrait','Portrait'],['landscape','Landscape']])}</label></div></div>`}
+ <label>Label orientation${sel('lorient',[['auto','Auto (follow label shape)'],['portrait','Portrait'],['landscape','Landscape']])}</label></div><div class="supv"><p class="supvh">Preview — only the values that are always the same are filled in</p>${suPreview(K)}</div></div>`}
 function renderSetup(){const el=$('#setupBody');if(!el||O.lm!=='setup')return;const y=window.scrollY,ae=document.activeElement,aid=ae&&(ae.dataset.suin||ae.id);
  el.innerHTML=suSafeHTML()+`<div class="sustep"><h3>1 · Choices, and what stays the same</h3><p class="hint">For each field, list the entries you use. Then say if it is always the same (kept from one label to the next) or changes often (filled in for each label).</p><p class="sunote">More fields (exporter, expiry date, storage temperature, plant approval, several units in one package…) can be added in step 4, at the bottom.</p>
  <div class="tblwrap"><table class="sut"><colgroup><col style="width:24%"><col style="width:54%"><col style="width:22%"></colgroup><thead><tr><th>Field</th><th>Choices in the list</th><th>Always the same or changes often?</th></tr></thead>${SU_GROUPS().filter(g=>g[1].length).map(([g,ks])=>`<tbody><tr class="sug"><th colspan="3">${esc(g)}</th></tr>${ks.map(suRow).join('')}</tbody>`).join('')}</table></div></div>
- <div class="sustep"><h3>2 · Your common products</h3><p class="hint">Register the products you label most often. They appear in “Saved product” on every label page, for selection in one click.</p>${suProducts()}</div>
+ <div class="sustep"><h3>2 · Your common product choices</h3><p class="hint">Save the combinations of “Changes often” fields that you use most. Every field is optional: leave empty what you prefer to choose on each label. Each combination then appears in “Saved product” on every label page, for selection in one click.</p>${suProducts()}</div>
  <div class="sustep"><h3>3 · Preferred label format</h3><p class="hint">Chosen here once, these formats are preselected each time individual or bundle labels are opened. They can still be changed for one print.</p><div class="sufmts">${suFmt('I','Individual labels')}${suFmt('B','Bundle labels — bundle loading only')}</div></div>
  <div class="sustep" id="suAdditional"><h3>4 · Additional fields</h3><p class="hint">Add fields to the label and the QR code, in addition to the standard ones. Added fields appear in step 1, where you can list their choices.</p>${suOpts()}</div>`;
  window.scrollTo(0,y);if(aid){const n=el.querySelector(`[data-suin="${aid}"]`)||document.getElementById(aid);if(n&&el.contains(n))n.focus()}}
@@ -15425,7 +15469,7 @@ suEl.addEventListener('click',e=>{const t=e.target;
  const fb=t.closest('button[data-sufmt]');if(fb){const [K,key]=fb.dataset.sufmt.split('.');suSetFmt(K,key,fb.dataset.v);return}
  const pd=t.closest('[data-supdel]');if(pd){if(!pd.dataset.arm){pd.dataset.arm=1;pd.textContent='?';pd.classList.add('arm');pd.title=tr1('Click again');setTimeout(()=>{if(pd.isConnected){delete pd.dataset.arm;pd.textContent='×';pd.classList.remove('arm')}},3000);return}
   const id=pd.dataset.supdel,s=SPECS.find(y=>y.id===id);SPECS=SPECS.filter(y=>y.id!==id);if(S._spec===id)S._spec='';persist();renderSpecs();renderPlan();renderSetup();toast(`Deleted “${s?s.name:''}”`);return}
- if(t.closest('#suNpSave')){if(saveNewP($('#suNpName')))renderSetup();return}
+ if(t.closest('#suNpSave')){if(saveNewP())renderSetup();return}
  if(t.closest('#suBak')){setupBackup();return}
  if(t.closest('#suRes')){$('#suResF').click();return}
  if(t.closest('#suGoProd')){const b=document.querySelector('#lmTabs [data-lm="products"]');if(b)b.click();return}});

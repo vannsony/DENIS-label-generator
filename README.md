@@ -2,7 +2,7 @@
 
 ISO/IEC 15434 QR labels (format 06, ANSI MH10.8.2 data identifiers) for frozen fish — Maison Denis.
 
-**Version: v1.43 — 3 December 2026.** The app shows its version at the top right of the blue header.
+**Version: v1.46 — 3 December 2026.** The app shows its version at the top right of the blue header.
 
 This folder is the web version. It can be installed as an app in Chrome, Edge and Safari, and it works without internet once installed.
 
@@ -46,7 +46,10 @@ The same steps are inside the app, in 10 languages: **⤓ Install as an app** at
 
 | Version | Date | Changes |
 |---|---|---|
-| **v1.43** | 2026-12-03 | Setup backup: **⤓ Back up the setup** saves the lists, kept fields, extra fields, products and label formats to a file; **⤒ Restore a setup backup** brings it back. When the app opens with no setup (new device, or browser data cleared) it offers to restore a backup. Setup warns (web and offline versions, every browser and device) that clearing the browser's cookies and site data erases the setup, with the steps for Chrome, Edge, Safari (Mac, iPhone/iPad) and Firefox |
+| **v1.46** | 2026-12-03 | The storage panel (badge at the top left: install, back up, restore) always opens fully inside the window, on narrow windows and phones too |
+| v1.45 | 2026-12-03 | Setup step 2 renamed **Your common product choices**: any combination of “Changes often” fields can be saved, every field optional (no more “product name and net weight required”). Picking a saved choice fills only the fields it holds; empty ones stay to be chosen on the label |
+| v1.44 | 2026-12-03 | “Production lot” renamed **Production code (lot number)**. **Size** moved from the lot to the product (can be saved with products). New **Quality** field in the lot (P, A, B, C locked + add), printed on the label and in the QR code as 10Z. Saved product names are built automatically from the chosen fields (not typed). Setup step 3 shows a one-label preview of each preferred format, filled only with the values that are always the same |
+| v1.43 | 2026-12-03 | Setup backup: **⤓ Back up the setup** saves the lists, kept fields, extra fields, products and label formats to a file; **⤒ Restore a setup backup** brings it back. When the app opens with no setup (new device, or browser data cleared) it offers to restore a backup. Setup warns (web and offline versions, every browser and device) that clearing the browser's cookies and site data erases the setup, with the steps for Chrome, Edge, Safari (Mac, iPhone/iPad) and Firefox |
 | v1.42 | 2026-12-03 | Setup step 1: the “Value used” column is replaced by selectable choices. For a field that is always the same, tap the choice to use (highlighted in blue with ✓); until one is selected, the row is outlined in orange with a prompt |
 | v1.41 | 2026-12-03 | Dark mode (phones and computers set to dark): Setup page, keep pins, icon key, cold-chain box and install window now readable. Wider month / temperature selects on phones |
 | v1.40 | 2026-12-03 | **🖥 Desktop view** button on phones and tablets (installed app included): switches between the mobile layout and the full computer layout; remembered on each device |
