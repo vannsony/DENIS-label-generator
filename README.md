@@ -2,7 +2,7 @@
 
 ISO/IEC 15434 QR labels (format 06, ANSI MH10.8.2 data identifiers) for frozen fish — Maison Denis.
 
-**Version: v1.47 — 3 December 2026.** The app shows its version at the top right of the blue header.
+**Version: v1.48 — 15 December 2026.** The app shows its version at the top right of the blue header.
 
 This folder is the web version. It can be installed as an app in Chrome, Edge and Safari, and it works without internet once installed.
 
@@ -33,6 +33,16 @@ Open the link, then:
 
 The same steps are inside the app, in 10 languages: **⤓ Install as an app** at the top, or the badge at the top left.
 
+## Languages
+
+The app speaks 10 languages: English, French, Spanish (Latin America), Arabic (right to left), Korean, Japanese, Chinese (simplified), Russian, Portuguese and Dutch.
+
+- **First opening:** a language screen asks *Choose your language* in all 10 languages, so no English is needed.
+- **Changing it later:** the **globe button** at the top shows the current language code (EN, FR, AR…) and opens the same screen. Choose *English + language* (English shown smaller underneath) or *language only*.
+- **Same choice as the inspection app:** when the label generator and the DENIS Container Loading Inspection app are opened from the same site (vannsony.github.io), the language chosen in one is preselected in the other.
+- **Labels:** a second language can be printed on the label next to English (Print settings → second language on the label).
+- The Russian, Portuguese and Dutch texts are machine-assisted: have them checked by a native speaker.
+
 ## Good to know
 
 - **Data stays on each device**, inside the installed app. Use the badge at the top left → **Back up my data** regularly. To copy products and settings to another computer, use **Restore a backup** there.
@@ -46,7 +56,8 @@ The same steps are inside the app, in 10 languages: **⤓ Install as an app** at
 
 | Version | Date | Changes |
 |---|---|---|
-| **v1.47** | 2026-12-03 | Quality: new locked choice **“-”** = no specific quality mark (printed on the label and written in the QR code as 10Z-) |
+| **v1.48** | 2026-12-15 | Languages as in the DENIS Container Loading Inspection app: on first opening, a language screen asks “Choose your language” in all 10 languages (no English needed); a globe button with the language code (EN, FR, AR…) in the header reopens it at any time, with *English + language* or *language only*. On the same site, the language already chosen in the inspection app is preselected |
+| v1.47 | 2026-12-03 | Quality: new locked choice **“-”** = no specific quality mark (printed on the label and written in the QR code as 10Z-) |
 | v1.46 | 2026-12-03 | The storage panel (badge at the top left: install, back up, restore) always opens fully inside the window, on narrow windows and phones too |
 | v1.45 | 2026-12-03 | Setup step 2 renamed **Your common product choices**: any combination of “Changes often” fields can be saved, every field optional (no more “product name and net weight required”). Picking a saved choice fills only the fields it holds; empty ones stay to be chosen on the label |
 | v1.44 | 2026-12-03 | “Production lot” renamed **Production code (lot number)**. **Size** moved from the lot to the product (can be saved with products). New **Quality** field in the lot (P, A, B, C locked + add), printed on the label and in the QR code as 10Z. Saved product names are built automatically from the chosen fields (not typed). Setup step 3 shows a one-label preview of each preferred format, filled only with the values that are always the same |

@@ -320,14 +320,25 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
 .suother{margin-top:6px;font-weight:400}.suother summary{cursor:pointer;font-weight:600}.suother ul{margin:6px 0 0;padding-inline-start:18px}.suother li{margin:3px 0}
 .npname{flex:1;min-width:200px;min-height:38px;display:flex;align-items:center;padding:6px 12px;border:1px dashed var(--line);border-radius:8px;background:var(--tint);color:var(--ink);font-weight:600;font-size:14px}.npname.empty{color:var(--mute);font-weight:400;font-style:italic}input.npname{font-family:inherit}
 .supv{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.supvh{margin:0 0 8px;font-size:12px;color:var(--mute)}.supvsvg{display:block;width:100%;max-width:300px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.08)}.supvsvg.lbl{width:100%}.supvcap{text-align:center;margin:6px 0 0;font-size:12px;color:var(--mute)}
+#langBtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:34px;margin-left:auto;border:1px solid #ffffff73;background:#ffffff1f;color:#fff;border-radius:10px;cursor:pointer}#langBtn svg{width:20px;height:20px}
+#langBtn i{position:absolute;right:-6px;bottom:-6px;min-width:20px;height:16px;padding:0 4px;border-radius:8px;background:#fff;color:var(--blue);font:700 9.5px/16px Inter,sans-serif;font-style:normal;letter-spacing:.02em;text-align:center}
+#langBtn+.langw+.tourbtn,#langBtn+.langw+.uimode{margin-left:0}
+.langscr{position:fixed;inset:0;z-index:200;background:var(--bg,#f4f7fb);overflow:auto;display:flex;justify-content:center;padding:24px 16px}
+.lsin{width:min(560px,100%);position:relative;padding-top:8px}.lsx{position:absolute;top:0;right:0;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer}
+.lslogo{display:flex;flex-direction:column;align-items:center;gap:2px;margin:8px 0 18px;color:var(--blue2)}.lslogo b{font:800 40px/1 Inter,sans-serif;letter-spacing:.08em}.lslogo small{font:600 10px Inter,sans-serif;letter-spacing:.3em;color:var(--mute)}.lslogo span{margin-top:8px;font:700 15px Inter,sans-serif;color:var(--ink)}
+.lsask{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;margin-bottom:16px;color:var(--mute);font-size:13.5px}.lsask b{font-size:22px;color:var(--ink);margin-bottom:4px}
+.lsmode{display:flex;gap:8px;margin:0 0 14px}.lsmode button{flex:1;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px;font:600 14px Inter,sans-serif;cursor:pointer}.lsmode button.on{border-color:var(--blue);background:light-dark(#eef4ff,#16274a);color:var(--blue2)}
+.lsgrid{display:grid;gap:8px}.lsgrid button{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:14px 16px;font:700 18px Inter,sans-serif;cursor:pointer;text-align:start}.lsgrid button small{font:500 12.5px Inter,sans-serif;color:var(--mute)}.lsgrid button.on{border-color:var(--blue);background:light-dark(#eef4ff,#16274a)}.lsgrid button:hover{border-color:var(--blue)}
+.lsver{text-align:center;color:var(--mute);font-size:12px;margin:16px 0 0}
 </style>
 </head>
 <body>
 <header>
   <div class="brand" aria-label="Maison Denis"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small></div>
   <h1>Label generator<span class="sub">QR code to ISO/IEC 15434 (format 06, ANSI MH10.8.2 data identifiers)</span></h1>
-  <span class="ver" id="appVer" title="App version" data-notr>v1.47</span>
-  <div class="langw"><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
+  <span class="ver" id="appVer" title="App version" data-notr>v1.48</span>
+  <button type="button" class="langbtn" id="langBtn" aria-label="Language" title="Language" data-notr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><i id="langCode">EN</i></button>
+  <div class="langw" hidden><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
   <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="deskBtn" hidden title="Show the full computer layout on this phone or tablet. Zoom with two fingers.">🖥 Desktop view</button><button type="button" class="tourbtn" id="setupBtn" title="Set up lists, kept fields, extra fields, products and label formats once.">⚙ Setup</button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
   <div class="uimode" role="group" aria-label="Interface"><button type="button" data-ui="basic">Basic</button><button type="button" data-ui="advanced">Advanced</button></div>
   <div class="syncw"><button type="button" class="sync off" id="syncBadge" aria-haspopup="dialog"><i></i><span>This device only</span></button>
@@ -13315,7 +13326,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='v1.47';
+const APP_VERSION='v1.48';
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const s=JSON.stringify(v);if(localStorage.getItem(k)===s)return;localStorage.setItem(k,s);localStorage.setItem('lg.__at',String(Date.now()));if(window.__lgSave)window.__lgSave()}catch(e){}}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -13372,7 +13383,7 @@ const optFields=()=>[...OPT_BUILTIN,...OPTS.custom.map(c=>({...c,type:'chips',pr
 const optOn=()=>optFields().filter(o=>OPTS.on[o.k]);
 const FDEF=k=>BASEF[k]||optFields().find(o=>o.k===k);
 
-/* First start: every field empty, so nothing wrong is printed by default (v1.47) */
+/* First start: every field empty, so nothing wrong is printed by default (v1.48) */
 const SAMPLE={product:'',form:'',format:'',size:'',weight:'',lot:'',prod:'',exp:'',expA:true,mfr:'',country:'',order:'',temp:'-18',btype:''};
 if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  try{const c=LS.get('lg.chips.mfr',[]).filter(x=>x!==OLD);LS.set('lg.chips.mfr',c);const st=LS.get('lg.state',null);if(st&&st.mfr===OLD){st.mfr=NEW;LS.set('lg.state',st)}
@@ -14904,7 +14915,7 @@ $('#langSel').innerHTML=LANGS.map(([c,n])=>`<option value="${c}" data-raw>${esc(
 $('#o-lblLang').innerHTML=`<option value="" data-raw>None (English only)</option>`+LANGS.filter(x=>x[0]!=='en').map(([c,n])=>`<option value="${c}" data-raw>English + ${esc(n)}</option>`).join('');
 function langModeOpts(){const n=(LANGS.find(x=>x[0]===O.lang)||[])[1]||'';$('#langMode').innerHTML=`<option value="bi" data-raw>English + ${esc(n)}</option><option value="only" data-raw>${esc(n)}</option>`;$('#langMode').value=O.langMode||'bi'}
 $('#langSel').value=O.lang||'en';$('#o-lblLang').value=O.lblLang||'';langModeOpts();
-function relang(){persist();langModeOpts();renderSpecs();renderForm();renderPlan();renderIlist();renderProducts();renderHist();renderScans();syncOut();update();applyLang()}
+function relang(){persist();setTimeout(()=>{try{langCodeUI()}catch(e){}},0);langModeOpts();renderSpecs();renderForm();renderPlan();renderIlist();renderProducts();renderHist();renderScans();syncOut();update();applyLang()}
 $('#langSel').onchange=e=>{O.lang=e.target.value;if(!O.langMode)O.langMode='bi';relang();tourRelang()};
 $('#langMode').onchange=e=>{O.langMode=e.target.value;relang();tourRelang()};
 $('#o-lblLang').onchange=e=>{O.lblLang=e.target.value;QRC.clear();persist();update()};
@@ -15264,7 +15275,7 @@ const TOUR=[
  {k:'inst',t:'First installation — where your data is kept',sel:'#syncBadge',b:()=>inArtifact?
   `You are using the <b>online page</b>. Saved products, lists, history and settings are stored with the page and <b>shared with your team</b> automatically — the badge shows the status.<br><br><b>To set up:</b> share this page with your colleagues from its <b>Share</b> menu on claude.ai. Give Contributor (or Editor) access to people who print, so their changes are saved for everyone.`:
   `You are using the <b>offline HTML file</b>. Do this once on each PC:<ol><li>Open the file in <b>Chrome or Edge</b>.</li><li>Click this badge, then <b>Link this file</b>.</li><li>Choose <b>this same HTML file</b> and allow editing (pick “Allow on every visit” if offered).</li></ol>The badge then shows <b>“Saved in this file”</b>: products, lists and history are written inside the file, so clearing browser data loses nothing. In Firefox or Safari use <b>Download a copy with my data</b> instead.`},
- {k:'lang',t:'Language',sel:'.langw',b:'Choose the app language: English, French, Spanish, Arabic, Korean, Japanese, Chinese, Russian, Portuguese or Dutch. Show it <b>with English</b> underneath in small grey, or <b>on its own</b>. The choice is remembered on each computer.'},
+ {k:'lang',t:'Language',sel:'#langBtn',b:'Choose the app language: English, French, Spanish, Arabic, Korean, Japanese, Chinese, Russian, Portuguese or Dutch. Show it <b>with English</b> underneath in small grey, or <b>on its own</b>. The choice is remembered on each computer.'},
  {k:'mode',t:'Basic and Advanced',sel:'.uimode',b:'<b>Basic</b> is for operators: one label type at a time, every printed label identical, with hints under each field.<br><b>Advanced</b> adds lists, saved-product management, optional fields, scan check and print history. Every print is recorded in both modes.'},
  {k:'setup',t:'Setup',sel:'#setupPanel',b:'',prep:()=>tourMode('basic','setup')},
  {k:'pick',t:'1 · What are you labelling?',sel:'.bpick',b:'Pick <b>Individual label</b> for a carton, bag or block, or <b>Bundle label</b> for a pallet, slip sheet, tote or packet.',prep:()=>tourMode('basic','carton')},
@@ -15454,6 +15465,37 @@ function startupCheck(){if(inArtifact||!window.__lgEmpty){tourWelcome();return}
  <input type="file" id="edResF" accept=".json,.html,application/json,text/html" hidden></div></div>`);
  const d=$('#emptyDlg');$('#edNew').onclick=()=>{d.remove();tourWelcome()};$('#edRes').onclick=()=>$('#edResF').click();
  $('#edResF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)setupRestore(f,false)}}
+
+/* ---------- Language screen (as in the DENIS Container Loading Inspection app) ---------- */
+const ASK_LANG={en:'Choose your language',fr:'Choisissez votre langue',es:'Elija su idioma',ar:'اختر لغتك',ko:'언어를 선택하세요',ja:'言語を選んでください',zh:'请选择您的语言',ru:'Выберите язык',pt:'Escolha o seu idioma',nl:'Kies uw taal'};
+const ONLY_W={fr:'seulement',es:'solamente',ar:'فقط',ko:'만',ja:'のみ',zh:'仅',ru:'только',pt:'apenas',nl:'alleen'};
+const onlyName=(c,n)=>c==='zh'?'仅'+n:['ko','ja'].includes(c)?n+ONLY_W[c]:n+' '+(ONLY_W[c]||'only');
+function langCodeUI(){const c=$('#langCode');if(c)c.textContent=(O.lang&&O.lang!=='en'?O.lang:'en').toUpperCase();const b=$('#langBtn');if(b){const n=(LANGS.find(x=>x[0]===O.lang)||[])[1];b.title=O.lang&&O.lang!=='en'?(O.langMode==='only'?n:'English + '+n):'English'}}
+function setLang(code,mode){const s=$('#langSel');s.value=code||'en';O.lang=s.value;if(mode)O.langMode=mode;else if(!O.langMode)O.langMode='bi';
+ try{localStorage.setItem('lg.langChosen','1')}catch(e){}relang();tourRelang();langCodeUI()}
+function showLangScreen(after){document.getElementById('langScr')?.remove();const first=!!after;const cur=O.lang&&O.lang!=='en'?O.lang:(first?'':'en');
+ const asks=[ASK_LANG[cur]||ASK_LANG.en,...Object.entries(ASK_LANG).filter(([k])=>k!==(cur||'en')).map(([,v])=>v)];
+ const nm=(LANGS.find(x=>x[0]===O.lang)||[])[1]||'';
+ document.body.insertAdjacentHTML('beforeend',`<div class="langscr" id="langScr" role="dialog" aria-modal="true" aria-labelledby="lsAsk" data-notr><div class="lsin">
+  ${first?'':'<button type="button" class="lsx" id="lsClose" aria-label="Close">×</button>'}
+  <div class="lslogo"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small><span>Label Generator</span></div>
+  <div class="lsask" id="lsAsk">${asks.map((a,i)=>i===0?`<b dir="auto">${esc(a)}</b>`:`<span dir="auto">${esc(a)}</span>`).join('')}</div>
+  ${O.lang&&O.lang!=='en'&&!first?`<div class="lsmode"><button type="button" data-lsm="bi" class="${O.langMode!=='only'?'on':''}">English + ${esc(nm)}</button><button type="button" data-lsm="only" class="${O.langMode==='only'?'on':''}" dir="auto">${esc(onlyName(O.lang,nm))}</button></div>`:''}
+  <div class="lsgrid">${LANGS.map(([c,n])=>`<button type="button" data-lsl="${c}" class="${(c===cur||(c==='en'&&cur==='en'))?'on':''}" dir="ltr"><span dir="auto">${esc(n)}</span><small>${c!=='en'?'+ English':''}</small></button>`).join('')}</div>
+  <p class="lsver">ĐENIS Label Generator · ${APP_VERSION}</p></div></div>`);
+ const d=$('#langScr');const close=()=>{d.remove();if(after)after()};
+ const x=$('#lsClose');if(x)x.onclick=close;if(!first)d.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ d.querySelectorAll('[data-lsl]').forEach(b=>b.onclick=()=>{setLang(b.dataset.lsl);if(first||b.dataset.lsl==='en')close();else showLangScreen()});
+ d.querySelectorAll('[data-lsm]').forEach(b=>b.onclick=()=>{setLang(O.lang,b.dataset.lsm);close()});
+ (d.querySelector('.lsgrid button.on')||d.querySelector('.lsgrid button')).focus()}
+$('#langBtn').onclick=()=>showLangScreen();
+/* first opening: preselect the language already chosen in the Container Loading Inspection app (same site) */
+(function(){let chosen=false;try{chosen=!!localStorage.getItem('lg.langChosen')}catch(e){}
+ if(!chosen&&localStorage.getItem('lg.out')&&!window.__lgEmpty){try{localStorage.setItem('lg.langChosen','1')}catch(e){}chosen=true}
+ if(!chosen){let c=null,m=null;try{c=localStorage.getItem('denis_cilc_lang');m=localStorage.getItem('cilc_lmode')}catch(e){}
+  if(c!=null&&LANGS.some(x=>x[0]===(c||'en'))){O.lang=c||'en';O.langMode=m==='only'?'only':'bi';$('#langSel').value=O.lang;relang()}}
+ window.__lgAskLang=!chosen})();
+langCodeUI();
 const suEl=$('#setupPanel');
 suEl.addEventListener('click',e=>{const t=e.target;
  const kp=t.closest('[data-sukeep]');if(kp){const k=kp.dataset.sukeep,on=kp.dataset.on==='1';const ks=new Set(O.keep||[]);if(on)ks.add(k);else ks.delete(k);O.keep=[...ks];
@@ -15486,7 +15528,7 @@ suEl.addEventListener('change',e=>{const t=e.target;
 suEl.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t.dataset&&t.dataset.suin){e.preventDefault();suAdd(t.dataset.suin)}else if(t.id==='suNewOpt'){e.preventDefault();addOpt('#suNewOpt','#suNewOptG');persist();renderSetup()}});
 
 if(O.lm==='products'&&!SPECS.length)O.lm='carton';if(O.ui==='basic'&&!['carton','bundle','setup'].includes(O.lm))O.lm='carton';
-renderSpecs();renderForm();syncOut();renderPlan();renderIlist();update();renderProducts();renderSetup();renderSerial();renderHist();renderScans();initShared();fsInit();applyLang();trObs.observe(document.body,{childList:true,subtree:true,characterData:true});setTimeout(startupCheck,700);
+renderSpecs();renderForm();syncOut();renderPlan();renderIlist();update();renderProducts();renderSetup();renderSerial();renderHist();renderScans();initShared();fsInit();applyLang();trObs.observe(document.body,{childList:true,subtree:true,characterData:true});setTimeout(()=>{if(window.__lgAskLang&&!inArtifact)showLangScreen(startupCheck);else startupCheck()},700);
 }
 </script>
 </body>
