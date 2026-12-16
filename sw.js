@@ -2,7 +2,7 @@
    The installed app always opens the version it has stored (works offline).
    A new version published on GitHub is downloaded in the background and waits;
    the app then asks the user to update (Update now / Later). Nothing changes until they agree. */
-const VERSION = 'v1.53';
+const VERSION = 'v1.54';
 const CACHE = 'denis-labels-' + VERSION;
 const FILES = ['./', './index.html', './manifest.webmanifest', './README.md',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];

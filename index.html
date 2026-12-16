@@ -339,7 +339,7 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
 <header>
   <div class="brand" aria-label="Maison Denis"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small></div>
   <h1>Label generator<span class="sub">QR code to ISO/IEC 15434 (format 06, ANSI MH10.8.2 data identifiers)</span></h1>
-  <span class="ver" id="appVer" title="App version" data-notr>v1.53</span>
+  <span class="ver" id="appVer" title="App version" data-notr>v1.54</span>
   <button type="button" class="langbtn" id="langBtn" aria-label="Language" title="Language" data-notr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><i id="langCode">EN</i></button>
   <div class="langw" hidden><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
   <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="deskBtn" hidden title="Show the full computer layout on this phone or tablet. Zoom with two fingers.">🖥 Desktop view</button><button type="button" class="tourbtn" id="setupBtn" title="Set up lists, kept fields, extra fields, products and label formats once.">⚙ Setup</button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
@@ -13330,7 +13330,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='v1.53';
+const APP_VERSION='v1.54';
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const s=JSON.stringify(v);if(localStorage.getItem(k)===s)return;localStorage.setItem(k,s);localStorage.setItem('lg.__at',String(Date.now()));if(window.__lgSave)window.__lgSave()}catch(e){}}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -13387,7 +13387,7 @@ const optFields=()=>[...OPT_BUILTIN,...OPTS.custom.map(c=>({...c,type:'chips',pr
 const optOn=()=>optFields().filter(o=>OPTS.on[o.k]);
 const FDEF=k=>BASEF[k]||optFields().find(o=>o.k===k);
 
-/* First start: every field empty, so nothing wrong is printed by default (v1.53) */
+/* First start: every field empty, so nothing wrong is printed by default (v1.54) */
 const SAMPLE={product:'',form:'',format:'',size:'',weight:'',lot:'',prod:'',exp:'',expA:true,mfr:'',country:'',order:'',temp:'-18',btype:''};
 if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  try{const c=LS.get('lg.chips.mfr',[]).filter(x=>x!==OLD);LS.set('lg.chips.mfr',c);const st=LS.get('lg.state',null);if(st&&st.mfr===OLD){st.mfr=NEW;LS.set('lg.state',st)}
@@ -13907,9 +13907,9 @@ function qrFor(J){const p=payloadFor(J),key=O.ecc+p;if(QRC.has(key))return QRC.g
 
 /* ---------- label content ---------- */
 function rowsFor(J){const d=J.d,w=numFmt(d.weight),r=[];
- r.push(['Producer',d.mfr],['Product',desc(d)],['Size',d.size]);
+ const q=String(d.qual||'').trim();r.push(['Producer',d.mfr],['Product',desc(d)+(q&&q!=='-'?`, ${q} grade`:'')],['Size',d.size]);
  if(J.kind==='carton')r.push(['Net weight',w?w+' kg':'']);
- r.push(['Production code',d.lot],...(String(d.qual||'').trim()?[['Quality',d.qual]]:[]),[prodLabel(),d.prod],...(expOn()?[['Expiry date',d.exp]]:[]),['Origin',(CBY[d.country]||'').toUpperCase()]);
+ r.push(['Production code',d.lot],[prodLabel(),d.prod],...(expOn()?[['Expiry date',d.exp]]:[]),['Origin',(CBY[d.country]||'').toUpperCase()]);
  if(J.kind==='bundle'){const u=intFmt(d.units),k=totalKg(d);
   r.push(['Quantity (units)',u?`${thou(u)}${w?' × '+w+' kg':''}`:'',u?'':(w?`× ${w} kg`:'')]);
   r.push(['Total net weight',k?thou(k)+' kg':'',k?'':'kg'])}
@@ -13939,9 +13939,11 @@ function layout(W,H,J,qr,portrait){
  const ops=[];let minPt=99;
  const m=Math.max(1,Math.min(W,H)*0.025),x0=m,y0=m,iw=W-2*m,ih=H-2*m;
  const lw=Math.max(0.2,Math.min(W,H)*0.004);
- const BEL=['Product','Production code'];const all=rowsFor(J);const below=BEL.map(b=>all.find(r=>r[0]===b)).filter(Boolean),others=all.filter(r=>!BEL.includes(r[0]));
- /* Product and production code sit under the QR code, where the full width is free: first rows in portrait, last rows (full width) in landscape */
- const rows=portrait?[...below,...others]:[...others,...below],n=rows.length,nTop=Math.max(1,others.length);
+ /* Standard order: Exporter, Producer, the other fields, then Product, Production code, Production date (or period) at the bottom.
+    In landscape the bottom three run the full width under the QR code. */
+ const TOPF=['Exporter','Producer'],BEL=['Product','Production code',prodLabel()];const all=rowsFor(J);
+ const top=TOPF.map(b=>all.find(r=>r[0]===b)).filter(Boolean),below=BEL.map(b=>all.find(r=>r[0]===b)).filter(Boolean),mid=all.filter(r=>!TOPF.includes(r[0])&&!BEL.includes(r[0]));
+ const rows=[...top,...mid,...below],n=rows.length,nTop=Math.max(1,top.length+mid.length);
  const L2=lblL();const hb=Math.max(ih*(portrait?0.07:0.11),3.5)*(L2?1.55:1);
  const hband=J.kind==='bundle'?Math.max(ih*(portrait?0.085:0.13),5):0;
  const fit=(t,pt,b,avail,it)=>{const w=tw(t,pt,b,it);return w>avail?Math.max(3,pt*avail/w):pt};
@@ -13954,14 +13956,21 @@ function layout(W,H,J,qr,portrait){
   ops.push({t:'line',x1:x0,y1:y0+hband,x2:x0+iw,y2:y0+hband,lw:lw*1.6})}
  let ty=y0+hband,th=ih-hb-hband,qcol=0,qbox,qrRows=0;
  if(portrait){const qs=Math.min(iw*0.69,th*0.46);qbox={x:x0+(iw-qs)/2,y:ty,s:qs};ty+=qs;th-=qs;ops.push({t:'line',x1:x0,y1:ty,x2:x0+iw,y2:ty,lw})}
- const rh=th/n;
- if(!portrait){const q0=Math.min(rh*Math.min(n,Math.max(5,Math.round(n*0.62))),iw*0.42)*1.15;qrRows=Math.min(nTop,Math.ceil(q0/rh-1e-6));qcol=Math.min(q0,rh*qrRows,iw*0.483);qbox={x:x0+iw-qcol,y:ty+(rh*qrRows-qcol)/2,s:qcol}}
- const vpt=Math.min(rh*0.5*PT,16),lpt=Math.min(vpt*0.72,10),pad=Math.max(0.8,Math.min(rh*0.2,2.5));
- const two=!!L2&&rows.some(r=>r[4]);const l1=two?Math.min(lpt,rh*0.36*PT):lpt,l2=Math.min(l1*0.92,rh*0.33*PT);
- let lcol=Math.max(...rows.map(r=>Math.max(tw(r[0],l1,false),r[4]?tw(r[4],l2,false):0)))+pad*2;lcol=Math.min(lcol,iw*(portrait?0.36:0.3));
+ const rh=th/n,nB=n-nTop;let hT=th,rT=rh,rB=rh;
+ if(!portrait){
+  /* QR keeps its size: the rows beside it stretch to its height; the bottom rows (product, code, date) share the rest */
+  const q0=Math.min(rh*Math.max(5,Math.round(n*0.62)),iw*0.42)*1.15;
+  qcol=Math.min(q0,th-nB*rh*0.85,iw*0.483);hT=nB?Math.max(qcol,nTop*rh):th;rT=hT/nTop;rB=nB?(th-hT)/nB:rh;qrRows=nTop;
+  qbox={x:x0+iw-qcol,y:ty+(hT-qcol)/2,s:qcol}}
+ const rowY=i=>portrait?ty+rh*i:(i<nTop?ty+rT*i:ty+hT+rB*(i-nTop)),rowH=i=>portrait?rh:(i<nTop?rT:rB);
+ const pad=Math.max(0.8,Math.min(rh*0.2,2.5));
+ const two=!!L2&&rows.some(r=>r[4]);
+ const fonts=h=>{h=Math.min(h,rh*1.3);const vpt=Math.min(h*0.5*PT,16),lpt=Math.min(vpt*0.72,10);const l1=two?Math.min(lpt,h*0.36*PT):lpt,l2=Math.min(l1*0.92,h*0.33*PT);return {vpt,lpt,l1,l2}};
+ const F0=fonts(rh);
+ let lcol=Math.max(...rows.map(r=>Math.max(tw(r[0],F0.l1,false),r[4]?tw(r[4],F0.l2,false):0)))+pad*2;lcol=Math.min(lcol,iw*(portrait?0.36:0.3));
  for(let i=0;i<n;i++){
-  const y=ty+rh*i,inQ=!portrait&&i<qrRows,right=inQ?x0+iw-qcol:x0+iw;
-  if(i>0)ops.push({t:'line',x1:x0,y1:y,x2:inQ?right:x0+iw,y2:y,lw:lw*0.6});
+  const y=rowY(i),rh=rowH(i),{vpt,lpt,l1,l2}=fonts(rh),inQ=!portrait&&i<qrRows,right=inQ?x0+iw-qcol:x0+iw;
+  if(i>0)ops.push({t:'line',x1:x0,y1:y,x2:inQ?right:x0+iw,y2:y,lw:lw*(i===nTop&&!portrait?1:0.6)});
   const [lab,val,suf,ital]=rows[i];
   const lab2=rows[i][4];
   if(two&&lab2){const a=fit(lab,l1,false,lcol-pad*2),b2=fit(lab2,l2,false,lcol-pad*2);minPt=Math.min(minPt,a,b2);
@@ -13974,7 +13983,7 @@ function layout(W,H,J,qr,portrait){
   if(suf){const sp=fit(suf,vpt*0.85,false,av*0.6);const sw=tw(suf,sp,false);ops.push({t:'text',x:right-pad,y:y+rh/2+sp/PT*0.36,s:sp,b:false,txt:suf,al:'r',rx:right-pad-sw,rw:sw,c:'#000'})}
  }
  ops.push({t:'line',x1:x0+lcol,y1:ty,x2:x0+lcol,y2:ty+th,lw:lw*0.6});
- if(!portrait)ops.push({t:'line',x1:x0+iw-qcol,y1:ty,x2:x0+iw-qcol,y2:ty+rh*qrRows,lw:lw*0.6});
+ if(!portrait)ops.push({t:'line',x1:x0+iw-qcol,y1:ty,x2:x0+iw-qcol,y2:ty+hT,lw:lw*0.6});
  const by=y0+ih-hb;ops.push({t:'line',x1:x0,y1:by,x2:x0+iw,y2:by,lw:lw*1.6});
  const bt=barText(J.d),bt2=barText2(J.d);
  if(bt2){const bp=fit(bt,Math.min(hb*0.32*PT,18),true,iw-pad*4),bp2=fit(bt2,Math.min(hb*0.3*PT,16),true,iw-pad*4);minPt=Math.min(minPt,bp,bp2);
