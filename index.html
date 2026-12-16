@@ -339,7 +339,7 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
 <header>
   <div class="brand" aria-label="Maison Denis"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small></div>
   <h1>Label generator<span class="sub">QR code to ISO/IEC 15434 (format 06, ANSI MH10.8.2 data identifiers)</span></h1>
-  <span class="ver" id="appVer" title="App version" data-notr>v1.52</span>
+  <span class="ver" id="appVer" title="App version" data-notr>v1.53</span>
   <button type="button" class="langbtn" id="langBtn" aria-label="Language" title="Language" data-notr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><i id="langCode">EN</i></button>
   <div class="langw" hidden><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
   <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="deskBtn" hidden title="Show the full computer layout on this phone or tablet. Zoom with two fingers.">🖥 Desktop view</button><button type="button" class="tourbtn" id="setupBtn" title="Set up lists, kept fields, extra fields, products and label formats once.">⚙ Setup</button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
@@ -13330,7 +13330,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='v1.52';
+const APP_VERSION='v1.53';
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const s=JSON.stringify(v);if(localStorage.getItem(k)===s)return;localStorage.setItem(k,s);localStorage.setItem('lg.__at',String(Date.now()));if(window.__lgSave)window.__lgSave()}catch(e){}}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -13375,7 +13375,7 @@ const SPEC_POOL=()=>['product','form','format','size','weight','mfr','order','co
 const specKeys=()=>{const ks=SPEC_POOL().filter(k=>!(O.keep||[]).includes(k));return ks.length?ks:['product']};
 const specAllKept=()=>SPEC_POOL().every(k=>(O.keep||[]).includes(k));
 const PROD_KEYS=SPEC_DEFAULT;
-let OPTS=Object.assign({on:{},custom:[]},LS.get('lg.opts',{}));
+let OPTS=Object.assign({on:{temp:true,__cold:2},custom:[]},LS.get('lg.opts',{})); // new device: storage temperature on, expiry off
 /* Expiry date and storage temperature start OFF for everyone (applied once).
    The marker travels with the settings, also in the shared team data, so it runs one time only;
    switching them on afterwards is kept. */
@@ -13387,7 +13387,7 @@ const optFields=()=>[...OPT_BUILTIN,...OPTS.custom.map(c=>({...c,type:'chips',pr
 const optOn=()=>optFields().filter(o=>OPTS.on[o.k]);
 const FDEF=k=>BASEF[k]||optFields().find(o=>o.k===k);
 
-/* First start: every field empty, so nothing wrong is printed by default (v1.52) */
+/* First start: every field empty, so nothing wrong is printed by default (v1.53) */
 const SAMPLE={product:'',form:'',format:'',size:'',weight:'',lot:'',prod:'',exp:'',expA:true,mfr:'',country:'',order:'',temp:'-18',btype:''};
 if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  try{const c=LS.get('lg.chips.mfr',[]).filter(x=>x!==OLD);LS.set('lg.chips.mfr',c);const st=LS.get('lg.state',null);if(st&&st.mfr===OLD){st.mfr=NEW;LS.set('lg.state',st)}
@@ -13395,6 +13395,7 @@ if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  LS.set('lg.mig.alpha',true)}
 const savedS=LS.get('lg.state',null);
 const S=Object.assign({},SAMPLE,savedS||{});
+if(!savedS&&OPTS.on.temp===true&&!String(S.temp||'').trim())S.temp='-18'; // new device: storage temperature on, −18 °C
 
 const B=Object.assign({num:'',total:'',container:'',lots:[{id:uid(),lot:'',prod:'',exp:'',expA:true,units:'',kg:''}]},LS.get('lg.bundle',{}));
 let SPECS=LS.get('lg.specs',[]);
@@ -13411,6 +13412,7 @@ const DEFMAP=[
  {id:'bnum',di:'S',name:'Bundle number (serial)',k:'b'},
  {id:'lot',di:'1T',name:'Lot number (supplier)',k:'cb'},
  {id:'prod',di:'16D',name:'Production date YYYYMMDD',k:'cb'},
+ {id:'per',di:'9Z',name:'Production period (free text, replaces the production date)',k:'cb'},
  {id:'exp',di:'14D',name:'Expiry date YYYYMMDD',k:'cb'},
  {id:'country',di:'4L',name:'Country of origin ISO 3166',k:'cb'},
  {id:'order',di:'K',name:'Order number (PO)',k:'cb'},
@@ -13429,7 +13431,7 @@ const PRINTERS=[
  {g:'Zebra · Honeywell · TSC · Godex · SATO (ZPL-capable thermal)',items:[
   ['z4x6','4 × 6 in (102 × 152 mm) shipping',101.6,152.4,1],['z4x4','4 × 4 in (102 × 102 mm)',101.6,101.6,1],
   ['z4x3','4 × 3 in (102 × 76 mm)',101.6,76.2,1],['z4x2','4 × 2 in (102 × 51 mm)',101.6,50.8,1],['z3x2','3 × 2 in (76 × 51 mm)',76.2,50.8,1],
-  ['m100x150','100 × 150 mm',100,150,1],['m100x100','100 × 100 mm',100,100,1],['m100x70','100 × 70 mm',100,70,1],['m100x50','100 × 50 mm',100,50,1],
+  ['m100x150','100 × 150 mm',100,150,1],['m100x100','100 × 100 mm',100,100,1],['m100x75','100 × 75 mm',100,75,1],['m100x70','100 × 70 mm',100,70,1],['m100x50','100 × 50 mm',100,50,1],
   ['a4lbl','A5 / 148 × 210 mm (large pallet label)',148,210,1]]},
  {g:'Brother QL / TD',items:[['bDK11241','DK-11241 large shipping 102 × 152 mm',102,152,0],['bDK11202','DK-11202 shipping 62 × 100 mm',62,100,0],['bDK22205','DK-22205 continuous 62 mm, cut at 100 mm',62,100,0]]},
  {g:'DYMO LabelWriter',items:[['d1744907','1744907 / S0904980 XL shipping 4 × 6 in (104 × 159 mm)',104,159,0],['d30256','30256 shipping 59 × 102 mm',59,102,0],['d99014','99014 / S0722430 54 × 101 mm',54,101,0]]},
@@ -13549,9 +13551,15 @@ window.addEventListener('resize',()=>posDD());window.addEventListener('scroll',e
 
 const form=$('#form');
 const expOn=()=>OPTS.on.exp===true;
+const perOn=()=>OPTS.period===true; // production period (free text) replaces the production date
+const prodOk=v=>perOn()?!!String(v||'').trim():isDate(v);
+const prodType=()=>perOn()?'text':'date';
+const prodLabel=()=>perOn()?'Production period':'Production date';
+function applyPeriod(){BASEF.prod.label=prodLabel();BASEF.prod.type=prodType();BASEF.prod.ph=perOn()?'e.g. Week 48 2026':undefined}
+applyPeriod();
 const tempOn=()=>OPTS.on.temp===true;
 const TEMPS=['-18','-20','-21','-23','-25'];
-const autoExp=p=>isDate(p)&&expOn()?addMonths(p,+O.shelf||18):'';
+const autoExp=p=>!perOn()&&isDate(p)&&expOn()?addMonths(p,+O.shelf||18):'';
 const getHidden=k=>LS.get('lg.hide.'+k,[]);const preOf=k=>{const f=FDEF(k),h=f.locked?[]:getHidden(k);return (f.presets||[]).map(String).filter(c=>!h.includes(c))};
 const isLockedChoice=(k,v)=>{const f=FDEF(k);return !!f.locked&&(f.presets||[]).map(String).some(c=>sameV(k,c,v))};
 function isListed(k,v){const f=FDEF(k);v=String(v??'');if(!v)return false;const same=c=>f.num?numFmt(c)===numFmt(v):c===v;return preOf(k).some(same)||getChips(k).some(same)}
@@ -13572,7 +13580,7 @@ const pinBtn=k=>`<button type="button" class="pin${isKept(k)?' on':''}" data-pin
 const BH={format:'BQF = Block Quick Frozen (frozen in blocks) · IQF = Individually Quick Frozen (pieces frozen separately).',form:'WR = whole round · HG = headed & gutted · HGT = headed, gutted & tail off.',lot:'The lot code written by the producer on the carton.',size:'Fish count, e.g. 10-15ppk (pieces per kg).',prod:'Production / freezing date on the carton.',btype:'What the bundle is: pallet, slip sheet, tote or packet.',product:'',weight:'Net weight of 1 labelled individual unit.',mfr:'Who produced the fish.',order:'Purchase order number.',country:'Country where the fish was produced.',temp:'Storage temperature printed on the label.'};
 const bhint=k=>BH[k]?`<p class="fhint basic-only">${esc(BH[k])}</p>`:'';
 function fld(k,note,wide){let f=FDEF(k);if(!f)return '';if(k==='weight'&&['bundle','list'].includes(O.lm))f={...f,label:'Net weight / unit'};if(OPTS.packOn&&['carton','ilist'].includes(O.lm)&&(k==='weight'||k==='innerw'))note=(note?note+' · ':'')+(k==='weight'?'= quantity × weight per unit':'= net weight ÷ quantity');return `<div class="fl${wide?' wide':''}${isKept(k)?' kept':''}" data-f="${k}"><div class="flh"><label for="in-${k}">${esc(f.label)}${f.unit?` <em>${esc(f.unit)}</em>`:''}${note?` <em>${note}</em>`:''}${f.group?' <em>optional</em>':''}</label>${pinBtn(k)}</div>${ctl(k)}${bhint(k)}</div>`}
-function expField(){if(!expOn())return '';const man=S.expA===false;return `<div class="fl${isKept('exp')?' kept':''}" data-f="exp"><div class="flh"><label for="in-exp">Expiry date <em id="expNote">${man?'by hand':'auto +'+(+O.shelf||18)+' mo'}</em></label>${pinBtn('exp')}</div><div class="ctl"><input type="date" id="in-exp" data-in="exp" value="${esc(S.exp||'')}"><button type="button" class="xbtn" data-expauto="1" tabindex="-1" title="Back to production + ${+O.shelf||18} months" aria-label="Reset expiry to automatic"${man?'':' disabled'}>↺</button></div></div>`}
+function expField(){if(!expOn())return '';const man=S.expA===false||perOn();return `<div class="fl${isKept('exp')?' kept':''}" data-f="exp"><div class="flh"><label for="in-exp">Expiry date <em id="expNote">${man?'by hand':'auto +'+(+O.shelf||18)+' mo'}</em></label>${pinBtn('exp')}</div><div class="ctl"><input type="date" id="in-exp" data-in="exp" value="${esc(S.exp||'')}"><button type="button" class="xbtn" data-expauto="1" tabindex="-1" title="Back to production + ${+O.shelf||18} months" aria-label="Reset expiry to automatic"${man?'':' disabled'}>↺</button></div></div>`}
 function lotExtra(l,i){const ks=lotKeys();if(!ks.length)return '';
  for(const k of ks)if(l[k]==null)l[k]=S[k]??'';
  return ks.map(k=>{const f=FDEF(k);const lab=k==='weight'?'Net weight / unit':f.label;const id='lx-'+i+'-'+k;const req=REQ.includes(k);
@@ -13587,8 +13595,8 @@ function lotsTable(){
   <div class="fl"><div class="flh"><label for="lt-${i}"><span>Production code (lot number)</span>${B.lots.length>1?' '+(i+1):''}</label>${i===0?pinBtn('lot'):''}</div><input type="text" id="lt-${i}" data-lot="${i}.lot" value="${esc(l.lot)}" placeholder="e.g. DKM573/6019"></div>
   <div class="fl"><div class="flh"><label for="lz-${i}">Quality</label>${i===0?pinBtn('qual'):''}</div>${ddHTML('qual',l.qual||'','lot:'+i+':qual','lz-'+i)}</div>
   <div class="fl lx">${B.lots.length>1?`<button type="button" class="xbtn" data-dellot="${i}" tabindex="-1" aria-label="Remove lot ${i+1}">×</button>`:''}</div>
-  <div class="fl"><div class="flh"><label for="lp-${i}">Production date</label>${i===0?pinBtn('prod'):''}</div><input type="date" id="lp-${i}" data-lot="${i}.prod" value="${esc(l.prod)}"></div>
-  ${ex?`<div class="fl"><div class="flh"><label for="le-${i}">Expiry date <em>${l.expA===false?'by hand':'auto +'+(+O.shelf||18)+' mo'}</em></label>${i===0?pinBtn('exp'):''}</div><input type="date" id="le-${i}" data-lot="${i}.exp" value="${esc(l.exp)}"></div>`:''}
+  <div class="fl"><div class="flh"><label for="lp-${i}">${prodLabel()}</label>${i===0?pinBtn('prod'):''}</div><input type="${prodType()}" id="lp-${i}" data-lot="${i}.prod" value="${esc(l.prod)}"></div>
+  ${ex?`<div class="fl"><div class="flh"><label for="le-${i}">Expiry date <em>${l.expA===false||perOn()?'by hand':'auto +'+(+O.shelf||18)+' mo'}</em></label>${i===0?pinBtn('exp'):''}</div><input type="date" id="le-${i}" data-lot="${i}.exp" value="${esc(l.exp)}"></div>`:''}
   ${lotExtra(l,i)}
   <div class="fl"><label for="lu-${i}">Quantity <em>no. of units · blank = by hand</em></label><input type="text" id="lu-${i}" inputmode="numeric" data-lot="${i}.units" value="${esc(l.units)}" placeholder="qty, or blank"></div>
   <div class="fl"><label for="lk-${i}">Total kg <em>auto from quantity</em></label><input type="text" id="lk-${i}" inputmode="decimal" data-lot="${i}.kg" value="${esc(l.kg)}" placeholder="${auto?esc(auto):'by hand'}"></div>
@@ -13707,7 +13715,7 @@ function addOpt(nId,gId){const ni=$(nId||'#newOpt'),n=(ni.value||'').trim();if(!
  const used=new Set(optFields().map(o=>o.di).concat(DEFMAP.map(m=>m.di)));let z=21;while(used.has(z+'Z'))z++;
  const k='c'+uid();OPTS.custom.push({k,label:n,group:$(gId||'#newOptG').value,di:z+'Z',custom:true});OPTS.on[k]=true;OPTS.open=true;renderForm();update();toast(`Added “${n}” (${z}Z)`)}
 const REQ=['product','weight','lot','prod','country'];
-function fieldVal(k){if(k==='bTot')return B.total;if(k==='bCont')return B.container;if(k==='country')return CBY[S.country]?S.country:'';if(k==='prod'||k==='exp')return isDate(S[k])?S[k]:'';return String(S[k]??'').trim()}
+function fieldVal(k){if(k==='bTot')return B.total;if(k==='bCont')return B.container;if(k==='country')return CBY[S.country]?S.country:'';if(k==='prod')return prodOk(S.prod)?String(S.prod).trim():'';if(k==='exp')return isDate(S[k])?S[k]:'';return String(S[k]??'').trim()}
 const MB_R='Required — fill in this field',MB_O='Empty — this field will print blank';
 function mbTip(el,s){if(!el)return;const v=s==='r'?trText(MB_R):s==='o'?trText(MB_O):'';if(v){if(el.title!==v)el.title=v}else if(el.title)el.removeAttribute('title')}
 function markEmpty(){
@@ -13725,7 +13733,7 @@ function validate(){
   let bad;if(k==='country')bad=!CBY[S.country];else if(f.type==='date')bad=!isDate(S[k]);else bad=!String(S[k]??'').trim();
   if(['qual','size','mfr','order','temp','btype','format','form','innerq','innert','innerw'].includes(k))bad=false;
   el.classList.toggle('bad',bad)}
- for(const el of form.querySelectorAll('[data-lot]')){const [i,f]=el.dataset.lot.split('.');const v=B.lots[+i][f];if(f==='lot')el.classList.toggle('bad',!String(v).trim());if(f==='prod')el.classList.toggle('bad',!isDate(v))}
+ for(const el of form.querySelectorAll('[data-lot]')){const [i,f]=el.dataset.lot.split('.');const v=B.lots[+i][f];if(f==='lot')el.classList.toggle('bad',!String(v).trim());if(f==='prod')el.classList.toggle('bad',!prodOk(v))}
  markEmpty();
  const h=$('#ctyHint');if(h)h.textContent=CBY[S.country]?`Origin encoded as ${S.country} (ISO 3166-1 alpha-2).`:'Pick a country of origin from the list.';
 }
@@ -13803,7 +13811,7 @@ function renderPlan(){setTimeout(markEmpty,0);
    <td><select data-l="${p}.pid" aria-label="Product">${opts(l.pid)}</select></td>
    <td><input type="text" data-l="${p}.lot" value="${esc(l.lot)}" placeholder="Lot" aria-label="Lot" class="${l.lot.trim()?'':'bad'}"></td>
    <td>${ddHTML('qual',l.qual||'','plan:'+ci+'.'+bi+'.'+li+':qual','pz-'+p.replace(/\./g,'-'))}</td>
-   <td><input type="date" data-l="${p}.prod" value="${esc(l.prod)}" aria-label="Production date" class="${isDate(l.prod)?'':'bad'}"></td>
+   <td><input type="${prodType()}" data-l="${p}.prod" value="${esc(l.prod)}" aria-label="${prodLabel()}" class="${prodOk(l.prod)?'':'bad'}"></td>
    ${expOn()?`<td><input type="date" data-l="${p}.exp" value="${esc(l.exp)}" aria-label="Expiry date" title="Auto: production + ${+O.shelf||18} months unless you change it"></td>`:''}
    <td><input class="num" type="text" inputmode="numeric" data-l="${p}.units" value="${esc(l.units)}" placeholder="blank" aria-label="Units"></td>
    <td><input class="num" type="text" inputmode="decimal" data-l="${p}.kg" value="${esc(l.kg)}" placeholder="${auto?esc(auto):'blank'}" aria-label="Total kg"></td>
@@ -13817,7 +13825,7 @@ planEl.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.c!=null){PLAN.containers[+t.dataset.c].ref=t.value;schedule()}
  if(t.dataset.b){const [ci,bi,f]=t.dataset.b.split('.');PLAN.containers[ci].bundles[bi][f]=t.value;schedule()}
  if(t.dataset.l){const [ci,bi,li,f]=t.dataset.l.split('.');const l=PLAN.containers[ci].bundles[bi].lines[li];l[f]=t.value;
-  if(f==='lot')t.classList.toggle('bad',!t.value.trim());if(f==='prod'){t.classList.toggle('bad',!isDate(t.value));if(l.expA!==false&&expOn()){l.exp=autoExp(l.prod);l.expA=true;const x=planEl.querySelector(`[data-l="${ci}.${bi}.${li}.exp"]`);if(x)x.value=l.exp}}if(f==='exp'){l.expA=false;const lb=form.querySelector(`label[for="le-${i}"] em`);if(lb)lb.textContent='set by hand'}
+  if(f==='lot')t.classList.toggle('bad',!t.value.trim());if(f==='prod'){t.classList.toggle('bad',!prodOk(t.value));if(l.expA!==false&&expOn()){l.exp=autoExp(l.prod);l.expA=true;const x=planEl.querySelector(`[data-l="${ci}.${bi}.${li}.exp"]`);if(x)x.value=l.exp}}if(f==='exp'){l.expA=false;const lb=form.querySelector(`label[for="le-${i}"] em`);if(lb)lb.textContent='set by hand'}
   if(f==='units'||f==='kg'||f==='pid'){const kgI=planEl.querySelector(`[data-l="${ci}.${bi}.${li}.kg"]`);const a=totalKg({...specFields(l.pid),...l,kg:''});if(kgI)kgI.placeholder=a||'blank'}
   markEmpty();schedule()}});
 planEl.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'&&(t.dataset.l||t.dataset.b)){const id=t.dataset.l||t.dataset.b;renderPlan();const n=planEl.querySelector(`[data-l="${id}"],[data-b="${id}"]`);if(n)n.focus()}});
@@ -13846,7 +13854,7 @@ $('#pasteGo').onclick=()=>{
   let C=plan.containers.find(c=>c.ref===cref);if(!C){C={id:uid(),ref:cref,bundles:[]};plan.containers.push(C)}
   const num=intFmt(bn)||String(Math.max(0,...C.bundles.map(b=>+b.num||0))+1);
   let Bd=C.bundles.find(b=>b.num===num);if(!Bd){Bd={id:uid(),num,type:type||S.btype||'Pallet',lines:[]};C.bundles.push(Bd)}
-  const P=parseDate(pd),E=parseDate(ed);Bd.lines.push({id:uid(),pid,lot,qual:sz,prod:P,exp:E||autoExp(P),expA:!E,units:intFmt(un),kg:numFmt(kg)});n++}
+  const P=perOn()?String(pd||'').trim():parseDate(pd),E=parseDate(ed);Bd.lines.push({id:uid(),pid,lot,qual:sz,prod:P,exp:E||autoExp(P),expA:!E,units:intFmt(un),kg:numFmt(kg)});n++}
  PLAN=plan;renderPlan();update();toast(`Imported ${n} line${n===1?'':'s'}`+(bad.length?` · skipped ${bad.length}: ${bad.slice(0,3).join('; ')}`:''));if(!bad.length){$('#pasteArea').value='';$('#pasteBox').hidden=true}
 };
 $('#saveList').onclick=()=>{const used=new Set(PLAN.containers.flatMap(c=>c.bundles.flatMap(b=>b.lines.map(l=>l.pid))));saveFile(`bundle_list_${ascii(S.order)||'order'}.json`.replace(/[^A-Za-z0-9._-]+/g,'-'),JSON.stringify({kind:'denis-bundle-list',v:1,plan:PLAN,specs:SPECS.filter(s=>used.has(s.id)),shipment:Object.fromEntries(['order','btype',...optFields().filter(o=>o.group!=='prod').map(o=>o.k)].map(k=>[k,S[k]??'']))},null,1),'application/json')};
@@ -13876,7 +13884,7 @@ function jobs(){
   if(O.what!=='bundle'){const u=+intFmt(l.units)||0;if(u)out.push({kind:'carton',d,copies:u})}}
  return out;
 }
-function missingFor(J){const d=J.d,m=[];if(!String(d.product||'').trim())m.push('product');if(!String(d.lot||'').trim())m.push('lot');if(!isDate(d.prod))m.push('production date');if(!CBY[d.country])m.push('country');if(!numFmt(d.weight))m.push('unit weight');return m}
+function missingFor(J){const d=J.d,m=[];if(!String(d.product||'').trim())m.push('product');if(!String(d.lot||'').trim())m.push('lot');if(!prodOk(d.prod))m.push(perOn()?'production period':'production date');if(!CBY[d.country])m.push('country');if(!numFmt(d.weight))m.push('unit weight');return m}
 
 /* ---------- payload ---------- */
 function valueFor(id,J){const d=J.d;switch(id){
@@ -13887,7 +13895,7 @@ function valueFor(id,J){const d=J.d;switch(id){
  case 'innerq':return intFmt(d.innerq);
  case 'inner':{const q=intFmt(d.innerq);if(!q)return '';const iw=numFmt(d.innerw);return `${q} ${d.innert||'UNITS'}${iw?' X '+iw+'KG':''}`}
  case 'bnum':return d.bnum;case 'btype':return d.btype;case 'container':return d.container;
- case 'prod':return ymd(d.prod);case 'exp':return expOn()?ymd(d.exp):'';
+ case 'prod':return perOn()?'':ymd(d.prod);case 'per':return perOn()?String(d.prod||'').trim():'';case 'exp':return expOn()?ymd(d.exp):'';
  case 'country':return CBY[d.country]?d.country:'';
  case 'temp':{const n=parseFloat(String(d.temp).replace(',','.'));return isFinite(n)?String(Math.round(n)):''}
  default:return d[id]}}
@@ -13901,7 +13909,7 @@ function qrFor(J){const p=payloadFor(J),key=O.ecc+p;if(QRC.has(key))return QRC.g
 function rowsFor(J){const d=J.d,w=numFmt(d.weight),r=[];
  r.push(['Producer',d.mfr],['Product',desc(d)],['Size',d.size]);
  if(J.kind==='carton')r.push(['Net weight',w?w+' kg':'']);
- r.push(['Production code',d.lot],...(String(d.qual||'').trim()?[['Quality',d.qual]]:[]),['Production date',d.prod],...(expOn()?[['Expiry date',d.exp]]:[]),['Origin',(CBY[d.country]||'').toUpperCase()]);
+ r.push(['Production code',d.lot],...(String(d.qual||'').trim()?[['Quality',d.qual]]:[]),[prodLabel(),d.prod],...(expOn()?[['Expiry date',d.exp]]:[]),['Origin',(CBY[d.country]||'').toUpperCase()]);
  if(J.kind==='bundle'){const u=intFmt(d.units),k=totalKg(d);
   r.push(['Quantity (units)',u?`${thou(u)}${w?' × '+w+' kg':''}`:'',u?'':(w?`× ${w} kg`:'')]);
   r.push(['Total net weight',k?thou(k)+' kg':'',k?'':'kg'])}
@@ -13931,7 +13939,9 @@ function layout(W,H,J,qr,portrait){
  const ops=[];let minPt=99;
  const m=Math.max(1,Math.min(W,H)*0.025),x0=m,y0=m,iw=W-2*m,ih=H-2*m;
  const lw=Math.max(0.2,Math.min(W,H)*0.004);
- const rows=rowsFor(J),n=rows.length;
+ const BEL=['Product','Production code'];const all=rowsFor(J);const below=BEL.map(b=>all.find(r=>r[0]===b)).filter(Boolean),others=all.filter(r=>!BEL.includes(r[0]));
+ /* Product and production code sit under the QR code, where the full width is free: first rows in portrait, last rows (full width) in landscape */
+ const rows=portrait?[...below,...others]:[...others,...below],n=rows.length,nTop=Math.max(1,others.length);
  const L2=lblL();const hb=Math.max(ih*(portrait?0.07:0.11),3.5)*(L2?1.55:1);
  const hband=J.kind==='bundle'?Math.max(ih*(portrait?0.085:0.13),5):0;
  const fit=(t,pt,b,avail,it)=>{const w=tw(t,pt,b,it);return w>avail?Math.max(3,pt*avail/w):pt};
@@ -13945,7 +13955,7 @@ function layout(W,H,J,qr,portrait){
  let ty=y0+hband,th=ih-hb-hband,qcol=0,qbox,qrRows=0;
  if(portrait){const qs=Math.min(iw*0.69,th*0.46);qbox={x:x0+(iw-qs)/2,y:ty,s:qs};ty+=qs;th-=qs;ops.push({t:'line',x1:x0,y1:ty,x2:x0+iw,y2:ty,lw})}
  const rh=th/n;
- if(!portrait){const q0=Math.min(rh*Math.min(n,Math.max(5,Math.round(n*0.62))),iw*0.42)*1.15;qrRows=Math.min(n,Math.ceil(q0/rh-1e-6));qcol=Math.min(q0,rh*qrRows,iw*0.483);qbox={x:x0+iw-qcol,y:ty+(rh*qrRows-qcol)/2,s:qcol}}
+ if(!portrait){const q0=Math.min(rh*Math.min(n,Math.max(5,Math.round(n*0.62))),iw*0.42)*1.15;qrRows=Math.min(nTop,Math.ceil(q0/rh-1e-6));qcol=Math.min(q0,rh*qrRows,iw*0.483);qbox={x:x0+iw-qcol,y:ty+(rh*qrRows-qcol)/2,s:qcol}}
  const vpt=Math.min(rh*0.5*PT,16),lpt=Math.min(vpt*0.72,10),pad=Math.max(0.8,Math.min(rh*0.2,2.5));
  const two=!!L2&&rows.some(r=>r[4]);const l1=two?Math.min(lpt,rh*0.36*PT):lpt,l2=Math.min(l1*0.92,rh*0.33*PT);
  let lcol=Math.max(...rows.map(r=>Math.max(tw(r[0],l1,false),r[4]?tw(r[4],l2,false):0)))+pad*2;lcol=Math.min(lcol,iw*(portrait?0.36:0.3));
@@ -14200,7 +14210,7 @@ let ILIST=LS.get('lg.ilist',[]);
 const ilistEl=$('#ilist');
 function rowFields(r){return r.pid&&SPECS.find(s=>s.id===r.pid)?specFields(r.pid):(r.f||specFields(''))}
 function addFormToList(){
- const miss=[];if(!String(S.product||'').trim())miss.push('product');if(!String(S.lot||'').trim())miss.push('lot');if(!isDate(S.prod))miss.push('production date');if(!numFmt(S.weight))miss.push('net weight');
+ const miss=[];if(!String(S.product||'').trim())miss.push('product');if(!String(S.lot||'').trim())miss.push('lot');if(!prodOk(S.prod))miss.push(perOn()?'production period':'production date');if(!numFmt(S.weight))miss.push('net weight');
  if(miss.length){toast('Missing: '+miss.join(', '));return}
  const s=SPECS.find(x=>x.id===S._spec);const cur=specOf();const same=s&&Object.keys(cur).every(k=>String(s.f[k]??'')===String(cur[k]??''));
  const cp=Math.max(1,+intFmt($('#addCopies')?.value)||1);
@@ -14220,14 +14230,14 @@ function renderIlist(){setTimeout(markEmpty,0);
   <td><select data-il="${i}.pid" aria-label="Product">${opts(r)}</select></td>
   <td><input type="text" data-il="${i}.lot" value="${esc(r.lot)}" aria-label="Lot" class="${String(r.lot).trim()?'':'bad'}"></td>
   <td>${ddHTML('qual',r.qual||'','il:'+i+':qual','ilz-'+i)}</td>
-  <td><input type="date" data-il="${i}.prod" value="${esc(r.prod)}" aria-label="Production date" class="${isDate(r.prod)?'':'bad'}"></td>
+  <td><input type="${prodType()}" data-il="${i}.prod" value="${esc(r.prod)}" aria-label="${prodLabel()}" class="${prodOk(r.prod)?'':'bad'}"></td>
   ${ex?`<td><input type="date" data-il="${i}.exp" value="${esc(r.exp)}" aria-label="Expiry date"></td>`:''}
   <td><input class="num" type="text" inputmode="numeric" data-il="${i}.copies" value="${esc(r.copies)}" aria-label="Copies"></td>
   <td style="white-space:nowrap"><span class="dupg"><button type="button" class="btn sm ghost" data-ila="dup" data-i="${i}">Duplicate</button><span class="dup"><span class="mute">×</span><input type="number" class="dupn" min="1" max="500" value="1" inputmode="numeric" aria-label="How many copies to add" title="How many copies to add"></span></span> <button type="button" class="btn sm danger icon" data-ila="del" data-i="${i}" aria-label="Delete row">×</button></td></tr>`).join('')}</tbody></table></div>`;
 }
 ilistEl.addEventListener('input',e=>{const t=e.target;if(!t.dataset.il)return;const [i,f]=t.dataset.il.split('.');const r=ILIST[+i];r[f]=t.value;
  if(f==='prod'&&r.expA!==false&&expOn()){r.exp=autoExp(r.prod);const x=ilistEl.querySelector(`[data-il="${i}.exp"]`);if(x)x.value=r.exp}
- if(f==='exp')r.expA=false;if(f==='lot')t.classList.toggle('bad',!t.value.trim());if(f==='prod')t.classList.toggle('bad',!isDate(t.value));
+ if(f==='exp')r.expA=false;if(f==='lot')t.classList.toggle('bad',!t.value.trim());if(f==='prod')t.classList.toggle('bad',!prodOk(t.value));
  LS.set('lg.ilist',ILIST);$('#ilistSum').textContent=`${ILIST.length} rows · ${thou(ilistTotal())} labels`;schedule()});
 ilistEl.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'&&t.dataset.il){const [i]=t.dataset.il.split('.');const r=ILIST[+i];r.pid=t.value;if(r.pid)r.f=null;LS.set('lg.ilist',ILIST);renderIlist();update()}});
 ilistEl.addEventListener('click',e=>{const b=e.target.closest('[data-ila]');if(!b)return;const i=+b.dataset.i;
@@ -14240,7 +14250,7 @@ $('#ilPasteGo').onclick=()=>{const txt=$('#ilPasteArea').value.trim();if(!txt)re
  let n=0,bad=[];if($('#ilPasteReplace').checked)ILIST=[];
  for(const [i,r] of rows.entries()){const [prod='',lot='',sz='',pd='',ed='',cp='']=r.map(c=>c.trim());let pid='';
   if(prod){const s=SPECS.find(x=>x.name.toLowerCase()===prod.toLowerCase());if(!s){bad.push(`row ${i+1}: “${prod}” is not a saved product`);continue}pid=s.id}
-  if(sz)ensureListed('qual',sz);const P=parseDate(pd),E=parseDate(ed);
+  if(sz)ensureListed('qual',sz);const P=perOn()?String(pd||'').trim():parseDate(pd),E=parseDate(ed);
   ILIST.push({id:uid(),pid,f:pid?null:specOf(),lot,qual:sz,prod:P,exp:E||autoExp(P),expA:!E,copies:intFmt(cp)||'1'});n++}
  LS.set('lg.ilist',ILIST);renderIlist();update();toast(`Imported ${n} row${n===1?'':'s'}`+(bad.length?` · skipped ${bad.length}: ${bad.slice(0,2).join('; ')}`:''));if(!bad.length){$('#ilPasteArea').value='';$('#ilPasteBox').hidden=true}};
 
@@ -14353,7 +14363,7 @@ $('#histCsv').onclick=()=>{if(!HIST.length){toast('History is empty');return}con
 
 /* ================= SCAN CHECK ================= */
 let SCANS=[];
-const FIELDN={qual:'Quality',desc:'Product',weight:'Net weight',bkg:'Total net weight',units:'Quantity (units)',innerq:'Units in package',inner:'Package contents',bnum:'Bundle #',serial:'Serial no.',lot:'Production code',prod:'Production date',exp:'Expiry date',country:'Origin',order:'Order number',temp:'Max temperature °C',size:'Size',mfr:'Producer',btype:'Bundle type',container:'Container no.'};
+const FIELDN={qual:'Quality',desc:'Product',weight:'Net weight',bkg:'Total net weight',units:'Quantity (units)',innerq:'Units in package',inner:'Package contents',bnum:'Bundle #',serial:'Serial no.',lot:'Production code',prod:'Production date',per:'Production period',exp:'Expiry date',country:'Origin',order:'Order number',temp:'Max temperature °C',size:'Size',mfr:'Producer',btype:'Bundle type',container:'Container no.'};
 function parse15434(raw){
  let s=String(raw||'');
  s=s.replace(/<RS>|\{RS\}|␞|\[RS\]/gi,'\x1e').replace(/<GS>|\{GS\}|␝|\[GS\]/gi,'\x1d').replace(/<EOT>|\{EOT\}|␄|\[EOT\]/gi,'\x04');
@@ -14372,10 +14382,10 @@ function interpret(p){
 function checkScan(p,I){
  const c=[];const f=I.f;const add=(lvl,t)=>c.push({lvl,t});
  add(p.env?'ok':'warn',p.env?'ISO/IEC 15434 envelope, format 06':'Envelope trailer (RS EOT) missing');
- const need=['desc','lot','prod','country'];const miss=need.filter(k=>!f[k]);add(miss.length?'bad':'ok',miss.length?'Missing: '+miss.map(k=>FIELDN[k]).join(', '):'Required data present');
+ const need=['desc','lot','prod','country'];const miss=need.filter(k=>!f[k]&&!(k==='prod'&&f.per));add(miss.length?'bad':'ok',miss.length?'Missing: '+miss.map(k=>FIELDN[k]).join(', '):'Required data present');
  const dok=d=>/^\d{8}$/.test(d)&&!isNaN(Date.parse(d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6)));
  if(f.prod&&!dok(f.prod))add('bad','Production date is not a valid YYYYMMDD date');
- if(f.exp){if(!dok(f.exp))add('bad','Expiry date is not a valid YYYYMMDD date');else if(f.prod&&f.exp<=f.prod)add('bad','Expiry date is not after the production date');else{const today=new Date().toISOString().slice(0,10).replace(/-/g,'');add(f.exp<today?'bad':'ok',f.exp<today?'Expired':'Expiry date valid')}}
+ if(f.exp){if(!dok(f.exp))add('bad','Expiry date is not a valid YYYYMMDD date');else if(f.prod&&dok(f.prod)&&f.exp<=f.prod)add('bad','Expiry date is not after the production date');else{const today=new Date().toISOString().slice(0,10).replace(/-/g,'');add(f.exp<today?'bad':'ok',f.exp<today?'Expired':'Expiry date valid')}}
  if(f.country)add(CBY[f.country]?'ok':'bad',CBY[f.country]?'Origin '+CBY[f.country]:'Unknown country code '+f.country);
  const want={lot:$('#ckLot').value.trim(),order:$('#ckOrder').value.trim(),desc:$('#ckProd').value.trim()};
  for(const [k,v] of Object.entries(want))if(v){const got=String(f[k]||'');const okk=k==='desc'?got.toUpperCase().includes(v.toUpperCase()):got.toUpperCase()===v.toUpperCase();add(okk?'ok':'bad',okk?`${FIELDN[k]} matches “${v}”`:`${FIELDN[k]} is “${got||'—'}”, expected “${v}”`)}
@@ -14619,6 +14629,7 @@ const LBLT={
 'Net weight':['Poids net','Peso neto','الوزن الصافي','순중량','正味重量','净重','Вес нетто','Peso líquido','Nettogewicht', "അറ്റ ഭാരം"],
 'Contents':['Contenu','Contenido','المحتويات','내용물','内容','内装','Содержимое','Conteúdo','Inhoud', "ഉള്ളടക്കം"],
 'Production lot':['Lot de production','Lote de producción','دفعة الإنتاج','생산 로트','製造ロット','生产批次','Партия','Lote de produção','Productiepartij', "ഉൽപ്പാദന ലോട്ട്"],
+"Production period":["Période de production", "Periodo de producción", "فترة الإنتاج", "생산 기간", "製造期間", "生产期间", "Период производства", "Período de produção", "Productieperiode", "ഉൽപ്പാദന കാലയളവ്"],
 'Production date':['Date de production','Fecha de producción','تاريخ الإنتاج','생산일','製造日','生产日期','Дата производства','Data de produção','Productiedatum', "ഉൽപ്പാദന തീയതി"],
 'Expiry date':["Date d'expiration",'Fecha de vencimiento','تاريخ الانتهاء','유통기한','賞味期限','有效期至','Годен до','Data de validade','Houdbaar tot', "കാലാവധി തീയതി"],
 'Origin':['Origine','Origen','المنشأ','원산지','原産国','原产地','Происхождение','Origem','Herkomst', "ഉത്ഭവം"],
@@ -14650,6 +14661,12 @@ const countryIn=(code,lang)=>{try{return new Intl.DisplayNames([lang],{type:'reg
 
 /* app interface text */
 const UIT={
+"Production period":["Période de production", "Periodo de producción", "فترة الإنتاج", "생산 기간", "製造期間", "生产期间", "Период производства", "Período de produção", "Productieperiode", "ഉൽപ്പാദന കാലയളവ്"],
+"Production period instead of production date":["Période de production au lieu de la date de production", "Periodo de producción en lugar de la fecha de producción", "فترة الإنتاج بدلاً من تاريخ الإنتاج", "생산일 대신 생산 기간", "製造日の代わりに製造期間", "用生产期间代替生产日期", "Период производства вместо даты производства", "Período de produção em vez da data de produção", "Productieperiode in plaats van productiedatum", "ഉൽപ്പാദന തീയതിക്ക് പകരം ഉൽപ്പാദന കാലയളവ്"],
+"free text, e.g. “Week 48 2026”":["texte libre, ex. « Semaine 48 2026 »", "texto libre, p. ej. «Semana 48 2026»", "نص حر، مثل «الأسبوع 48 2026»", "자유 입력, 예: “2026년 48주”", "自由記述、例：「2026年 第48週」", "自由文本，例如“2026 年第 48 周”", "свободный текст, напр. «Неделя 48 2026»", "texto livre, ex.: “Semana 48 2026”", "vrije tekst, bijv. ‘Week 48 2026’", "സ്വതന്ത്ര ടെക്സ്റ്റ്, ഉദാ. “ആഴ്ച 48 2026”"],
+"entered by hand":["saisie à la main", "se ingresa a mano", "يُدخل يدوياً", "직접 입력", "手入力", "手动输入", "вводится вручную", "digitada à mão", "handmatig ingevoerd", "കൈകൊണ്ട് നൽകുന്നു"],
+"e.g. Week 48 2026":["ex. Semaine 48 2026", "p. ej. Semana 48 2026", "مثل: الأسبوع 48 2026", "예: 2026년 48주", "例：2026年 第48週", "例如：2026 年第 48 周", "напр. Неделя 48 2026", "ex.: Semana 48 2026", "bijv. Week 48 2026", "ഉദാ. ആഴ്ച 48 2026"],
+"production period":["période de production", "periodo de producción", "فترة الإنتاج", "생산 기간", "製造期間", "生产期间", "период производства", "período de produção", "productieperiode", "ഉൽപ്പാദന കാലയളവ്"],
 "My label sizes":["Mes formats d’étiquette", "Mis tamaños de etiqueta", "مقاسات ملصقاتي", "내 라벨 크기", "マイラベルサイズ", "我的标签尺寸", "Мои размеры этикеток", "Meus tamanhos de etiqueta", "Mijn labelformaten", "എന്റെ ലേബൽ വലുപ്പങ്ങൾ"],
 "Custom size…":["Format personnalisé…", "Tamaño personalizado…", "مقاس مخصص…", "사용자 지정 크기…", "カスタムサイズ…", "自定义尺寸…", "Свой размер…", "Tamanho personalizado…", "Aangepast formaat…", "ഇഷ്ടാനുസൃത വലുപ്പം…"],
 "Custom grid…":["Grille personnalisée…", "Cuadrícula personalizada…", "شبكة مخصصة…", "사용자 지정 배열…", "カスタム配置…", "自定义排列…", "Своя сетка…", "Grade personalizada…", "Aangepast raster…", "ഇഷ്ടാനുസൃത ഗ്രിഡ്…"],
@@ -15468,7 +15485,8 @@ function suRow(k){const f=FDEF(k);if(!f)return '';const kept=isKept(k)&&k!=='exp
  return `<tr class="${kept?'kept':''}${need?' need':''}" data-surow="${k}"><th scope="row">${esc(f.label)}${u?` <em>${esc(f.unit)}</em>`:''}${BH[k]?`<div class="fhint">${esc(BH[k])}</div>`:''}</th><td>${list}</td><td>${seg}</td></tr>`}
 function suOpts(){return `<div class="suopts">
  <label><input type="checkbox" data-suopt="__pack"${OPTS.packOn?' checked':''}> <span>Several units in one package (individual labels)</span><span class="di">Q · 22Z</span></label>
- <label><input type="checkbox" data-suopt="exp"${expOn()?' checked':''}> <span>Expiry date</span> <span class="mute">Production date +</span> <select data-sushelf aria-label="Shelf life in months">${[6,9,12,18,24,36].map(m=>`<option${m===(+O.shelf||18)?' selected':''}>${m}</option>`).join('')}</select> <span class="mute">months</span><span class="di">14D</span></label>
+ <label><input type="checkbox" data-suopt="__period"${perOn()?' checked':''}> <span>Production period instead of production date</span> <span class="mute">free text, e.g. “Week 48 2026”</span><span class="di">9Z</span></label>
+ <label><input type="checkbox" data-suopt="exp"${expOn()?' checked':''}> <span>Expiry date</span> <span class="mute">${perOn()?'entered by hand':'Production date +'}</span> <select data-sushelf aria-label="Shelf life in months">${[6,9,12,18,24,36].map(m=>`<option${m===(+O.shelf||18)?' selected':''}>${m}</option>`).join('')}</select> <span class="mute">months</span><span class="di">14D</span></label>
  <label><input type="checkbox" data-suopt="temp"${tempOn()?' checked':''}> <span>Storage temperature</span> <span class="mute">default</span> <select data-sutdef aria-label="Default storage temperature">${[...new Set([...TEMPS,String(O.tempDef||'-18')])].map(v=>`<option value="${v}"${v===String(O.tempDef||'-18')?' selected':''}>${v} °C</option>`).join('')}</select><span class="di">2E</span></label>
  ${optFields().map(o=>`<label><input type="checkbox" data-suopt="${o.k}"${OPTS.on[o.k]?' checked':''}> <span>${esc(o.label)}</span> <span class="mute">· ${o.group==='prod'?'product':'shipment'}</span><span class="di">${esc(o.di)}</span>${o.custom?`<button type="button" class="sux" data-sudelopt="${o.k}" title="Delete" aria-label="Delete">×</button>`:''}</label>`).join('')}</div>
  <div class="addbox" style="margin-top:10px"><input type="text" id="suNewOpt" placeholder="New field name, e.g. Vessel" aria-label="New field name"><select id="suNewOptG" style="flex:0 0 130px" aria-label="Field group"><option value="ship">Shipment</option><option value="prod">Product</option></select><button type="button" class="btn sm" id="suAddOpt">Create field</button></div>`}
@@ -15621,6 +15639,7 @@ suEl.addEventListener('click',e=>{const t=e.target;
  if(t.closest('#suGoProd')){const b=document.querySelector('#lmTabs [data-lm="products"]');if(b)b.click();return}});
 suEl.addEventListener('change',e=>{const t=e.target;
  if(t.id==='suResF'){const f=t.files[0];t.value='';if(f)setupRestore(f,true);return}
+ if(t.dataset.suopt==='__period'){const was=perOn();OPTS.period=t.checked;applyPeriod();if(was!==t.checked){const fix=o=>{if(!o)return;if(t.checked){if(isDate(o.prod)&&!o._prodD)o._prodD=o.prod;o.prod='';if(o.expA!==false)o.exp=''}else{o.prod=o._prodD||'';delete o._prodD;if(o.expA!==false)o.exp=autoExp(o.prod)}};fix(S);for(const l of B.lots)fix(l);for(const r of ILIST)fix(r);for(const c of PLAN.containers)for(const b of c.bundles)for(const l of b.lines)fix(l)}persist();renderSetup();try{renderForm();renderPlan();renderIlist()}catch(e){}return}
  if(t.dataset.suopt==='__pack'){OPTS.packOn=t.checked;if(t.checked&&!S.innert)S.innert='Blocks';persist();renderSetup();return}
  if(t.dataset.suopt){const k=t.dataset.suopt,on=t.checked;if(k==='temp'&&on&&!String(S.temp||'').trim())S.temp=String(O.tempDef||'-18');
   if(k==='exp'){OPTS.on.exp=on;if(on){if(S.expA!==false)S.exp=autoExp(S.prod);for(const l of B.lots)if(l.expA!==false){l.exp=autoExp(l.prod);l.expA=true}}}else OPTS.on[k]=on;persist();renderSetup();return}
