@@ -331,13 +331,14 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
 .lsgrid{display:grid;gap:8px}.lsgrid button{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:14px 16px;font:700 18px Inter,sans-serif;cursor:pointer;text-align:start}.lsgrid button small{font:500 12.5px Inter,sans-serif;color:var(--mute)}.lsgrid button.on{border-color:var(--blue);background:light-dark(#eef4ff,#16274a)}.lsgrid button:hover{border-color:var(--blue)}
 .lsver{text-align:center;color:var(--mute);font-size:12px;margin:16px 0 0}
 .upd{max-width:520px}.updv{display:flex;flex-direction:column;gap:2px;margin:6px 0}.updn{background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;max-height:220px;overflow:auto;font-size:13px}.updn ul{margin:6px 0 0;padding-inline-start:18px}.updn li{margin:4px 0}
+.pvrot{margin:8px auto 0;text-align:center;font-size:12px;color:#fff;opacity:.9}
 </style>
 </head>
 <body>
 <header>
   <div class="brand" aria-label="Maison Denis"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small></div>
   <h1>Label generator<span class="sub">QR code to ISO/IEC 15434 (format 06, ANSI MH10.8.2 data identifiers)</span></h1>
-  <span class="ver" id="appVer" title="App version" data-notr>v1.50</span>
+  <span class="ver" id="appVer" title="App version" data-notr>v1.51</span>
   <button type="button" class="langbtn" id="langBtn" aria-label="Language" title="Language" data-notr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><i id="langCode">EN</i></button>
   <div class="langw" hidden><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
   <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="deskBtn" hidden title="Show the full computer layout on this phone or tablet. Zoom with two fingers.">🖥 Desktop view</button><button type="button" class="tourbtn" id="setupBtn" title="Set up lists, kept fields, extra fields, products and label formats once.">⚙ Setup</button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
@@ -13327,7 +13328,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='v1.50';
+const APP_VERSION='v1.51';
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const s=JSON.stringify(v);if(localStorage.getItem(k)===s)return;localStorage.setItem(k,s);localStorage.setItem('lg.__at',String(Date.now()));if(window.__lgSave)window.__lgSave()}catch(e){}}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -13384,7 +13385,7 @@ const optFields=()=>[...OPT_BUILTIN,...OPTS.custom.map(c=>({...c,type:'chips',pr
 const optOn=()=>optFields().filter(o=>OPTS.on[o.k]);
 const FDEF=k=>BASEF[k]||optFields().find(o=>o.k===k);
 
-/* First start: every field empty, so nothing wrong is printed by default (v1.50) */
+/* First start: every field empty, so nothing wrong is printed by default (v1.51) */
 const SAMPLE={product:'',form:'',format:'',size:'',weight:'',lot:'',prod:'',exp:'',expA:true,mfr:'',country:'',order:'',temp:'-18',btype:''};
 if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  try{const c=LS.get('lg.chips.mfr',[]).filter(x=>x!==OLD);LS.set('lg.chips.mfr',c);const st=LS.get('lg.state',null);if(st&&st.mfr===OLD){st.mfr=NEW;LS.set('lg.state',st)}
@@ -13915,6 +13916,7 @@ const cfont=(px,b,it)=>`${it?'italic ':''}${b?700:400} ${px}px Arial, "Segoe UI"
 function tw(t,pt,b,it){t=String(t);if(CX.test(t)){MCV.font=cfont(100,b,it);return MCV.measureText(t).width/100*pt/PT}MD.setFont('helvetica',fstyle(b,it));return MD.getStringUnitWidth(t)*pt/PT}
 function textCanvas(txt,sizeMm,pxPerMm,b,it,color,rot){const px=Math.max(4,sizeMm*pxPerMm);const c=document.createElement('canvas');const x=c.getContext('2d');x.font=cfont(px,b,it);const w=Math.ceil(x.measureText(txt).width)+2;const h=Math.ceil(px*1.32);
  c.width=rot?h:w;c.height=rot?w:h;const y=c.getContext('2d');if(rot){y.translate(h,0);y.rotate(Math.PI/2)}y.font=cfont(px,b,it);y.fillStyle=color;y.textBaseline='alphabetic';y.fillText(txt,1,px*1.02);return {c,wMm:w/pxPerMm,hMm:h/pxPerMm,asc:px*1.02/pxPerMm}}
+const QZ=2; // white margin around the QR, in modules (each zone is framed by blank space and thin cell lines)
 function layout(W,H,J,qr,portrait){
  const ops=[];let minPt=99;
  const m=Math.max(1,Math.min(W,H)*0.025),x0=m,y0=m,iw=W-2*m,ih=H-2*m;
@@ -13931,9 +13933,9 @@ function layout(W,H,J,qr,portrait){
   if(cont)ops.push({t:'text',x:x0+iw-pad0*1.5,y:y0+hband/2+cp/PT*0.36,s:cp,b:true,txt:cont,al:'r',rx:x0+iw-pad0*1.5-cw,rw:cw,c:'#000'});
   ops.push({t:'line',x1:x0,y1:y0+hband,x2:x0+iw,y2:y0+hband,lw:lw*1.6})}
  let ty=y0+hband,th=ih-hb-hband,qcol=0,qbox,qrRows=0;
- if(portrait){const qs=Math.min(iw*0.6,th*0.4);qbox={x:x0+(iw-qs)/2,y:ty,s:qs};ty+=qs;th-=qs;ops.push({t:'line',x1:x0,y1:ty,x2:x0+iw,y2:ty,lw})}
+ if(portrait){const qs=Math.min(iw*0.69,th*0.46);qbox={x:x0+(iw-qs)/2,y:ty,s:qs};ty+=qs;th-=qs;ops.push({t:'line',x1:x0,y1:ty,x2:x0+iw,y2:ty,lw})}
  const rh=th/n;
- if(!portrait){qrRows=Math.min(n,Math.max(5,Math.round(n*0.62)));qcol=Math.min(rh*qrRows,iw*0.42);qbox={x:x0+iw-qcol,y:ty+(rh*qrRows-qcol)/2,s:qcol}}
+ if(!portrait){const q0=Math.min(rh*Math.min(n,Math.max(5,Math.round(n*0.62))),iw*0.42)*1.15;qrRows=Math.min(n,Math.ceil(q0/rh-1e-6));qcol=Math.min(q0,rh*qrRows,iw*0.483);qbox={x:x0+iw-qcol,y:ty+(rh*qrRows-qcol)/2,s:qcol}}
  const vpt=Math.min(rh*0.5*PT,16),lpt=Math.min(vpt*0.72,10),pad=Math.max(0.8,Math.min(rh*0.2,2.5));
  const two=!!L2&&rows.some(r=>r[4]);const l1=two?Math.min(lpt,rh*0.36*PT):lpt,l2=Math.min(l1*0.92,rh*0.33*PT);
  let lcol=Math.max(...rows.map(r=>Math.max(tw(r[0],l1,false),r[4]?tw(r[4],l2,false):0)))+pad*2;lcol=Math.min(lcol,iw*(portrait?0.36:0.3));
@@ -13953,15 +13955,15 @@ function layout(W,H,J,qr,portrait){
  }
  ops.push({t:'line',x1:x0+lcol,y1:ty,x2:x0+lcol,y2:ty+th,lw:lw*0.6});
  if(!portrait)ops.push({t:'line',x1:x0+iw-qcol,y1:ty,x2:x0+iw-qcol,y2:ty+rh*qrRows,lw:lw*0.6});
- const by=y0+ih-hb;ops.push({t:'rect',x:x0,y:by,w:iw,h:hb,fill:1});
+ const by=y0+ih-hb;ops.push({t:'line',x1:x0,y1:by,x2:x0+iw,y2:by,lw:lw*1.6});
  const bt=barText(J.d),bt2=barText2(J.d);
  if(bt2){const bp=fit(bt,Math.min(hb*0.32*PT,18),true,iw-pad*4),bp2=fit(bt2,Math.min(hb*0.3*PT,16),true,iw-pad*4);minPt=Math.min(minPt,bp,bp2);
-  ops.push({t:'text',x:x0+iw/2,y:by+hb*0.42,s:bp,b:true,txt:bt,al:'c',rx:x0+pad,rw:iw-pad*2,c:'#fff'});ops.push({t:'text',x:x0+iw/2,y:by+hb*0.84,s:bp2,b:true,txt:bt2,al:'c',rx:x0+pad,rw:iw-pad*2,c:'#fff'})}
+  ops.push({t:'text',x:x0+iw/2,y:by+hb*0.42,s:bp,b:true,txt:bt,al:'c',rx:x0+pad,rw:iw-pad*2,c:'#000'});ops.push({t:'text',x:x0+iw/2,y:by+hb*0.84,s:bp2,b:true,txt:bt2,al:'c',rx:x0+pad,rw:iw-pad*2,c:'#000'})}
  else{const bp=fit(bt,Math.min(hb*0.5*PT,20),true,iw-pad*4);minPt=Math.min(minPt,bp);
- ops.push({t:'text',x:x0+iw/2,y:by+hb/2+bp/PT*0.36,s:bp,b:true,txt:bt,al:'c',rx:x0+pad,rw:iw-pad*2,c:'#fff'})}
+ ops.push({t:'text',x:x0+iw/2,y:by+hb/2+bp/PT*0.36,s:bp,b:true,txt:bt,al:'c',rx:x0+pad,rw:iw-pad*2,c:'#000'})}
  ops.push({t:'rect',x:x0,y:y0,w:iw,h:ih,lw});
- const nm=qr.getModuleCount(),ms=qbox.s/(nm+8);
- ops.push({t:'qr',x:qbox.x+4*ms,y:qbox.y+4*ms,ms,n:nm,qr,box:qbox});
+ const nm=qr.getModuleCount(),ms=qbox.s/(nm+QZ*2);
+ ops.push({t:'qr',x:qbox.x+QZ*ms,y:qbox.y+QZ*ms,ms,n:nm,qr,box:qbox});
  return {ops,minPt,ms,n:nm,qs:qbox.s};
 }
 /* cell → design placement with optional 90° rotation */
@@ -13972,14 +13974,14 @@ function labelFor(J,cw,ch){const P=place(cw,ch);const L=layout(P.dw,P.dh,J,qrFor
 
 /* ---------- renderers ---------- */
 function qrPath(qr,n){let d='';for(let r=0;r<n;r++){let c=0;while(c<n){if(qr.isDark(r,c)){let s=c;while(c<n&&qr.isDark(r,c))c++;d+=`M${s} ${r}h${c-s}v1h${s-c}z`}else c++}}return d}
-function labelSVG(L){const W=L.P.dw,H=L.P.dh;let s=`<rect width="${W}" height="${H}" fill="#fff"/>`;
+function labelSVG(L,upright){const W=L.P.dw,H=L.P.dh;let s=`<rect width="${W}" height="${H}" fill="#fff"/>`;
  for(const o of L.ops){
   if(o.t==='rect')s+=o.fill?`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="#000"/>`:`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="none" stroke="#000" stroke-width="${o.lw}"/>`;
   else if(o.t==='line')s+=`<line x1="${o.x1}" y1="${o.y1}" x2="${o.x2}" y2="${o.y2}" stroke="#000" stroke-width="${o.lw}"/>`;
   else if(o.t==='text'&&o.txt)s+=`<text x="${o.x}" y="${o.y}" font-size="${(o.s/PT).toFixed(3)}" font-weight="${o.b?700:400}"${o.i?' font-style="italic"':''} fill="${o.c}"${o.al==='c'?' text-anchor="middle"':o.al==='r'?' text-anchor="end"':''}>${esc(o.txt)}</text>`;
   else if(o.t==='qr')s+=`<path transform="translate(${o.x} ${o.y}) scale(${o.ms})" d="${qrPath(o.qr,o.n)}" fill="#000" shape-rendering="crispEdges"/>`;
  }
- return L.P.rot?`<g transform="translate(${L.cw} 0) rotate(90)">${s}</g>`:s}
+ return L.P.rot&&!upright?`<g transform="translate(${L.cw} 0) rotate(90)">${s}</g>`:s}
 function drawPDF(doc,ox,oy,L){
  const R=L.P.rot,cw=L.cw;
  const T=(x,y)=>R?[ox+cw-y,oy+x]:[ox+x,oy+y];
@@ -13996,6 +13998,12 @@ function drawPDF(doc,ox,oy,L){
  }}
 function zplEsc(s){let out='';for(const b of new TextEncoder().encode(s)){if(b<0x20||b>0x7e||b===0x5e||b===0x7e||b===0x5f)out+='_'+b.toString(16).toUpperCase().padStart(2,'0');else out+=String.fromCharCode(b)}return out}
 function gfa(c){const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,bpr=Math.ceil(w/8);let hex='';for(let y=0;y<h;y++){for(let b=0;b<bpr;b++){let v=0;for(let i=0;i<8;i++){const x=b*8+i;if(x<w&&d[(y*w+x)*4+3]>110)v|=128>>i}hex+=v.toString(16).padStart(2,'0').toUpperCase()}}return `^GFA,${bpr*h},${bpr*h},${bpr},${hex}`}
+/* QR as a ZPL graphic: same matrix as the PDF, each module = md×md dots; identical rows sent as ':' (repeat previous row) */
+function qrGfa(qr,n,md){const w=n*md,bpr=Math.ceil(w/8);let out='',prev='';
+ for(let r=0;r<n;r++){const bits=new Uint8Array(bpr);for(let c=0;c<n;c++)if(qr.isDark(r,c))for(let i=0;i<md;i++){const x=c*md+i;bits[x>>3]|=128>>(x&7)}
+  let row='';for(const v of bits)row+=v.toString(16).padStart(2,'0').toUpperCase();
+  for(let i=0;i<md;i++){out+=row===prev?':':row;prev=row}}
+ return `^GFA,${bpr*w},${bpr*w},${bpr},${out}`}
 function zplLabel(J,L,dpi,copies){
  const k=dpi/25.4,D=v=>Math.max(0,Math.round(v*k)),R=L.P.rot,cw=L.cw;
  const box=(x,y,w,h)=>R?[cw-y-h,x,h,w]:[x,y,w,h];
@@ -14006,8 +14014,8 @@ function zplLabel(J,L,dpi,copies){
   else if(o.t==='text'&&o.txt&&CX.test(o.txt)){const w=tw(o.txt,o.s,o.b,o.i);const lx=o.al==='c'?o.x-w/2:o.al==='r'?o.x-w:o.x;const tc=textCanvas(o.txt,o.s/PT,k,o.b,o.i,'#000',R);const top=o.y-tc.asc;const [x,y]=R?box(lx,top,tc.wMm,tc.hMm):[lx,top];z+=`^FO${D(x)},${D(y)}${o.c==='#fff'?'^FR':''}${gfa(tc.c)}^FS\n`}
   else if(o.t==='text'&&o.txt){const hm=o.s/PT,h=Math.max(10,D(hm)),top=o.y-hm*0.76;const [x,y]=box(o.rx,top,o.rw,hm);
    z+=`^FO${D(x)},${D(y)}^A0${R?'R':'N'},${h},${Math.round(h*0.88)}^FB${D(o.rw)},1,0,${o.al==='c'?'C':o.al==='r'?'R':'L'}${o.c==='#fff'?'^FR':''}^FH^FD${zplEsc(o.txt)}^FS\n`}
-  else if(o.t==='qr'){const s=D(o.box.s);const mag=Math.max(1,Math.min(10,Math.floor(s/(o.n+8))));const off=Math.round((s-mag*o.n)/2);const [x,y]=box(o.box.x,o.box.y,o.box.s,o.box.s);
-   z+=`^FO${D(x)+off},${D(y)+off}^BQN,2,${mag}^FH^FD${O.ecc}A,${zplEsc(payloadFor(J))}^FS\n`}
+  else if(o.t==='qr'){const s=D(o.box.s);const md=Math.max(1,Math.floor(s/(o.n+QZ*2)));const off=Math.round((s-md*o.n)/2);const [x,y]=box(o.box.x,o.box.y,o.box.s,o.box.s);
+   z+=`^FO${D(x)+off},${D(y)+off}${qrGfa(o.qr,o.n,md)}^FS\n`}
  }
  return z+`^PQ${copies},0,1,Y\n^XZ\n`}
 
@@ -14047,7 +14055,7 @@ function update(){
   meta.push(`Label <b>${g.lw.toFixed(1)} × ${g.lh.toFixed(1)} mm</b>`,`<b>${g.per}</b> per page (${g.c} × ${g.r})`,`<b>${pages}</b> page${pages>1?'s':''}`);
  }else{
   const {w,l}=printerGeom();VIEW=Math.min(Math.max(0,VIEW),J.length-1);CUR=J[VIEW];L=labelFor(CUR,w,l);
-  stage.innerHTML=`<svg class="pv" viewBox="0 0 ${w} ${l}" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica,Arial,'Segoe UI','Noto Sans','Malgun Gothic','Yu Gothic','Microsoft YaHei',sans-serif" role="img" aria-label="Label preview" style="max-width:${Math.min(560,w*5)}px">${labelSVG(L)}</svg>`;
+  stage.innerHTML=`<svg class="pv" viewBox="0 0 ${L.P.dw} ${L.P.dh}" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica,Arial,'Segoe UI','Noto Sans','Malgun Gothic','Yu Gothic','Microsoft YaHei',sans-serif" role="img" aria-label="Label preview" style="max-width:${Math.min(560,L.P.dw*5)}px">${labelSVG(L,true)}</svg>${L.P.rot?`<p class="pvrot">⟳ ${trMsg(T=>T('Shown upright for reading — prints turned 90° on the label roll'))}</p>`:''}`;
   const total=J.reduce((a,j)=>a+j.copies,0);
   navHTML(`Label ${VIEW+1} of ${J.length}`,`${jobTitle(CUR)} · ${CUR.copies} cop${CUR.copies===1?'y':'ies'} · ${thou(total)} to print`,J.length);
   meta.push(`Label <b>${w} × ${l} mm</b>`+(L.P.rot?' (rotated 90°)':''));
@@ -14628,6 +14636,7 @@ const countryIn=(code,lang)=>{try{return new Intl.DisplayNames([lang],{type:'reg
 
 /* app interface text */
 const UIT={
+"Shown upright for reading — prints turned 90° on the label roll":["Affichée à l’endroit pour la lecture — imprimée tournée de 90° sur le rouleau", "Se muestra derecha para leerla — se imprime girada 90° en el rollo", "معروضة مستقيمة للقراءة — تُطبع مُدارة 90° على لفة الملصقات", "읽기 쉽게 바로 세워 표시 — 라벨 롤에는 90° 회전되어 인쇄됩니다", "読みやすいよう正立表示 — ラベルロールには90°回転して印刷されます", "为便于阅读正向显示 — 在标签卷上旋转 90° 打印", "Показана прямо для чтения — печатается повёрнутой на 90° на рулоне", "Mostrada na vertical para leitura — impressa girada 90° no rolo", "Rechtop getoond om te lezen — wordt 90° gedraaid op de rol afgedrukt", "വായിക്കാനായി നേരെ കാണിക്കുന്നു — ലേബൽ റോളിൽ 90° തിരിച്ചാണ് അച്ചടിക്കുന്നത്"],
 "New version available":["Nouvelle version disponible", "Nueva versión disponible", "إصدار جديد متاح", "새 버전이 있습니다", "新しいバージョンがあります", "有新版本可用", "Доступна новая версия", "Nova versão disponível", "Nieuwe versie beschikbaar", "പുതിയ പതിപ്പ് ലഭ്യമാണ്"],
 "New version:":["Nouvelle version :", "Nueva versión:", "الإصدار الجديد:", "새 버전:", "新しいバージョン：", "新版本：", "Новая версия:", "Nova versão:", "Nieuwe versie:", "പുതിയ പതിപ്പ്:"],
 "Your version:":["Votre version :", "Su versión:", "إصدارك:", "현재 버전:", "現在のバージョン：", "您的版本：", "Ваша версия:", "Sua versão:", "Uw versie:", "നിങ്ങളുടെ പതിപ്പ്:"],
@@ -15448,9 +15457,9 @@ function suPreview(K){const f=fmtCur(K),kind=K==='B'?'bundle':'carton';const key
   if(!tempOn())delete d.temp;if(!expOn())delete d.exp;if(!OPTS.packOn||K==='B'){delete d.innerq;delete d.innert;delete d.innerw}
   const J={kind,d,copies:1};
   if(O.out==='paper'){const g=paperGeom();if(g.lw<25||g.lh<18)return '<p class="hint">Labels are too small with these settings.</p>';const L=labelFor(J,g.lw,g.lh);
-   return `<svg class="supvsvg lbl" style="max-width:${Math.round(Math.min(300,300*g.lw/g.lh))}px" viewBox="0 0 ${g.lw} ${g.lh}" xmlns="http://www.w3.org/2000/svg" font-family="${FF}" role="img" aria-label="Label preview">${labelSVG(L)}</svg><p class="supvcap"><span>Label</span> ${g.lw.toFixed(0)} × ${g.lh.toFixed(0)} mm · ${g.per} <span>per page</span></p>`}
+   return `<svg class="supvsvg lbl" style="max-width:${Math.round(Math.min(300,300*L.P.dw/L.P.dh))}px" viewBox="0 0 ${L.P.dw} ${L.P.dh}" xmlns="http://www.w3.org/2000/svg" font-family="${FF}" role="img" aria-label="Label preview">${labelSVG(L,true)}</svg><p class="supvcap"><span>Label</span> ${g.lw.toFixed(0)} × ${g.lh.toFixed(0)} mm · ${g.per} <span>per page</span></p>`}
   const {w,l}=printerGeom();const L=labelFor(J,w,l);
-  return `<svg class="supvsvg lbl" style="max-width:${Math.round(Math.min(300,300*w/l))}px" viewBox="0 0 ${w} ${l}" xmlns="http://www.w3.org/2000/svg" font-family="${FF}" role="img" aria-label="Label preview">${labelSVG(L)}</svg><p class="supvcap"><span>Label</span> ${w} × ${l} mm${L.P.rot?' <span>(rotated 90°)</span>':''}</p>`}
+  return `<svg class="supvsvg lbl" style="max-width:${Math.round(Math.min(300,300*L.P.dw/L.P.dh))}px" viewBox="0 0 ${L.P.dw} ${L.P.dh}" xmlns="http://www.w3.org/2000/svg" font-family="${FF}" role="img" aria-label="Label preview">${labelSVG(L,true)}</svg><p class="supvcap"><span>Label</span> ${w} × ${l} mm${L.P.rot?' <span>(rotated 90°)</span>':''}</p>`}
  catch(e){console.error(e);return ''}
  finally{for(const k of keys)O[k]=save[k]}}
 function suFmt(K,title){const f=fmtCur(K);const sel=(key,opts)=>`<select data-sufmt="${K}.${key}">${opts.map(([v,l])=>`<option value="${esc(v)}"${String(f[key])===String(v)?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
