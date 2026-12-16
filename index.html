@@ -339,7 +339,7 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
 <header>
   <div class="brand" aria-label="Maison Denis"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small></div>
   <h1>Label generator<span class="sub">QR code to ISO/IEC 15434 (format 06, ANSI MH10.8.2 data identifiers)</span></h1>
-  <span class="ver" id="appVer" title="App version" data-notr>v1.54</span>
+  <span class="ver" id="appVer" title="App version" data-notr>v1.55</span>
   <button type="button" class="langbtn" id="langBtn" aria-label="Language" title="Language" data-notr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><i id="langCode">EN</i></button>
   <div class="langw" hidden><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
   <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="deskBtn" hidden title="Show the full computer layout on this phone or tablet. Zoom with two fingers.">🖥 Desktop view</button><button type="button" class="tourbtn" id="setupBtn" title="Set up lists, kept fields, extra fields, products and label formats once.">⚙ Setup</button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
@@ -13330,7 +13330,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='v1.54';
+const APP_VERSION='v1.55';
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const s=JSON.stringify(v);if(localStorage.getItem(k)===s)return;localStorage.setItem(k,s);localStorage.setItem('lg.__at',String(Date.now()));if(window.__lgSave)window.__lgSave()}catch(e){}}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -13387,7 +13387,7 @@ const optFields=()=>[...OPT_BUILTIN,...OPTS.custom.map(c=>({...c,type:'chips',pr
 const optOn=()=>optFields().filter(o=>OPTS.on[o.k]);
 const FDEF=k=>BASEF[k]||optFields().find(o=>o.k===k);
 
-/* First start: every field empty, so nothing wrong is printed by default (v1.54) */
+/* First start: every field empty, so nothing wrong is printed by default (v1.55) */
 const SAMPLE={product:'',form:'',format:'',size:'',weight:'',lot:'',prod:'',exp:'',expA:true,mfr:'',country:'',order:'',temp:'-18',btype:''};
 if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  try{const c=LS.get('lg.chips.mfr',[]).filter(x=>x!==OLD);LS.set('lg.chips.mfr',c);const st=LS.get('lg.state',null);if(st&&st.mfr===OLD){st.mfr=NEW;LS.set('lg.state',st)}
@@ -13939,9 +13939,9 @@ function layout(W,H,J,qr,portrait){
  const ops=[];let minPt=99;
  const m=Math.max(1,Math.min(W,H)*0.025),x0=m,y0=m,iw=W-2*m,ih=H-2*m;
  const lw=Math.max(0.2,Math.min(W,H)*0.004);
- /* Standard order: Exporter, Producer, the other fields, then Product, Production code, Production date (or period) at the bottom.
+ /* Standard order: Exporter, Producer, the other fields, then (top to bottom) Production date (or period), Production code, Product — Product sits just above KEEP FROZEN.
     In landscape the bottom three run the full width under the QR code. */
- const TOPF=['Exporter','Producer'],BEL=['Product','Production code',prodLabel()];const all=rowsFor(J);
+ const TOPF=['Exporter','Producer'],BEL=[prodLabel(),'Production code','Product'];const all=rowsFor(J);
  const top=TOPF.map(b=>all.find(r=>r[0]===b)).filter(Boolean),below=BEL.map(b=>all.find(r=>r[0]===b)).filter(Boolean),mid=all.filter(r=>!TOPF.includes(r[0])&&!BEL.includes(r[0]));
  const rows=[...top,...mid,...below],n=rows.length,nTop=Math.max(1,top.length+mid.length);
  const L2=lblL();const hb=Math.max(ih*(portrait?0.07:0.11),3.5)*(L2?1.55:1);
