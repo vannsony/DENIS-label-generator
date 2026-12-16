@@ -2,7 +2,7 @@
 
 ISO/IEC 15434 QR labels (format 06, ANSI MH10.8.2 data identifiers) for frozen fish — Maison Denis.
 
-**Version: v1.49 — 16 December 2026.** The app shows its version at the top right of the blue header.
+**Version: v1.50 — 16 December 2026.** The app shows its version at the top right of the blue header.
 
 This folder is the web version. It can be installed as an app in Chrome, Edge and Safari, and it works without internet once installed.
 
@@ -35,13 +35,13 @@ The same steps are inside the app, in 10 languages: **⤓ Install as an app** at
 
 ## Languages
 
-The app speaks 10 languages: English, French, Spanish (Latin America), Arabic (right to left), Korean, Japanese, Chinese (simplified), Russian, Portuguese and Dutch.
+The app speaks 11 languages: English, French, Spanish (Latin America), Arabic (right to left), Korean, Japanese, Chinese (simplified), Russian, Portuguese, Dutch and Malayalam.
 
-- **First opening:** a language screen asks *Choose your language* in all 10 languages, so no English is needed.
+- **First opening:** a language screen asks *Choose your language* in all 11 languages, so no English is needed.
 - **Changing it later:** the **globe button** at the top shows the current language code (EN, FR, AR…) and opens the same screen. Choose *English + language* (English shown smaller underneath) or *language only*.
 - **Same choice as the inspection app:** when the label generator and the DENIS Container Loading Inspection app are opened from the same site (vannsony.github.io), the language chosen in one is preselected in the other.
-- **Labels:** a second language can be printed on the label next to English (Print settings → second language on the label).
-- The Russian, Portuguese and Dutch texts are machine-assisted: have them checked by a native speaker.
+- **Labels:** a second language can be printed on the label next to English (Print settings → second language on the label). Arabic, Asian and Malayalam text is drawn with the computer's own fonts (Windows: Nirmala UI; Android, iPhone, Mac: built in), so it prints on paper (PDF) and on Zebra-type printers (ZPL) alike.
+- The Russian, Portuguese, Dutch and Malayalam texts are machine-assisted: have them checked by a native speaker.
 
 ## Good to know
 
@@ -57,6 +57,7 @@ The app speaks 10 languages: English, French, Spanish (Latin America), Arabic (r
 
 | Version | Date | Changes |
 |---|---|---|
+| **v1.50** | 2026-12-16 | Malayalam (മലയാളം) added as the 11th language: language screen, whole app, demo, install help, update pop-up and printed labels (*English + Malayalam* or Malayalam only). The demo's language list and the install note (updates now ask first) are updated in every language |
 | **v1.49** | 2026-12-16 | Updates of the installed app now ask first: when a new version is published, the app keeps working on the current one and shows a pop-up with the new version number and what changed. **Update now** switches at once; **Later** keeps the current version and asks again at the next opening. Setup, products, lists and history are kept |
 | **v1.48** | 2026-12-15 | Languages as in the DENIS Container Loading Inspection app: on first opening, a language screen asks “Choose your language” in all 10 languages (no English needed); a globe button with the language code (EN, FR, AR…) in the header reopens it at any time, with *English + language* or *language only*. On the same site, the language already chosen in the inspection app is preselected |
 | v1.47 | 2026-12-03 | Quality: new locked choice **“-”** = no specific quality mark (printed on the label and written in the QR code as 10Z-) |
