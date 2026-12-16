@@ -330,13 +330,14 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
 .lsmode{display:flex;gap:8px;margin:0 0 14px}.lsmode button{flex:1;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px;font:600 14px Inter,sans-serif;cursor:pointer}.lsmode button.on{border-color:var(--blue);background:light-dark(#eef4ff,#16274a);color:var(--blue2)}
 .lsgrid{display:grid;gap:8px}.lsgrid button{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:14px 16px;font:700 18px Inter,sans-serif;cursor:pointer;text-align:start}.lsgrid button small{font:500 12.5px Inter,sans-serif;color:var(--mute)}.lsgrid button.on{border-color:var(--blue);background:light-dark(#eef4ff,#16274a)}.lsgrid button:hover{border-color:var(--blue)}
 .lsver{text-align:center;color:var(--mute);font-size:12px;margin:16px 0 0}
+.upd{max-width:520px}.updv{display:flex;flex-direction:column;gap:2px;margin:6px 0}.updn{background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;max-height:220px;overflow:auto;font-size:13px}.updn ul{margin:6px 0 0;padding-inline-start:18px}.updn li{margin:4px 0}
 </style>
 </head>
 <body>
 <header>
   <div class="brand" aria-label="Maison Denis"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small></div>
   <h1>Label generator<span class="sub">QR code to ISO/IEC 15434 (format 06, ANSI MH10.8.2 data identifiers)</span></h1>
-  <span class="ver" id="appVer" title="App version" data-notr>v1.48</span>
+  <span class="ver" id="appVer" title="App version" data-notr>v1.49</span>
   <button type="button" class="langbtn" id="langBtn" aria-label="Language" title="Language" data-notr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><i id="langCode">EN</i></button>
   <div class="langw" hidden><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
   <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="deskBtn" hidden title="Show the full computer layout on this phone or tablet. Zoom with two fingers.">🖥 Desktop view</button><button type="button" class="tourbtn" id="setupBtn" title="Set up lists, kept fields, extra fields, products and label formats once.">⚙ Setup</button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
@@ -13326,7 +13327,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='v1.48';
+const APP_VERSION='v1.49';
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const s=JSON.stringify(v);if(localStorage.getItem(k)===s)return;localStorage.setItem(k,s);localStorage.setItem('lg.__at',String(Date.now()));if(window.__lgSave)window.__lgSave()}catch(e){}}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -13383,7 +13384,7 @@ const optFields=()=>[...OPT_BUILTIN,...OPTS.custom.map(c=>({...c,type:'chips',pr
 const optOn=()=>optFields().filter(o=>OPTS.on[o.k]);
 const FDEF=k=>BASEF[k]||optFields().find(o=>o.k===k);
 
-/* First start: every field empty, so nothing wrong is printed by default (v1.48) */
+/* First start: every field empty, so nothing wrong is printed by default (v1.49) */
 const SAMPLE={product:'',form:'',format:'',size:'',weight:'',lot:'',prod:'',exp:'',expA:true,mfr:'',country:'',order:'',temp:'-18',btype:''};
 if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  try{const c=LS.get('lg.chips.mfr',[]).filter(x=>x!==OLD);LS.set('lg.chips.mfr',c);const st=LS.get('lg.state',null);if(st&&st.mfr===OLD){st.mfr=NEW;LS.set('lg.state',st)}
@@ -14537,12 +14538,40 @@ function webInstallShow(){document.getElementById('instDlg')?.remove();
   <div class="actions"><button type="button" class="btn ghost" id="instClose">${W('close')}</button></div></div></div>`);
  const d=$('#instDlg');$('#instClose').onclick=()=>d.remove();d.addEventListener('click',e=>{if(e.target===d)d.remove()});
  const n=$('#instNow');if(n)n.onclick=async()=>{try{instEvt.prompt();await instEvt.userChoice}catch(e){}instEvt=null;d.remove();webBadge()}}
+
+/* ---------- Updates of the installed web app: ask before switching to a new version ---------- */
+const cmpV=(a,b)=>{const p=s=>String(s).replace(/^v/,'').split('.').map(Number);const [a1,a2]=p(a),[b1,b2]=p(b);return (a1-b1)||(a2-b2)};
+let UPD_OK=false;
+function initUpdates(){
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(UPD_OK){try{persist()}catch(e){}location.reload()}});
+ navigator.serviceWorker.register('sw.js').then(reg=>{
+  const waiting=w=>{if(w&&navigator.serviceWorker.controller)askUpdate(w)};
+  if(reg.waiting)waiting(reg.waiting);
+  reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')waiting(w)})});
+  const check=()=>reg.update().catch(()=>{});setTimeout(check,4000);setInterval(check,30*60*1000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+ }).catch(()=>{})}
+async function askUpdate(w){if(document.getElementById('updDlg'))return;
+ let nv='';try{const s=await (await fetch('sw.js?fresh=1',{cache:'no-store'})).text();nv=(s.match(/VERSION\s*=\s*'([^']+)'/)||[])[1]||''}catch(e){}
+ if(nv&&cmpV(nv,APP_VERSION)<=0){w.postMessage('SKIP_WAITING');return} // this page is already that version: switch silently, no reload
+ let notes=[];try{const md=await (await fetch('README.md?fresh=1',{cache:'no-store'})).text();
+  for(const m of md.matchAll(/^\|\s*\**(v\d+\.\d+)\**\s*\|\s*[^|]*\|\s*(.+?)\s*\|\s*$/gm))if(cmpV(m[1],APP_VERSION)>0&&(!nv||cmpV(m[1],nv)<=0))notes.push([m[1],m[2].replace(/\*\*?/g,'')])}catch(e){}
+ const rtl=O.lang==='ar'&&O.langMode==='only';
+ document.body.insertAdjacentHTML('beforeend',`<div class="twel" id="updDlg" role="dialog" aria-modal="true" aria-labelledby="updT"><div class="twc upd"${rtl?' dir="rtl"':''}>
+  <h3 id="updT">⬆ <span>New version available</span></h3>
+  <p class="updv"><span><span>New version:</span> <b dir="ltr">${esc(nv||'—')}</b></span><span class="mute"><span>Your version:</span> <span dir="ltr">${esc(APP_VERSION)}</span></span></p>
+  ${notes.length?`<div class="updn"><b>What’s new</b><ul dir="ltr">${notes.slice(0,6).map(([v,n])=>`<li><b>${esc(v)}</b> — ${esc(n.length>260?n.slice(0,257)+'…':n)}</li>`).join('')}</ul></div>`:''}
+  <p class="hint">Your data (setup, products, lists, history) is kept.</p>
+  <div class="actions"><button type="button" class="btn" id="updNow">Update now</button><button type="button" class="btn ghost" id="updLater">Later</button></div></div></div>`);
+ const d=$('#updDlg');$('#updNow').onclick=()=>{UPD_OK=true;$('#updNow').disabled=true;$('#updNow').textContent='…';w.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),4000)};
+ $('#updLater').onclick=()=>{d.remove();toast(trMsg(T=>T('The update will be offered again the next time the app opens')))}}
+
 function webInit(){
  const add=(tag,attrs)=>{const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);document.head.appendChild(e)};
  add('link',{rel:'manifest',href:'manifest.webmanifest'});add('link',{rel:'apple-touch-icon',href:'icons/apple-touch-icon.png'});
  add('meta',{name:'theme-color',content:'#2567CF'});add('meta',{name:'apple-mobile-web-app-capable',content:'yes'});add('meta',{name:'mobile-web-app-capable',content:'yes'});
  add('meta',{name:'apple-mobile-web-app-title',content:'ĐENIS Labels'});add('meta',{name:'apple-mobile-web-app-status-bar-style',content:'default'});
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if('serviceWorker' in navigator)initUpdates();
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  $('#webInstall').onclick=webInstallShow;$('#instBtn').onclick=webInstallShow;$('#webBackup').onclick=webBackup;
  $('#webRestore').onclick=()=>$('#webRestoreF').click();$('#webRestoreF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)webRestore(f)};
@@ -14599,6 +14628,14 @@ const countryIn=(code,lang)=>{try{return new Intl.DisplayNames([lang],{type:'reg
 
 /* app interface text */
 const UIT={
+"New version available":["Nouvelle version disponible", "Nueva versión disponible", "إصدار جديد متاح", "새 버전이 있습니다", "新しいバージョンがあります", "有新版本可用", "Доступна новая версия", "Nova versão disponível", "Nieuwe versie beschikbaar"],
+"New version:":["Nouvelle version :", "Nueva versión:", "الإصدار الجديد:", "새 버전:", "新しいバージョン：", "新版本：", "Новая версия:", "Nova versão:", "Nieuwe versie:"],
+"Your version:":["Votre version :", "Su versión:", "إصدارك:", "현재 버전:", "現在のバージョン：", "您的版本：", "Ваша версия:", "Sua versão:", "Uw versie:"],
+"What’s new":["Nouveautés", "Novedades", "ما الجديد", "새로운 기능", "新機能", "更新内容", "Что нового", "Novidades", "Wat is er nieuw"],
+"Your data (setup, products, lists, history) is kept.":["Vos données (configuration, produits, listes, historique) sont conservées.", "Sus datos (configuración, productos, listas, historial) se conservan.", "تُحفظ بياناتك (الإعداد، المنتجات، القوائم، السجل).", "데이터(설정·제품·목록·기록)는 그대로 유지됩니다.", "データ（セットアップ・製品・リスト・履歴）はそのまま残ります。", "您的数据（设置、产品、清单、历史记录）会保留。", "Ваши данные (настройка, продукты, списки, история) сохраняются.", "Seus dados (configuração, produtos, listas, histórico) são mantidos.", "Uw gegevens (instellingen, producten, lijsten, geschiedenis) blijven bewaard."],
+"Update now":["Mettre à jour", "Actualizar ahora", "حدّث الآن", "지금 업데이트", "今すぐ更新", "立即更新", "Обновить сейчас", "Atualizar agora", "Nu bijwerken"],
+"Later":["Plus tard", "Más tarde", "لاحقاً", "나중에", "後で", "稍后", "Позже", "Mais tarde", "Later"],
+"The update will be offered again the next time the app opens":["La mise à jour sera proposée à la prochaine ouverture de l'application", "La actualización se ofrecerá de nuevo la próxima vez que abra la app", "سيُعرض التحديث مجدداً عند فتح التطبيق في المرة القادمة", "다음에 앱을 열 때 다시 업데이트를 제안합니다", "次にアプリを開いたときに再度更新を案内します", "下次打开应用时会再次提示更新", "Обновление будет предложено при следующем открытии приложения", "A atualização será oferecida de novo na próxima vez que o app abrir", "De update wordt opnieuw aangeboden wanneer de app weer opent"],
 "2 · Your common product choices":["2 · Vos choix de produits courants", "2 · Sus combinaciones de producto habituales", "2 · اختيارات منتجاتك المعتادة", "2 · 자주 쓰는 제품 선택", "2 · よく使う製品の組み合わせ", "2 · 常用产品选择", "2 · Ваши частые наборы продукта", "2 · Suas escolhas de produto habituais", "2 · Uw vaste productkeuzes"],
 "Save the combinations of “Changes often” fields that you use most. Every field is optional: leave empty what you prefer to choose on each label. Each combination then appears in “Saved product” on every label page, for selection in one click.":["Enregistrez les combinaisons de champs « Change souvent » que vous utilisez le plus. Chaque champ est facultatif : laissez vide ce que vous préférez choisir sur chaque étiquette. Chaque combinaison apparaît ensuite dans « Produit enregistré » sur chaque page d'étiquettes, à choisir en un clic.", "Guarde las combinaciones de campos «Cambia a menudo» que más usa. Todos los campos son opcionales: deje vacío lo que prefiera elegir en cada etiqueta. Cada combinación aparece luego en «Producto guardado» en cada página de etiquetas, para elegirla con un clic.", "احفظ تركيبات حقول «يتغيّر كثيراً» التي تستخدمها أكثر. كل الحقول اختيارية: اترك فارغاً ما تفضّل اختياره لكل ملصق. تظهر كل تركيبة بعدها في «منتج محفوظ» في كل صفحة ملصقات لاختيارها بنقرة واحدة.", "가장 자주 쓰는 “자주 바뀜” 항목 조합을 저장하세요. 모든 항목은 선택 사항입니다: 라벨마다 고르고 싶은 항목은 비워 두세요. 각 조합은 모든 라벨 페이지의 “저장된 제품”에 나타나 한 번에 선택할 수 있습니다.", "よく使う「よく変わる」項目の組み合わせを保存します。どの項目も任意です：ラベルごとに選びたい項目は空欄のままにします。各組み合わせはすべてのラベルページの「保存済み製品」に表示され、ワンクリックで選べます。", "保存最常用的“经常变化”字段组合。每个字段都是可选的：希望在每张标签上再选的内容可留空。每个组合会出现在每个标签页面的“已保存产品”中，一键即可选择。", "Сохраняйте наборы часто меняющихся полей, которые вы используете чаще всего. Все поля необязательны: оставьте пустым то, что хотите выбирать на каждой этикетке. Каждый набор появится в «Сохранённый продукт» на каждой странице этикеток для выбора одним щелчком.", "Salve as combinações de campos «Muda com frequência» que você mais usa. Todos os campos são opcionais: deixe vazio o que preferir escolher em cada etiqueta. Cada combinação aparece em «Produto salvo» em cada página de etiquetas, para escolher com um clique.", "Bewaar de combinaties van ‘Verandert vaak’-velden die u het meest gebruikt. Elk veld is optioneel: laat leeg wat u liever per label kiest. Elke combinatie verschijnt dan bij ‘Opgeslagen product’ op elke labelpagina, te kiezen met één klik."],
 "Save this choice":["Enregistrer ce choix", "Guardar esta combinación", "احفظ هذا الاختيار", "이 선택 저장", "この組み合わせを保存", "保存此选择", "Сохранить этот набор", "Salvar esta escolha", "Deze keuze bewaren"],
