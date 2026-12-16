@@ -2,7 +2,7 @@
 
 ISO/IEC 15434 QR labels (format 06, ANSI MH10.8.2 data identifiers) for frozen fish — Maison Denis.
 
-**Version: v1.51 — 16 December 2026.** The app shows its version at the top right of the blue header.
+**Version: v1.52 — 16 December 2026.** The app shows its version at the top right of the blue header.
 
 This folder is the web version. It can be installed as an app in Chrome, Edge and Safari, and it works without internet once installed.
 
@@ -53,11 +53,13 @@ The app speaks 11 languages: English, French, Spanish (Latin America), Arabic (r
 - **Team sharing:** the shared online database only exists in the claude.ai version. Each GitHub copy has its own data.
 - **Updates ask first.** When a new version is published here, the installed app (and the web page) shows a pop-up with what changed. Choose **Update now** or **Later**; your data is kept either way. When publishing a new version, keep the version in `sw.js` (`VERSION = 'vX.XX'`) the same as the app, and add its row to the version history below: the pop-up reads both.
 - **Zebra and other ZPL printers** receive the QR code as a ready-made picture, identical to the PDF, so every printer prints the same, readable code. Choose the right printer resolution (203, 300 or 600 dpi) in Print so the size is exact.
+- **My label sizes.** Choose *Custom size…*, enter the width and length, and the size is kept as “W × L mm” in the stock list, in Setup and in Print. It stays after closing the app, is part of the setup backup, and can be removed with *Remove this size from “My label sizes”*.
 
 ## Version history
 
 | Version | Date | Changes |
 |---|---|---|
+| **v1.52** | 2026-12-16 | Setup step 3 now holds the complete print set-up for individual and bundle labels: paper sheet or label printer, label stock with **custom width and length**, custom grid (columns × rows), page margin, gap between labels, printer resolution, label orientation and second language on the label. Every custom label size you enter is remembered as a named stock in **My label sizes** (Setup and Print), and can be removed with one click |
 | **v1.51** | 2026-12-16 | QR zone 15 % larger and the QR fills it (2-module white margin instead of 4). Zebra/ZPL: the QR is now sent as the exact same picture as the PDF (whole printer dots per module) instead of being rebuilt by the printer, which could make it unreadable. KEEP FROZEN is black text on white with a line above — no more black bar, saving ink. Label-printer preview shows rotated labels upright, with a note that they print turned 90° on the roll |
 | **v1.50** | 2026-12-16 | Malayalam (മലയാളം) added as the 11th language: language screen, whole app, demo, install help, update pop-up and printed labels (*English + Malayalam* or Malayalam only). The demo's language list and the install note (updates now ask first) are updated in every language |
 | **v1.49** | 2026-12-16 | Updates of the installed app now ask first: when a new version is published, the app keeps working on the current one and shows a pop-up with the new version number and what changed. **Update now** switches at once; **Later** keeps the current version and asks again at the next opening. Setup, products, lists and history are kept |

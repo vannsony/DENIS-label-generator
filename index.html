@@ -332,13 +332,14 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
 .lsver{text-align:center;color:var(--mute);font-size:12px;margin:16px 0 0}
 .upd{max-width:520px}.updv{display:flex;flex-direction:column;gap:2px;margin:6px 0}.updn{background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;max-height:220px;overflow:auto;font-size:13px}.updn ul{margin:6px 0 0;padding-inline-start:18px}.updn li{margin:4px 0}
 .pvrot{margin:8px auto 0;text-align:center;font-size:12px;color:#fff;opacity:.9}
+.linkbtn{background:none;border:0;padding:0;color:var(--brand,#2567CF);font:inherit;font-size:12px;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
 <header>
   <div class="brand" aria-label="Maison Denis"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small></div>
   <h1>Label generator<span class="sub">QR code to ISO/IEC 15434 (format 06, ANSI MH10.8.2 data identifiers)</span></h1>
-  <span class="ver" id="appVer" title="App version" data-notr>v1.51</span>
+  <span class="ver" id="appVer" title="App version" data-notr>v1.52</span>
   <button type="button" class="langbtn" id="langBtn" aria-label="Language" title="Language" data-notr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><i id="langCode">EN</i></button>
   <div class="langw" hidden><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
   <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="deskBtn" hidden title="Show the full computer layout on this phone or tablet. Zoom with two fingers.">🖥 Desktop view</button><button type="button" class="tourbtn" id="setupBtn" title="Set up lists, kept fields, extra fields, products and label formats once.">⚙ Setup</button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
@@ -486,6 +487,7 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
           <label style="grid-column:1/-1">Printer and label stock<select id="o-printer"></select></label>
           <label id="w-cw">Label width (mm)<input id="o-cw" type="number" min="20" max="220" step="0.5" inputmode="decimal"></label>
           <label id="w-cl">Label length (mm)<input id="o-cl" type="number" min="20" max="400" step="0.5" inputmode="decimal"></label>
+          <p id="w-forget" class="mute" style="grid-column:1/-1;margin:0;font-size:12px" hidden><button type="button" class="linkbtn" id="forgetSize">✕ <span>Remove this size from “My label sizes”</span></button></p>
           <label id="w-dpi">Printer resolution (ZPL)<select id="o-dpi"><option value="203">203 dpi (8 dots/mm)</option><option value="300">300 dpi (12 dots/mm)</option><option value="600">600 dpi (24 dots/mm)</option></select></label>
         </div>
         <div class="grid" style="margin-top:12px">
@@ -13328,7 +13330,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='v1.51';
+const APP_VERSION='v1.52';
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const s=JSON.stringify(v);if(localStorage.getItem(k)===s)return;localStorage.setItem(k,s);localStorage.setItem('lg.__at',String(Date.now()));if(window.__lgSave)window.__lgSave()}catch(e){}}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -13385,7 +13387,7 @@ const optFields=()=>[...OPT_BUILTIN,...OPTS.custom.map(c=>({...c,type:'chips',pr
 const optOn=()=>optFields().filter(o=>OPTS.on[o.k]);
 const FDEF=k=>BASEF[k]||optFields().find(o=>o.k===k);
 
-/* First start: every field empty, so nothing wrong is printed by default (v1.51) */
+/* First start: every field empty, so nothing wrong is printed by default (v1.52) */
 const SAMPLE={product:'',form:'',format:'',size:'',weight:'',lot:'',prod:'',exp:'',expA:true,mfr:'',country:'',order:'',temp:'-18',btype:''};
 if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  try{const c=LS.get('lg.chips.mfr',[]).filter(x=>x!==OLD);LS.set('lg.chips.mfr',c);const st=LS.get('lg.state',null);if(st&&st.mfr===OLD){st.mfr=NEW;LS.set('lg.state',st)}
@@ -13435,8 +13437,16 @@ const PRINTERS=[
 ];
 const PFLAT=Object.fromEntries(PRINTERS.flatMap(g=>g.items.map(i=>[i[0],{id:i[0],name:i[1],w:i[2],l:i[3],zpl:!!i[4]}])));
 const Oold=LS.get('lg.out',{});
+/* Custom label sizes the user entered are remembered as named stocks ("70 × 50 mm") in the group "My label sizes" */
+const MYG={g:'My label sizes',my:true,items:[]};PRINTERS.splice(PRINTERS.length-1,0,MYG);
+const mmTxt=v=>String(+(+v).toFixed(1));
+function mySizesSync(){for(const i of MYG.items)delete PFLAT[i[0]];MYG.items=(O.mySizes||[]).map(([w,l])=>['u'+mmTxt(w)+'x'+mmTxt(l),`${mmTxt(w)} × ${mmTxt(l)} mm`,+w,+l,1]);for(const i of MYG.items)PFLAT[i[0]]={id:i[0],name:i[1],w:i[2],l:i[3],zpl:true,my:true}}
+function rememberSize(w,l){w=+w;l=+l;if(!(w>=20&&l>=20&&w<=400&&l<=400))return null;const id='u'+mmTxt(w)+'x'+mmTxt(l);O.mySizes=(O.mySizes||[]).filter(([a,b])=>'u'+mmTxt(a)+'x'+mmTxt(b)!==id);O.mySizes.unshift([+mmTxt(w),+mmTxt(l)]);O.mySizes=O.mySizes.slice(0,12);mySizesSync();return id}
+function forgetSize(id){O.mySizes=(O.mySizes||[]).filter(([a,b])=>'u'+mmTxt(a)+'x'+mmTxt(b)!==id);for(const K of ['I','B']){const f=O['fmt'+K];if(f&&f.printer===id){const p=PFLAT[id];O['fmt'+K]={...f,printer:'custom',cw:p?p.w:f.cw,cl:p?p.l:f.cl}}}if(O.printer===id){const p=PFLAT[id];O.printer='custom';if(p){O.cw=p.w;O.cl=p.l}}mySizesSync()}
+const trSafe=s=>{try{return trMsg(T=>T(s))}catch(e){return s}};
+const printerOpts=sel=>PRINTERS.filter(g=>g.items.length).map(g=>`<optgroup label="${esc(trSafe(g.g))}" data-raw>${g.items.map(i=>`<option value="${i[0]}"${sel===i[0]?' selected':''}${g.my?' data-raw':''}>${esc(i[0]==='custom'?trSafe('Custom size…'):i[1])}</option>`).join('')}</optgroup>`).join('');
 const O=Object.assign({bper:'2',ui:'basic',serPrefix:'DN',keep:['country','temp','mfr'],keepV:3,autoclear:true,shelf:18,tempDef:'-18',bcopies:1,lm:'carton',out:Oold.mode||'paper',paper:'A4',porient:'p',per:'8',cols:2,rows:4,margin:10,gap:4,copies:Oold.copies||8,printer:'z4x6',cw:100,cl:150,dpi:'203',ecc:'M',upper:true,lorient:'auto',what:'bundle'},Oold);
-delete O.mode;O.serOn=false;
+delete O.mode;O.serOn=false;mySizesSync();
 if(!O.keepV){O.keep=(O.keep||[]).filter(k=>k!=='size');if(!O.keep.includes('order'))O.keep.push('order');O.keepV=2}
 /* Saved products now hold only the fields that change often. People who already have saved products keep them working:
    the fields their products used to fill become "changes often" (applied once). */
@@ -14084,9 +14094,13 @@ $('#resetMap').onclick=()=>{MAPO={};QRC.clear();update();toast('Mapping reset')}
 
 /* ---------- controls ---------- */
 $('#o-per').innerHTML=Object.keys(PER).map(k=>`<option value="${k}">${k==='custom'?'Custom grid…':k+' per page'}</option>`).join('');
-$('#o-printer').innerHTML=PRINTERS.map(g=>`<optgroup label="${esc(g.g)}">${g.items.map(i=>`<option value="${i[0]}">${esc(i[1])}</option>`).join('')}</optgroup>`).join('');
+const fillPrinterSel=()=>{const s=$('#o-printer');if(s){s.innerHTML=printerOpts(O.printer);s.value=O.printer}};fillPrinterSel();
 const bind=[['paper','o-paper'],['porient','o-porient'],['per','o-per'],['cols','o-cols'],['rows','o-rows'],['margin','o-margin'],['gap','o-gap'],['printer','o-printer'],['cw','o-cw'],['cl','o-cl'],['dpi','o-dpi'],['ecc','o-ecc'],['lorient','o-lorient'],['what','o-what']];
 for(const [k,id] of bind){const el=document.getElementById(id);el.value=O[k];el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{if(k==='per'){O[perK()]=el.value}else O[k]=el.value;if(k==='ecc')QRC.clear();if(k==='per'&&O.lm==='carton'&&PER[el.value])O.copies=el.value;syncOut();VIEW=0;update()})}
+for(const id of ['o-cw','o-cl'])$('#'+id).addEventListener('change',()=>setTimeout(()=>{if(O.printer!=='custom'||['o-cw','o-cl'].includes(document.activeElement?.id))return;const nid=rememberSize(O.cw,O.cl);if(nid){O.printer=nid;fillPrinterSel();syncOut();update();persist();toast(trMsg(T=>T('Size saved in “My label sizes”'))+': '+PFLAT[nid].name)}},350));
+for(const id of ['o-cw','o-cl'])$('#'+id).addEventListener('blur',()=>setTimeout(()=>{if(O.printer!=='custom'||['o-cw','o-cl'].includes(document.activeElement?.id))return;const nid=rememberSize(O.cw,O.cl);if(nid){O.printer=nid;fillPrinterSel();syncOut();update();persist();toast(trMsg(T=>T('Size saved in “My label sizes”'))+': '+PFLAT[nid].name)}},350));
+document.addEventListener('focusout',e=>{const s=e.target?.dataset?.sufmt;if(s&&/\.(cw|cl)$/.test(s))setTimeout(()=>suSizeDone(s[0]),350)});
+$('#forgetSize').onclick=()=>{const id=O.printer;if(!PFLAT[id]?.my)return;forgetSize(id);fillPrinterSel();syncOut();update();persist()};
 const cpEl=$('#o-copies');cpEl.addEventListener('input',()=>{O[O.lm==='carton'?'copies':'bcopies']=cpEl.value;VIEW=0;update()});
 $('#o-upper').checked=!!O.upper;$('#o-upper').onchange=e=>{O.upper=e.target.checked;QRC.clear();update()};
 document.querySelectorAll('#outTabs button').forEach(b=>b.onclick=()=>{O.out=b.dataset.out;VIEW=0;syncOut();update()});
@@ -14105,7 +14119,7 @@ function syncOut(){
  $('#lmHint').textContent=LMH[O.lm]||'';const pm=['products','scan','hist','setup'].includes(O.lm);$('#setupPanel').hidden=O.lm!=='setup';$('main').hidden=pm;$('#prodBar').hidden=pm;$('#prodPanel').hidden=O.lm!=='products';$('#scanPanel').hidden=O.lm!=='scan';$('#histPanel').hidden=O.lm!=='hist';$('#ilistPanel').hidden=O.lm!=='ilist';$('#nextLbl').hidden=O.lm==='list';$('#sampleNote').hidden=O.lm==='list';$('#planPanel').hidden=O.lm!=='list';
  $('#outPaper').hidden=O.out!=='paper';$('#outPrinter').hidden=O.out!=='printer';
  $('#o-per').value=O[perK()];$('#w-cols').hidden=$('#w-rows').hidden=O[perK()]!=='custom';
- const p=PFLAT[O.printer]||PFLAT.z4x6;$('#w-cw').hidden=$('#w-cl').hidden=p.id!=='custom';$('#w-dpi').hidden=!p.zpl;
+ const p=PFLAT[O.printer]||PFLAT.z4x6;$('#w-cw').hidden=$('#w-cl').hidden=p.id!=='custom';$('#w-dpi').hidden=!p.zpl;$('#w-forget').hidden=!p.my;{const s=$('#o-printer');if(s&&s.value!==O.printer){if(!s.querySelector(`option[value="${O.printer}"]`))fillPrinterSel();s.value=O.printer}}
 }
 
 /* ---------- keep / clear for next label ---------- */
@@ -14636,6 +14650,19 @@ const countryIn=(code,lang)=>{try{return new Intl.DisplayNames([lang],{type:'reg
 
 /* app interface text */
 const UIT={
+"My label sizes":["Mes formats d’étiquette", "Mis tamaños de etiqueta", "مقاسات ملصقاتي", "내 라벨 크기", "マイラベルサイズ", "我的标签尺寸", "Мои размеры этикеток", "Meus tamanhos de etiqueta", "Mijn labelformaten", "എന്റെ ലേബൽ വലുപ്പങ്ങൾ"],
+"Custom size…":["Format personnalisé…", "Tamaño personalizado…", "مقاس مخصص…", "사용자 지정 크기…", "カスタムサイズ…", "自定义尺寸…", "Свой размер…", "Tamanho personalizado…", "Aangepast formaat…", "ഇഷ്ടാനുസൃത വലുപ്പം…"],
+"Custom grid…":["Grille personnalisée…", "Cuadrícula personalizada…", "شبكة مخصصة…", "사용자 지정 배열…", "カスタム配置…", "自定义排列…", "Своя сетка…", "Grade personalizada…", "Aangepast raster…", "ഇഷ്ടാനുസൃത ഗ്രിഡ്…"],
+"Columns":["Colonnes", "Columnas", "أعمدة", "열", "列", "列数", "Столбцы", "Colunas", "Kolommen", "നിരകൾ (കോളം)"],
+"Rows":["Lignes", "Filas", "صفوف", "행", "行", "行数", "Строки", "Linhas", "Rijen", "വരികൾ"],
+"Page margin (mm)":["Marge de page (mm)", "Margen de página (mm)", "هامش الصفحة (مم)", "페이지 여백(mm)", "ページ余白 (mm)", "页边距 (mm)", "Поля страницы (мм)", "Margem da página (mm)", "Paginamarge (mm)", "പേജ് മാർജിൻ (mm)"],
+"Gap between labels (mm)":["Espace entre étiquettes (mm)", "Espacio entre etiquetas (mm)", "المسافة بين الملصقات (مم)", "라벨 간격(mm)", "ラベル間隔 (mm)", "标签间距 (mm)", "Промежуток между этикетками (мм)", "Espaço entre etiquetas (mm)", "Ruimte tussen labels (mm)", "ലേബലുകൾക്കിടയിലെ അകലം (mm)"],
+"Label width (mm)":["Largeur de l’étiquette (mm)", "Ancho de la etiqueta (mm)", "عرض الملصق (مم)", "라벨 너비(mm)", "ラベル幅 (mm)", "标签宽度 (mm)", "Ширина этикетки (мм)", "Largura da etiqueta (mm)", "Labelbreedte (mm)", "ലേബൽ വീതി (mm)"],
+"Label length (mm)":["Longueur de l’étiquette (mm)", "Largo de la etiqueta (mm)", "طول الملصق (مم)", "라벨 길이(mm)", "ラベル長さ (mm)", "标签长度 (mm)", "Длина этикетки (мм)", "Comprimento da etiqueta (mm)", "Labellengte (mm)", "ലേബൽ നീളം (mm)"],
+"Other":["Autre", "Otro", "أخرى", "기타", "その他", "其他", "Другое", "Outro", "Overig", "മറ്റുള്ളവ"],
+"Size saved in “My label sizes”":["Format enregistré dans « Mes formats d’étiquette »", "Tamaño guardado en «Mis tamaños de etiqueta»", "تم حفظ المقاس في «مقاسات ملصقاتي»", "“내 라벨 크기”에 저장됨", "「マイラベルサイズ」に保存しました", "已保存到“我的标签尺寸”", "Размер сохранён в «Мои размеры этикеток»", "Tamanho salvo em “Meus tamanhos de etiqueta”", "Formaat bewaard in ‘Mijn labelformaten’", "“എന്റെ ലേബൽ വലുപ്പങ്ങൾ” എന്നതിൽ വലുപ്പം സൂക്ഷിച്ചു"],
+"Remove this size from “My label sizes”":["Retirer ce format de « Mes formats d’étiquette »", "Quitar este tamaño de «Mis tamaños de etiqueta»", "إزالة هذا المقاس من «مقاسات ملصقاتي»", "“내 라벨 크기”에서 이 크기 삭제", "「マイラベルサイズ」からこのサイズを削除", "从“我的标签尺寸”中删除此尺寸", "Убрать этот размер из «Мои размеры этикеток»", "Remover este tamanho de “Meus tamanhos de etiqueta”", "Dit formaat uit ‘Mijn labelformaten’ verwijderen", "“എന്റെ ലേബൽ വലുപ്പങ്ങൾ” എന്നതിൽ നിന്ന് ഈ വലുപ്പം നീക്കുക"],
+"Each size you enter is kept in “My label sizes”.":["Chaque format saisi est conservé dans « Mes formats d’étiquette ».", "Cada tamaño que ingrese se guarda en «Mis tamaños de etiqueta».", "يُحفظ كل مقاس تُدخله في «مقاسات ملصقاتي».", "입력한 크기는 모두 “내 라벨 크기”에 저장됩니다.", "入力したサイズは「マイラベルサイズ」に保存されます。", "您输入的每个尺寸都会保存在“我的标签尺寸”中。", "Каждый введённый размер сохраняется в «Мои размеры этикеток».", "Cada tamanho que você digitar fica em “Meus tamanhos de etiqueta”.", "Elk formaat dat u invoert, wordt bewaard in ‘Mijn labelformaten’.", "നിങ്ങൾ നൽകുന്ന ഓരോ വലുപ്പവും “എന്റെ ലേബൽ വലുപ്പങ്ങൾ” എന്നതിൽ സൂക്ഷിക്കും."],
 "Shown upright for reading — prints turned 90° on the label roll":["Affichée à l’endroit pour la lecture — imprimée tournée de 90° sur le rouleau", "Se muestra derecha para leerla — se imprime girada 90° en el rollo", "معروضة مستقيمة للقراءة — تُطبع مُدارة 90° على لفة الملصقات", "읽기 쉽게 바로 세워 표시 — 라벨 롤에는 90° 회전되어 인쇄됩니다", "読みやすいよう正立表示 — ラベルロールには90°回転して印刷されます", "为便于阅读正向显示 — 在标签卷上旋转 90° 打印", "Показана прямо для чтения — печатается повёрнутой на 90° на рулоне", "Mostrada na vertical para leitura — impressa girada 90° no rolo", "Rechtop getoond om te lezen — wordt 90° gedraaid op de rol afgedrukt", "വായിക്കാനായി നേരെ കാണിക്കുന്നു — ലേബൽ റോളിൽ 90° തിരിച്ചാണ് അച്ചടിക്കുന്നത്"],
 "New version available":["Nouvelle version disponible", "Nueva versión disponible", "إصدار جديد متاح", "새 버전이 있습니다", "新しいバージョンがあります", "有新版本可用", "Доступна новая версия", "Nova versão disponível", "Nieuwe versie beschikbaar", "പുതിയ പതിപ്പ് ലഭ്യമാണ്"],
 "New version:":["Nouvelle version :", "Nueva versión:", "الإصدار الجديد:", "새 버전:", "新しいバージョン：", "新版本：", "Новая версия:", "Nova versão:", "Nieuwe versie:", "പുതിയ പതിപ്പ്:"],
@@ -14959,9 +14986,10 @@ function applyLang(){
 
 $('#langSel').innerHTML=LANGS.map(([c,n])=>`<option value="${c}" data-raw>${esc(n)}</option>`).join('');
 $('#o-lblLang').innerHTML=`<option value="" data-raw>None (English only)</option>`+LANGS.filter(x=>x[0]!=='en').map(([c,n])=>`<option value="${c}" data-raw>English + ${esc(n)}</option>`).join('');
+try{fillPrinterSel()}catch(e){}
 function langModeOpts(){const n=(LANGS.find(x=>x[0]===O.lang)||[])[1]||'';$('#langMode').innerHTML=`<option value="bi" data-raw>English + ${esc(n)}</option><option value="only" data-raw>${esc(n)}</option>`;$('#langMode').value=O.langMode||'bi'}
 $('#langSel').value=O.lang||'en';$('#o-lblLang').value=O.lblLang||'';langModeOpts();
-function relang(){persist();setTimeout(()=>{try{langCodeUI()}catch(e){}},0);langModeOpts();renderSpecs();renderForm();renderPlan();renderIlist();renderProducts();renderHist();renderScans();syncOut();update();applyLang()}
+function relang(){persist();try{fillPrinterSel()}catch(e){}setTimeout(()=>{try{langCodeUI()}catch(e){}},0);langModeOpts();renderSpecs();renderForm();renderPlan();renderIlist();renderProducts();renderHist();renderScans();syncOut();update();applyLang()}
 $('#langSel').onchange=e=>{O.lang=e.target.value;if(!O.langMode)O.langMode='bi';relang();tourRelang()};
 $('#langMode').onchange=e=>{O.langMode=e.target.value;relang();tourRelang()};
 $('#o-lblLang').onchange=e=>{O.lblLang=e.target.value;QRC.clear();persist();update()};
@@ -15418,11 +15446,11 @@ if(S.expA!==false&&isDate(S.prod))S.exp=autoExp(S.prod);for(const l of B.lots)if
 /* ================= SETUP: lists, kept fields, extra fields, products, preferred label formats ================= */
 let FMT_AT=null;
 const fmtKind=()=>['bundle','list'].includes(O.lm)?'B':['carton','ilist'].includes(O.lm)?'I':null;
-const FMT_KEYS=['out','paper','porient','printer','dpi','lorient','cw','cl'];
+const FMT_KEYS=['out','paper','porient','cols','rows','margin','gap','printer','dpi','lorient','cw','cl','lblLang'];
 function applyFmt(){const fk=fmtKind();if(!fk||fk===FMT_AT)return;FMT_AT=fk;const f=O['fmt'+fk];if(!f)return;
  for(const k of FMT_KEYS)if(f[k]!=null&&f[k]!=='')O[k]=f[k];if(f.per)O[fk==='B'?'bper':'per']=f.per;
- for(const k of FMT_KEYS){const el=document.getElementById('o-'+k);if(el&&O[k]!=null)el.value=O[k]}}
-function fmtCur(K){return O['fmt'+K]||{out:O.out,paper:O.paper,porient:O.porient,per:K==='B'?O.bper:O.per,printer:O.printer,dpi:O.dpi,lorient:O.lorient,cw:O.cw,cl:O.cl}}
+ if(!PFLAT[O.printer])O.printer='custom';for(const k of FMT_KEYS){const el=document.getElementById('o-'+k);if(el&&O[k]!=null)el.value=O[k]}}
+function fmtCur(K){const d={out:O.out,paper:O.paper,porient:O.porient,per:K==='B'?O.bper:O.per,cols:O.cols,rows:O.rows,margin:O.margin,gap:O.gap,printer:O.printer,dpi:O.dpi,lorient:O.lorient,cw:O.cw,cl:O.cl,lblLang:O.lblLang||''};const f=O['fmt'+K];if(!f)return d;const r={...f};for(const k in d)if(r[k]==null)r[k]=d[k];if(!PFLAT[r.printer])r.printer='custom';return r}
 const SU_GROUPS=()=>[['Product',['product','form','format','size','weight','mfr','order','country',...(tempOn()?['temp']:[]),...optFields().filter(o=>OPTS.on[o.k]&&o.group==='prod').map(o=>o.k)]],['Lot',['lot','qual','prod',...(expOn()?['exp']:[])]],...(OPTS.packOn?[['Package contents — individual labels',['innerq','innert','innerw']]]:[]),['Shipment',optFields().filter(o=>OPTS.on[o.k]&&o.group!=='prod').map(o=>o.k)],['Bundle — bundle loading only',['btype']]];
 function suChoices(k){const f=FDEF(k),hid=f.locked?[]:getHidden(k);const pre=(f.presets||[]).map(String).filter(c=>!hid.includes(c)).map(v=>({v,lock:!!f.locked}));
  return [...pre,...getChips(k).filter(v=>!pre.some(p=>sameV(k,p.v,v))).map(v=>({v}))]}
@@ -15450,9 +15478,9 @@ function suProducts(){if(specAllKept())return '<p class="suwarn">All product fie
  <div class="actions" style="margin-top:8px"><div id="suNpName" class="npname${specName(NEWP)?'':' empty'}" aria-live="polite" style="flex:1;min-width:220px">${esc(specName(NEWP)||'The name is built from the fields you choose')}</div><button type="button" class="btn" id="suNpSave">Save this choice</button><button type="button" class="btn ghost adv-only" id="suGoProd">Open Saved products</button></div></div>`}
 
 /* Setup step 3: preview of the preferred formats, filled only with the values that are always the same */
-function suPreview(K){const f=fmtCur(K),kind=K==='B'?'bundle':'carton';const keys=['out','paper','porient','per','bper','printer','dpi','lorient','cw','cl','lm'];const save={};for(const k of keys)save[k]=O[k];
+function suPreview(K){const f=fmtCur(K),kind=K==='B'?'bundle':'carton';const keys=['out','paper','porient','per','bper','cols','rows','margin','gap','printer','dpi','lorient','cw','cl','lblLang','lm'];const save={};for(const k of keys)save[k]=O[k];
  const FF="Helvetica,Arial,'Segoe UI','Noto Sans','Malgun Gothic','Yu Gothic','Microsoft YaHei',sans-serif";
- try{for(const k of ['out','paper','porient','printer','dpi','lorient','cw','cl'])if(f[k]!=null&&f[k]!=='')O[k]=f[k];O.lm=K==='B'?'bundle':'carton';if(f.per)O[K==='B'?'bper':'per']=f.per;
+ try{for(const k of FMT_KEYS)if(f[k]!=null&&(f[k]!==''||k==='lblLang'))O[k]=f[k];O.lm=K==='B'?'bundle':'carton';if(f.per)O[K==='B'?'bper':'per']=f.per;
   const d={};for(const k of (O.keep||[]))if(String(S[k]??'').trim())d[k]=S[k];if(K==='B'&&isKept('btype')&&S.btype)d.btype=S.btype;
   if(!tempOn())delete d.temp;if(!expOn())delete d.exp;if(!OPTS.packOn||K==='B'){delete d.innerq;delete d.innert;delete d.innerw}
   const J={kind,d,copies:1};
@@ -15462,12 +15490,12 @@ function suPreview(K){const f=fmtCur(K),kind=K==='B'?'bundle':'carton';const key
   return `<svg class="supvsvg lbl" style="max-width:${Math.round(Math.min(300,300*L.P.dw/L.P.dh))}px" viewBox="0 0 ${L.P.dw} ${L.P.dh}" xmlns="http://www.w3.org/2000/svg" font-family="${FF}" role="img" aria-label="Label preview">${labelSVG(L,true)}</svg><p class="supvcap"><span>Label</span> ${w} × ${l} mm${L.P.rot?' <span>(rotated 90°)</span>':''}</p>`}
  catch(e){console.error(e);return ''}
  finally{for(const k of keys)O[k]=save[k]}}
-function suFmt(K,title){const f=fmtCur(K);const sel=(key,opts)=>`<select data-sufmt="${K}.${key}">${opts.map(([v,l])=>`<option value="${esc(v)}"${String(f[key])===String(v)?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+function suFmt(K,title){const f=fmtCur(K);const num=(key,mn,mx,st)=>`<input type="number" data-sufmt="${K}.${key}" min="${mn}" max="${mx}" step="${st}" inputmode="decimal" value="${esc(f[key]??'')}">`;const sel=(key,opts)=>`<select data-sufmt="${K}.${key}">${opts.map(([v,l])=>`<option value="${esc(v)}"${String(f[key])===String(v)?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
  return `<div class="sufmt"><h4>${title}</h4>
  <div class="suseg">${[['paper','Paper sheet (PDF)'],['printer','Label printer']].map(([v,l])=>`<button type="button" data-sufmt="${K}.out" data-v="${v}" class="${f.out===v?'on':''}">${l}</button>`).join('')}</div>
- <div class="sugrid">${f.out==='paper'?`<label>Paper size${sel('paper',[['A4','A4 (210 × 297 mm)'],['Letter','US Letter (8.5 × 11 in)']])}</label><label>Page orientation${sel('porient',[['p','Portrait'],['l','Landscape']])}</label><label>Labels per page${sel('per',Object.keys(PER).filter(k=>k!=='custom').map(k=>[k,k+' per page']))}</label>`
- :`<label class="wide">Printer and label stock<select data-sufmt="${K}.printer">${PRINTERS.map(g=>`<optgroup label="${esc(g.g)}">${g.items.map(i=>`<option value="${i[0]}"${f.printer===i[0]?' selected':''}>${esc(i[1])}</option>`).join('')}</optgroup>`).join('')}</select></label>${(PFLAT[f.printer]||{}).zpl?`<label>Printer resolution (ZPL)${sel('dpi',[['203','203 dpi (8 dots/mm)'],['300','300 dpi (12 dots/mm)'],['600','600 dpi (24 dots/mm)']])}</label>`:''}`}
- <label>Label orientation${sel('lorient',[['auto','Auto (follow label shape)'],['portrait','Portrait'],['landscape','Landscape']])}</label></div><div class="supv"><p class="supvh">Preview — only the values that are always the same are filled in</p>${suPreview(K)}</div></div>`}
+ <div class="sugrid">${f.out==='paper'?`<label>Paper size${sel('paper',[['A4','A4 (210 × 297 mm)'],['Letter','US Letter (8.5 × 11 in)']])}</label><label>Page orientation${sel('porient',[['p','Portrait'],['l','Landscape']])}</label><label>Labels per page${sel('per',Object.keys(PER).map(k=>[k,k==='custom'?'Custom grid…':k+' per page']))}</label>${f.per==='custom'?`<label>Columns${num('cols',1,10,1)}</label><label>Rows${num('rows',1,20,1)}</label>`:''}<label>Page margin (mm)${num('margin',0,40,0.5)}</label><label>Gap between labels (mm)${num('gap',0,30,0.5)}</label>`
+ :`<label class="wide">Printer and label stock<select data-sufmt="${K}.printer">${printerOpts(f.printer)}</select></label>${f.printer==='custom'?`<label>Label width (mm)${num('cw',20,400,0.5)}</label><label>Label length (mm)${num('cl',20,400,0.5)}</label><p class="mute wide" style="margin:0;font-size:12px">Each size you enter is kept in “My label sizes”.</p>`:''}${(PFLAT[f.printer]||{}).my?`<p class="wide" style="margin:0;font-size:12px"><button type="button" class="linkbtn" data-suforget="${esc(f.printer)}">✕ <span>Remove this size from “My label sizes”</span></button></p>`:''}${(PFLAT[f.printer]||{}).zpl?`<label>Printer resolution (ZPL)${sel('dpi',[['203','203 dpi (8 dots/mm)'],['300','300 dpi (12 dots/mm)'],['600','600 dpi (24 dots/mm)']])}</label>`:''}`}
+ <label>Label orientation${sel('lorient',[['auto','Auto (follow label shape)'],['portrait','Portrait'],['landscape','Landscape']])}</label><label>Second language on the label<select data-sufmt="${K}.lblLang"><option value=""${f.lblLang?'':' selected'}>None (English only)</option>${LANGS.filter(x=>x[0]!=='en').map(([c,n])=>`<option value="${c}" data-raw${f.lblLang===c?' selected':''}>English + ${esc(n)}</option>`).join('')}</select></label></div><div class="supv"><p class="supvh">Preview — only the values that are always the same are filled in</p><div data-supv="${K}">${suPreview(K)}</div></div></div>`}
 function renderSetup(){const el=$('#setupBody');if(!el||O.lm!=='setup')return;const y=window.scrollY,ae=document.activeElement,aid=ae&&(ae.dataset.suin||ae.id);
  el.innerHTML=suSafeHTML()+`<div class="sustep"><h3>1 · Choices, and what stays the same</h3><p class="hint">For each field, list the entries you use. Then say if it is always the same (kept from one label to the next) or changes often (filled in for each label).</p><p class="sunote">More fields (exporter, expiry date, storage temperature, plant approval, several units in one package…) can be added in step 4, at the bottom.</p>
  <div class="tblwrap"><table class="sut"><colgroup><col style="width:24%"><col style="width:54%"><col style="width:22%"></colgroup><thead><tr><th>Field</th><th>Choices in the list</th><th>Always the same or changes often?</th></tr></thead>${SU_GROUPS().filter(g=>g[1].length).map(([g,ks])=>`<tbody><tr class="sug"><th colspan="3">${esc(g)}</th></tr>${ks.map(suRow).join('')}</tbody>`).join('')}</table></div></div>
@@ -15479,7 +15507,9 @@ function suAdd(k){const i=$('#setupBody').querySelector(`[data-suin="${k}"]`);if
  if(f.num){v=numFmt(v.replace(',','.'));if(v===''){toast('Enter a number');return}}
  const hd=getHidden(k);if(hd.includes(v))setHidden(k,hd.filter(x=>x!==v));const c=getChips(k);if(!isListed(k,v)&&!c.includes(v)){c.push(v);setChips(k,c)}
  if(isKept(k)&&!String(S[k]??'').trim())S[k]=v;persist();renderSetup();const n=$('#setupBody').querySelector(`[data-suin="${k}"]`);if(n)n.focus();toast(`Added “${v}${f.unit?' '+f.unit:''}”`)}
-function suSetFmt(K,key,v){const f={...fmtCur(K)};f[key]=v;if(key==='printer'&&!(PFLAT[v]||{}).zpl)f.dpi=f.dpi||'203';O['fmt'+K]=f;FMT_AT=null;persist();renderSetup()}
+function suSizeDone(K){const a=document.activeElement;if(a&&[`${K}.cw`,`${K}.cl`].includes(a.dataset?.sufmt))return;const f={...fmtCur(K)};if(f.printer!=='custom')return;const nid=rememberSize(f.cw,f.cl);if(!nid)return;f.printer=nid;O['fmt'+K]=f;FMT_AT=null;persist();fillPrinterSel();renderSetup();toast(trMsg(T=>T('Size saved in “My label sizes”'))+': '+PFLAT[nid].name)}
+function suSetFmt(K,key,v){const f={...fmtCur(K)};f[key]=v;
+ if(key==='cw'||key==='cl'){O['fmt'+K]=f;FMT_AT=null;persist();const pv=document.querySelector(`[data-supv="${K}"]`);if(pv)pv.innerHTML=suPreview(K);setTimeout(()=>suSizeDone(K),350);return}if(key==='printer'&&v==='custom'){const p=PFLAT[fmtCur(K).printer];if(p&&p.my){f.cw=p.w;f.cl=p.l}}if(key==='printer'&&!(PFLAT[v]||{}).zpl)f.dpi=f.dpi||'203';O['fmt'+K]=f;FMT_AT=null;persist();renderSetup()}
 function goLm(lm){if(O.ui==='basic'&&!['carton','bundle','setup'].includes(lm))lm='carton';O.lm=lm;VIEW=0;syncOut();renderSpecs();renderForm();renderPlan();renderIlist();update();renderProducts();renderHist();renderScans();renderSetup();persist();window.scrollTo(0,0)}
 $('#setupBtn').onclick=()=>{if(O.lm==='setup'){goLm(O.prevLm||'carton');return}O.prevLm=O.lm;goLm('setup')};
 $('#suBack').onclick=()=>goLm(O.prevLm&&O.prevLm!=='setup'?O.prevLm:'carton');
@@ -15581,6 +15611,7 @@ suEl.addEventListener('click',e=>{const t=e.target;
  const ad=t.closest('[data-suadd]');if(ad){suAdd(ad.dataset.suadd);return}
  const dop=t.closest('[data-sudelopt]');if(dop){e.preventDefault();const k=dop.dataset.sudelopt;OPTS.custom=OPTS.custom.filter(c=>c.k!==k);delete OPTS.on[k];O.keep=(O.keep||[]).filter(x=>x!==k);persist();renderSetup();return}
  if(t.closest('#suAddOpt')){addOpt('#suNewOpt','#suNewOptG');persist();renderSetup();return}
+ const sf=t.closest('[data-suforget]');if(sf){forgetSize(sf.dataset.suforget);FMT_AT=null;persist();fillPrinterSel();renderSetup();return}
  const fb=t.closest('button[data-sufmt]');if(fb){const [K,key]=fb.dataset.sufmt.split('.');suSetFmt(K,key,fb.dataset.v);return}
  const pd=t.closest('[data-supdel]');if(pd){if(!pd.dataset.arm){pd.dataset.arm=1;pd.textContent='?';pd.classList.add('arm');pd.title=tr1('Click again');setTimeout(()=>{if(pd.isConnected){delete pd.dataset.arm;pd.textContent='×';pd.classList.remove('arm')}},3000);return}
   const id=pd.dataset.supdel,s=SPECS.find(y=>y.id===id);SPECS=SPECS.filter(y=>y.id!==id);if(S._spec===id)S._spec='';persist();renderSpecs();renderPlan();renderSetup();toast(`Deleted “${s?s.name:''}”`);return}
@@ -15595,7 +15626,7 @@ suEl.addEventListener('change',e=>{const t=e.target;
   if(k==='exp'){OPTS.on.exp=on;if(on){if(S.expA!==false)S.exp=autoExp(S.prod);for(const l of B.lots)if(l.expA!==false){l.exp=autoExp(l.prod);l.expA=true}}}else OPTS.on[k]=on;persist();renderSetup();return}
  if(t.hasAttribute('data-sushelf')){O.shelf=+t.value;if(S.expA!==false)S.exp=autoExp(S.prod);for(const l of B.lots)if(l.expA!==false&&l.prod){l.exp=autoExp(l.prod);l.expA=true}persist();renderSetup();return}
  if(t.hasAttribute('data-sutdef')){const old=String(O.tempDef||'-18');O.tempDef=t.value;if(!String(S.temp||'').trim()||String(S.temp)===old)S.temp=t.value;persist();renderSetup();return}
- if(t.matches('select[data-sufmt]')){const [K,key]=t.dataset.sufmt.split('.');suSetFmt(K,key,t.value);return}
+ if(t.matches('select[data-sufmt],input[data-sufmt]')){const [K,key]=t.dataset.sufmt.split('.');suSetFmt(K,key,t.value);return}
  if(t.dataset.suval){S[t.dataset.suval]=t.value;persist();return}
  if(t.dataset.sucountry){const c=parseCountry(t.value);if(c){S.country=c;t.value=CBY[c]+' ('+c+')';persist()}else if(!t.value.trim()){S.country='';persist()}}});
 suEl.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t.dataset&&t.dataset.suin){e.preventDefault();suAdd(t.dataset.suin)}else if(t.id==='suNewOpt'){e.preventDefault();addOpt('#suNewOpt','#suNewOptG');persist();renderSetup()}});
