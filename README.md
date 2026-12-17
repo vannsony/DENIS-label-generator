@@ -2,7 +2,7 @@
 
 ISO/IEC 15434 QR labels (format 06, ANSI MH10.8.2 data identifiers) for frozen fish — Maison Denis.
 
-**Version: v1.55 — 16 December 2026.** The app shows its version at the top right of the blue header.
+**Version: v1.56 — 17 December 2026.** The app shows its version at the top right of the blue header.
 
 This folder is the web version. It can be installed as an app in Chrome, Edge and Safari, and it works without internet once installed.
 
@@ -60,6 +60,7 @@ The app speaks 11 languages: English, French, Spanish (Latin America), Arabic (r
 
 | Version | Date | Changes |
 |---|---|---|
+| **v1.56** | 2026-12-17 | The **order number** is now printed on the label (after Origin) when it is filled in. Before, it was only written in the QR code (K) |
 | **v1.55** | 2026-12-16 | Bottom rows reversed: reading up from KEEP FROZEN, **Product** comes first, then **Production code**, then **Production date** (or period) |
 | **v1.54** | 2026-12-16 | Standard field order on every label: **Exporter** first, then **Producer**, the other fields, and at the bottom (just above KEEP FROZEN) **Product**, **Production code**, **Production date** (or period). The quality is part of the product line (“Frozen sardine WR BQF, A grade”; nothing added for “-”) instead of its own row — the QR still carries it as 10Z. In landscape the QR keeps its size: the rows beside it share its height |
 | **v1.53** | 2026-12-16 | **Product** and **Production code** now sit under the QR code with the full label width (first rows under the QR in portrait, full-width rows below it in landscape). New option in Setup → Additional fields: **Production period instead of production date** — free text such as “Week 48 2026”, written in the QR as **9Z** instead of 16D; the expiry date is then entered by hand. Storage temperature is on by default on new devices (−18 °C). New standard label stock **100 × 75 mm** |

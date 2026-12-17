@@ -339,7 +339,7 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
 <header>
   <div class="brand" aria-label="Maison Denis"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small></div>
   <h1>Label generator<span class="sub">QR code to ISO/IEC 15434 (format 06, ANSI MH10.8.2 data identifiers)</span></h1>
-  <span class="ver" id="appVer" title="App version" data-notr>v1.55</span>
+  <span class="ver" id="appVer" title="App version" data-notr>v1.56</span>
   <button type="button" class="langbtn" id="langBtn" aria-label="Language" title="Language" data-notr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><i id="langCode">EN</i></button>
   <div class="langw" hidden><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
   <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="deskBtn" hidden title="Show the full computer layout on this phone or tablet. Zoom with two fingers.">🖥 Desktop view</button><button type="button" class="tourbtn" id="setupBtn" title="Set up lists, kept fields, extra fields, products and label formats once.">⚙ Setup</button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
@@ -13330,7 +13330,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='v1.55';
+const APP_VERSION='v1.56';
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const s=JSON.stringify(v);if(localStorage.getItem(k)===s)return;localStorage.setItem(k,s);localStorage.setItem('lg.__at',String(Date.now()));if(window.__lgSave)window.__lgSave()}catch(e){}}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -13387,7 +13387,7 @@ const optFields=()=>[...OPT_BUILTIN,...OPTS.custom.map(c=>({...c,type:'chips',pr
 const optOn=()=>optFields().filter(o=>OPTS.on[o.k]);
 const FDEF=k=>BASEF[k]||optFields().find(o=>o.k===k);
 
-/* First start: every field empty, so nothing wrong is printed by default (v1.55) */
+/* First start: every field empty, so nothing wrong is printed by default (v1.56) */
 const SAMPLE={product:'',form:'',format:'',size:'',weight:'',lot:'',prod:'',exp:'',expA:true,mfr:'',country:'',order:'',temp:'-18',btype:''};
 if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  try{const c=LS.get('lg.chips.mfr',[]).filter(x=>x!==OLD);LS.set('lg.chips.mfr',c);const st=LS.get('lg.state',null);if(st&&st.mfr===OLD){st.mfr=NEW;LS.set('lg.state',st)}
@@ -13909,7 +13909,7 @@ function qrFor(J){const p=payloadFor(J),key=O.ecc+p;if(QRC.has(key))return QRC.g
 function rowsFor(J){const d=J.d,w=numFmt(d.weight),r=[];
  const q=String(d.qual||'').trim();r.push(['Producer',d.mfr],['Product',desc(d)+(q&&q!=='-'?`, ${q} grade`:'')],['Size',d.size]);
  if(J.kind==='carton')r.push(['Net weight',w?w+' kg':'']);
- r.push(['Production code',d.lot],[prodLabel(),d.prod],...(expOn()?[['Expiry date',d.exp]]:[]),['Origin',(CBY[d.country]||'').toUpperCase()]);
+ r.push(['Production code',d.lot],[prodLabel(),d.prod],...(expOn()?[['Expiry date',d.exp]]:[]),['Origin',(CBY[d.country]||'').toUpperCase()],...(String(d.order||'').trim()?[['Order number',d.order]]:[]));
  if(J.kind==='bundle'){const u=intFmt(d.units),k=totalKg(d);
   r.push(['Quantity (units)',u?`${thou(u)}${w?' × '+w+' kg':''}`:'',u?'':(w?`× ${w} kg`:'')]);
   r.push(['Total net weight',k?thou(k)+' kg':'',k?'':'kg'])}
@@ -14641,6 +14641,7 @@ const LBLT={
 "Production period":["Période de production", "Periodo de producción", "فترة الإنتاج", "생산 기간", "製造期間", "生产期间", "Период производства", "Período de produção", "Productieperiode", "ഉൽപ്പാദന കാലയളവ്"],
 'Production date':['Date de production','Fecha de producción','تاريخ الإنتاج','생산일','製造日','生产日期','Дата производства','Data de produção','Productiedatum', "ഉൽപ്പാദന തീയതി"],
 'Expiry date':["Date d'expiration",'Fecha de vencimiento','تاريخ الانتهاء','유통기한','賞味期限','有效期至','Годен до','Data de validade','Houdbaar tot', "കാലാവധി തീയതി"],
+"Order number":["N° de commande", "N.º de pedido", "رقم الطلب", "주문 번호", "注文番号", "订单号", "№ заказа", "N.º do pedido", "Ordernummer", "ഓർഡർ നമ്പർ"],
 'Origin':['Origine','Origen','المنشأ','원산지','原産国','原产地','Происхождение','Origem','Herkomst', "ഉത്ഭവം"],
 'Quantity (units)':['Quantité (unités)','Cantidad (unidades)','الكمية (وحدات)','수량 (개)','数量（個）','数量（件）','Количество (ед.)','Quantidade (unidades)','Aantal (eenheden)', "അളവ് (യൂണിറ്റുകൾ)"],
 'Total net weight':['Poids net total','Peso neto total','إجمالي الوزن الصافي','총 순중량','総正味重量','总净重','Общий вес нетто','Peso líquido total','Totaal nettogewicht', "ആകെ അറ്റ ഭാരം"],
