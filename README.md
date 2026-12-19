@@ -2,7 +2,7 @@
 
 ISO/IEC 15434 QR labels (format 06, ANSI MH10.8.2 data identifiers) for frozen fish — Maison Denis.
 
-**Version: v1.57 — 19 December 2026.** The app shows its version at the top right of the blue header.
+**Version: v1.58 — 19 December 2026.** The app shows its version at the top right of the blue header.
 
 This folder is the web version. It can be installed as an app in Chrome, Edge and Safari, and it works without internet once installed.
 
@@ -56,10 +56,22 @@ The app speaks 11 languages: English, French, Spanish (Latin America), Arabic (r
 - **My label sizes.** Choose *Custom size…*, enter the width and length, and the size is kept as “W × L mm” in the stock list, in Setup and in Print. It stays after closing the app, is part of the setup backup, and can be removed with *Remove this size from “My label sizes”*.
 - **Production period.** Setup → 4 · Additional fields → *Production period instead of production date*. The production date becomes free text everywhere (labels, lists, Excel paste) and the QR carries it as **9Z** (16D is then left out). Switching back restores the dates you had typed before.
 
+## Printing on a Zebra printer
+
+1. Install the free **Zebra Setup Utilities** on the Windows PC (zebra.com → Support → Printer software). It also installs the ZDesigner driver.
+2. Connect the printer by USB or network, open Zebra Setup Utilities and add the printer.
+3. Calibrate the labels once, and after each change of label roll: *Configure printer settings*, or hold the printer's FEED button until it blinks twice.
+4. In the app: Print → Label printer → choose the label stock and the printer resolution (203 dpi on most models, 300 dpi on "-300" models), then **Download ZPL**.
+5. Send the file: Zebra Setup Utilities → *Open communication with printer* → *Send file* → the `.zpl` file. Or print the label-size PDF with the ZDesigner driver at 100 % (Actual size).
+6. Check the first label. If the print starts too high or to one side, set **Printer offset — top / left** (+ moves down / right) or a larger **Margin around the content** in Print (or in Setup step 3), and print again.
+
+ZebraDesigner `.nlbl` files are not needed: the printer reads the ZPL file directly.
+
 ## Version history
 
 | Version | Date | Changes |
 |---|---|---|
+| **v1.58** | 2026-12-19 | **Order of the lines on the label**: Setup step 1 has a column “Order on the label” with ▲ ▼ arrows for each printed line (fields that print on one line, like the product line, move together) and a *Standard order* button; on landscape labels the last three lines run full width under the QR. **Label printer margin and offset**: margin around the content (same on all sides, label stays centred) and printer offset top / left, in Print and in Setup step 3 (ZPL uses ^LT / ^LS). **Zebra guide** in Print: install Zebra Setup Utilities, calibrate, send the ZPL file |
 | **v1.57** | 2026-12-19 | Setup step 1 lists the fields in the order they are printed on the label, top to bottom (top · middle · bottom above KEEP FROZEN · KEEP FROZEN line · bundle labels only). Additional fields ticked in step 4 appear at the place where they print (Exporter at the top). New **Finish setup** button at the bottom: it saves the setup, lists any “Always the same” field still without a value, offers a backup file, then opens the labels |
 | **v1.56** | 2026-12-17 | The **order number** is now printed on the label (after Origin) when it is filled in. Before, it was only written in the QR code (K) |
 | **v1.55** | 2026-12-16 | Bottom rows reversed: reading up from KEEP FROZEN, **Product** comes first, then **Production code**, then **Production date** (or period) |
