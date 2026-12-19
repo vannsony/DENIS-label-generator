@@ -2,7 +2,7 @@
 
 ISO/IEC 15434 QR labels (format 06, ANSI MH10.8.2 data identifiers) for frozen fish — Maison Denis.
 
-**Version: v1.58 — 19 December 2026.** The app shows its version at the top right of the blue header.
+**Version: v1.59 — 19 December 2026.** The app shows its version at the top right of the blue header.
 
 This folder is the web version. It can be installed as an app in Chrome, Edge and Safari, and it works without internet once installed.
 
@@ -71,6 +71,7 @@ ZebraDesigner `.nlbl` files are not needed: the printer reads the ZPL file direc
 
 | Version | Date | Changes |
 |---|---|---|
+| **v1.59** | 2026-12-19 | New order control in Setup step 1: a compact stepper (▲ · number · ▼) for each line, with no arrow where a line cannot move further; on computers a grip ⠿ lets you drag a line to its new place. The moved line flashes briefly |
 | **v1.58** | 2026-12-19 | **Order of the lines on the label**: Setup step 1 has a column “Order on the label” with ▲ ▼ arrows for each printed line (fields that print on one line, like the product line, move together) and a *Standard order* button; on landscape labels the last three lines run full width under the QR. **Label printer margin and offset**: margin around the content (same on all sides, label stays centred) and printer offset top / left, in Print and in Setup step 3 (ZPL uses ^LT / ^LS). **Zebra guide** in Print: install Zebra Setup Utilities, calibrate, send the ZPL file |
 | **v1.57** | 2026-12-19 | Setup step 1 lists the fields in the order they are printed on the label, top to bottom (top · middle · bottom above KEEP FROZEN · KEEP FROZEN line · bundle labels only). Additional fields ticked in step 4 appear at the place where they print (Exporter at the top). New **Finish setup** button at the bottom: it saves the setup, lists any “Always the same” field still without a value, offers a backup file, then opens the labels |
 | **v1.56** | 2026-12-17 | The **order number** is now printed on the label (after Origin) when it is filled in. Before, it was only written in the QR code (K) |

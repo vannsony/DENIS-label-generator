@@ -334,7 +334,19 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
 .pvrot{margin:8px auto 0;text-align:center;font-size:12px;color:#fff;opacity:.9}
 .linkbtn{background:none;border:0;padding:0;color:var(--brand,#2567CF);font:inherit;font-size:12px;cursor:pointer;text-decoration:underline}
 .sufinish{display:flex;flex-direction:column;align-items:center;gap:6px;margin:22px 0 8px;padding:18px;border-top:2px solid var(--line)}.sufinish .btn.big{font-size:17px;padding:12px 28px}#finDlg .suwarn{margin:8px 0}tr.flash>*{animation:suflash 1.6s}@keyframes suflash{0%,60%{background:#ffe8a3}}
-.suord{text-align:center;vertical-align:middle;white-space:nowrap;border-right:2px solid var(--line)}.suord b{display:block;font-size:15px;color:var(--brand,#2567CF)}.sumvb{display:inline-flex;flex-direction:column;gap:2px;margin-top:3px}.sumvb button{width:30px;height:24px;border:1px solid var(--line);border-radius:6px;background:var(--card,#fff);color:var(--brand,#2567CF);font-size:11px;cursor:pointer;line-height:1}.sumvb button:hover:not(:disabled){background:#e8f0fd}.sumvb button:disabled{opacity:.3;cursor:default}.sut tbody.surowg{border-top:2px solid var(--line)}.surowt{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#667);margin-bottom:2px}.suordbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 8px}
+.suord{text-align:center;vertical-align:middle;white-space:nowrap;border-right:1px solid var(--line);padding:6px 4px!important;width:64px}
+.ordctl{display:inline-flex;align-items:center;gap:4px}
+.ordgrip{cursor:grab;color:var(--muted,#8a94a6);font-size:16px;line-height:1;padding:4px 1px;border-radius:4px;user-select:none}.ordgrip:hover{color:var(--brand,#2567CF);background:var(--tint,#eef3fc)}.ordgrip:active{cursor:grabbing}
+@media (hover:none){.ordgrip{display:none}}
+.ordstep{display:inline-flex;flex-direction:column;align-items:center;width:34px;border:1px solid var(--line);border-radius:17px;background:var(--card,#fff);overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.ordb{display:flex;align-items:center;justify-content:center;width:100%;height:24px;border:0;background:transparent;color:var(--brand,#2567CF);cursor:pointer;padding:0}
+.ordb[hidden]{display:flex!important;visibility:hidden}
+.ordb:hover{background:var(--tint,#e8f0fd)}.ordb:focus-visible{outline:2px solid var(--brand,#2567CF);outline-offset:-2px}
+.ordn{display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin:1px 0;border-radius:50%;background:var(--brand,#2567CF);color:#fff;font-weight:700;font-size:12.5px}
+.sut tbody.surowg{border-top:1px solid var(--line)}.sut tbody.surowg.dragging{opacity:.45}
+.sut tbody.surowg.dropb{box-shadow:inset 0 3px 0 var(--brand,#2567CF)}.sut tbody.surowg.dropa{box-shadow:inset 0 -3px 0 var(--brand,#2567CF)}
+.sut tbody.surowg.moved>tr>*{animation:sumoved .7s}@keyframes sumoved{0%{background:#dfe9fb}}
+.surowt{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#667);margin-bottom:2px}.suordbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 8px}
 .zguide{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--tint)}.zguide summary{cursor:pointer;font-weight:600;color:var(--brand,#2567CF)}.zguide ol{margin:8px 0 4px;padding-inline-start:20px}.zguide li{margin:5px 0}
 </style>
 </head>
@@ -342,7 +354,7 @@ tr.need>td:nth-child(2) .suchips{outline:2px dashed light-dark(#f59e0b,#fbbf24);
 <header>
   <div class="brand" aria-label="Maison Denis"><b>ĐENIS</b><small>MAISON FONDÉE EN 1862</small></div>
   <h1>Label generator<span class="sub">QR code to ISO/IEC 15434 (format 06, ANSI MH10.8.2 data identifiers)</span></h1>
-  <span class="ver" id="appVer" title="App version" data-notr>v1.58</span>
+  <span class="ver" id="appVer" title="App version" data-notr>v1.59</span>
   <button type="button" class="langbtn" id="langBtn" aria-label="Language" title="Language" data-notr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><i id="langCode">EN</i></button>
   <div class="langw" hidden><select id="langSel" aria-label="Language"></select><select id="langMode" aria-label="Language display"><option value="bi" data-raw>English + …</option><option value="only" data-raw>…</option></select></div>
   <button type="button" class="tourbtn" id="instBtn" hidden data-notr></button><button type="button" class="tourbtn" id="deskBtn" hidden title="Show the full computer layout on this phone or tablet. Zoom with two fingers.">🖥 Desktop view</button><button type="button" class="tourbtn" id="setupBtn" title="Set up lists, kept fields, extra fields, products and label formats once.">⚙ Setup</button><button type="button" class="tourbtn" id="tourBtn" title="Show the demo of all modules and the first set-up">Demo</button>
@@ -13345,7 +13357,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='v1.58';
+const APP_VERSION='v1.59';
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const s=JSON.stringify(v);if(localStorage.getItem(k)===s)return;localStorage.setItem(k,s);localStorage.setItem('lg.__at',String(Date.now()));if(window.__lgSave)window.__lgSave()}catch(e){}}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -13402,7 +13414,7 @@ const optFields=()=>[...OPT_BUILTIN,...OPTS.custom.map(c=>({...c,type:'chips',pr
 const optOn=()=>optFields().filter(o=>OPTS.on[o.k]);
 const FDEF=k=>BASEF[k]||optFields().find(o=>o.k===k);
 
-/* First start: every field empty, so nothing wrong is printed by default (v1.58) */
+/* First start: every field empty, so nothing wrong is printed by default (v1.59) */
 const SAMPLE={product:'',form:'',format:'',size:'',weight:'',lot:'',prod:'',exp:'',expA:true,mfr:'',country:'',order:'',temp:'-18',btype:''};
 if(!LS.get('lg.mig.alpha',false)){const OLD='ALPHA SEAFOOD',NEW='Alpha Seafood';
  try{const c=LS.get('lg.chips.mfr',[]).filter(x=>x!==OLD);LS.set('lg.chips.mfr',c);const st=LS.get('lg.state',null);if(st&&st.mfr===OLD){st.mfr=NEW;LS.set('lg.state',st)}
@@ -14692,6 +14704,7 @@ const countryIn=(code,lang)=>{try{return new Intl.DisplayNames([lang],{type:'reg
 
 /* app interface text */
 const UIT={
+"Drag to move":["Glisser pour déplacer", "Arrastre para mover", "اسحب للنقل", "끌어서 이동", "ドラッグして移動", "拖动以移动", "Перетащите, чтобы переместить", "Arraste para mover", "Sleep om te verplaatsen", "നീക്കാൻ വലിച്ചിടുക"],
 "Margin around the content (mm)":["Marge autour du contenu (mm)", "Margen alrededor del contenido (mm)", "الهامش حول المحتوى (مم)", "내용 주변 여백(mm)", "内容の周囲の余白 (mm)", "内容四周边距 (mm)", "Поле вокруг содержимого (мм)", "Margem em volta do conteúdo (mm)", "Marge rond de inhoud (mm)", "ഉള്ളടക്കത്തിന് ചുറ്റുമുള്ള മാർജിൻ (mm)"],
 "Printer offset — top (mm)":["Décalage imprimante — haut (mm)", "Desplazamiento de impresora — arriba (mm)", "إزاحة الطابعة — أعلى (مم)", "프린터 오프셋 — 위(mm)", "プリンターのずれ補正 — 上 (mm)", "打印机偏移——上 (mm)", "Смещение принтера — сверху (мм)", "Deslocamento da impressora — topo (mm)", "Printerverschuiving — boven (mm)", "പ്രിന്റർ ഓഫ്‌സെറ്റ് — മുകളിൽ (mm)"],
 "Printer offset — left (mm)":["Décalage imprimante — gauche (mm)", "Desplazamiento de impresora — izquierda (mm)", "إزاحة الطابعة — يسار (مم)", "프린터 오프셋 — 왼쪽(mm)", "プリンターのずれ補正 — 左 (mm)", "打印机偏移——左 (mm)", "Смещение принтера — слева (мм)", "Deslocamento da impressora — esquerda (mm)", "Printerverschuiving — links (mm)", "പ്രിന്റർ ഓഫ്‌സെറ്റ് — ഇടത് (mm)"],
@@ -15543,17 +15556,24 @@ const rowShown=k=>k==='contents'?!!OPTS.packOn:k==='exp'?expOn():['container','s
 const rowTitle=k=>({mfr:'Producer',product:'Product line',size:'Size',weight:'Net weight',contents:'Contents',exp:'Expiry date',country:'Origin',order:'Order number',qty:'Quantity (units)',total:'Total net weight',prod:prodLabel(),lot:'Production code'})[k]||(optFields().find(o=>o.k===k)||{}).label||k;
 function suMove(k,dir){const o=rowOrder(),vis=o.filter(rowShown),i=vis.indexOf(k),j=i+dir;if(i<0||j<0||j>=vis.length)return;
  const a=o.indexOf(k),b=o.indexOf(vis[j]);[o[a],o[b]]=[o[b],o[a]];O.rowOrder=o;persist();renderSetup();update();
- const btn=document.querySelector(`[data-sumv="${k}"][data-d="${dir}"]`)||document.querySelector(`[data-sumv="${k}"]`);if(btn)btn.focus()}
+ const btn=document.querySelector(`[data-sumv="${k}"][data-d="${dir}"]:not([hidden])`)||document.querySelector(`[data-sumv="${k}"]:not([hidden])`);if(btn)btn.focus();const tb=document.querySelector(`tbody[data-rowk="${k}"]`);if(tb){tb.classList.add('moved');setTimeout(()=>tb.classList.remove('moved'),700)}}
+function suMoveTo(k,target,after){const o=rowOrder();if(k===target)return;const a=o.indexOf(k);if(a<0)return;o.splice(a,1);let b=o.indexOf(target);if(b<0)return;o.splice(after?b+1:b,0,k);O.rowOrder=o;persist();renderSetup();update()}
+(function(){let drag=null;const clr=()=>document.querySelectorAll('.surowg.dropb,.surowg.dropa,.surowg.dragging').forEach(e=>e.classList.remove('dropb','dropa','dragging'));
+ document.addEventListener('dragstart',e=>{const g=e.target.closest&&e.target.closest('[data-sudrag]');if(!g)return;drag=g.dataset.sudrag;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',drag)}catch(x){}const tb=g.closest('tbody');if(tb){tb.classList.add('dragging');try{e.dataTransfer.setDragImage(tb,20,20)}catch(x){}}});
+ document.addEventListener('dragover',e=>{if(!drag)return;const tb=e.target.closest&&e.target.closest('tbody.surowg[data-rowk]');if(!tb)return;e.preventDefault();const r=tb.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;document.querySelectorAll('.surowg.dropb,.surowg.dropa').forEach(x=>x.classList.remove('dropb','dropa'));tb.classList.add(after?'dropa':'dropb')});
+ document.addEventListener('drop',e=>{if(!drag)return;const tb=e.target.closest&&e.target.closest('tbody.surowg[data-rowk]');if(tb){e.preventDefault();const after=tb.classList.contains('dropa');const k=drag;drag=null;clr();suMoveTo(k,tb.dataset.rowk,after)}});
+ document.addEventListener('dragend',()=>{drag=null;clr()})})();
 function suTable(){const vis=rowOrder().filter(rowShown),last=vis.length-1;
- const ordCell=(k,i,span)=>`<td class="suord" rowspan="${span}"><b>${i+1}</b><span class="sumvb"><button type="button" data-sumv="${k}" data-d="-1"${i===0?' disabled':''} title="Move up on the label" aria-label="Move ${esc(rowTitle(k))} up">▲</button><button type="button" data-sumv="${k}" data-d="1"${i===last?' disabled':''} title="Move down on the label" aria-label="Move ${esc(rowTitle(k))} down">▼</button></span></td>`;
+ const CHV=d=>`<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="${d<0?'M3.5 10 8 5.5 12.5 10':'M3.5 6 8 10.5 12.5 6'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+ const ordCell=(k,i,span)=>`<td class="suord" rowspan="${span}"><div class="ordctl"><span class="ordgrip" draggable="true" data-sudrag="${k}" title="Drag to move" aria-hidden="true">⠿</span><div class="ordstep" role="group" aria-label="${esc(rowTitle(k))}"><button type="button" class="ordb" data-sumv="${k}" data-d="-1"${i===0?' hidden':''} title="Move up on the label" aria-label="Move up on the label">${CHV(-1)}</button><span class="ordn">${i+1}</span><button type="button" class="ordb" data-sumv="${k}" data-d="1"${i===last?' hidden':''} title="Move down on the label" aria-label="Move down on the label">${CHV(1)}</button></div></div></td>`;
  const body=vis.map((k,i)=>{const fs=['qty','total'].includes(k)?[]:(ROW_FIELDS[k]||[k]);
-  if(!fs.length)return `<tbody class="surowg"><tr>${ordCell(k,i,1)}<th scope="row">${esc(rowTitle(k))}</th><td colspan="2"><span class="mute">Bundle labels only — filled in for each bundle</span></td></tr></tbody>`;
+  if(!fs.length)return `<tbody class="surowg" data-rowk="${k}"><tr>${ordCell(k,i,1)}<th scope="row">${esc(rowTitle(k))}</th><td colspan="2"><span class="mute">Bundle labels only — filled in for each bundle</span></td></tr></tbody>`;
   const trs=fs.map(suRow).filter(Boolean);if(!trs.length)return '';
   trs[0]=trs[0].replace(/^<tr([^>]*)>/,(m,a)=>`<tr${a}>${ordCell(k,i,trs.length)}`);
-  return `<tbody class="surowg${fs.length>1?' multi':''}">${fs.length>1?trs[0].replace('<th scope="row">',`<th scope="row"><span class="surowt">${esc(rowTitle(k))}</span>`):trs[0]}${trs.slice(1).join('')}</tbody>`}).join('');
+  return `<tbody class="surowg${fs.length>1?' multi':''}" data-rowk="${k}">${fs.length>1?trs[0].replace('<th scope="row">',`<th scope="row"><span class="surowt">${esc(rowTitle(k))}</span>`):trs[0]}${trs.slice(1).join('')}</tbody>`}).join('');
  const fixed=[...(tempOn()?[['KEEP FROZEN line','Always the last line',['temp']]]:[]),['Bundle labels only (bundle loading)','Top band of bundle labels',['btype']]];
  return `<div class="suordbar"><span class="hint">Use ▲ ▼ to set the order of the lines on the label, from top to bottom. On landscape labels the last three lines run the full width under the QR code.</span><button type="button" class="btn sm ghost" id="suOrdStd">↺ Standard order</button></div>
- <div class="tblwrap"><table class="sut"><colgroup><col style="width:9%"><col style="width:22%"><col style="width:49%"><col style="width:20%"></colgroup><thead><tr><th>Order on the label</th><th>Field</th><th>Choices in the list</th><th>Always the same or changes often?</th></tr></thead>${body}
+ <div class="tblwrap"><table class="sut"><colgroup><col style="width:76px"><col style="width:23%"><col><col style="width:21%"></colgroup><thead><tr><th>Order on the label</th><th>Field</th><th>Choices in the list</th><th>Always the same or changes often?</th></tr></thead>${body}
  ${fixed.map(([g,note,ks])=>`<tbody><tr class="sug"><th colspan="4">${esc(g)} <span class="mute">· ${esc(note)}</span></th></tr>${ks.map(k=>suRow(k).replace(/^<tr([^>]*)>/,'<tr$1><td class="suord"><span class="mute">—</span></td>')).join('')}</tbody>`).join('')}</table></div>`}
 function suChoices(k){const f=FDEF(k),hid=f.locked?[]:getHidden(k);const pre=(f.presets||[]).map(String).filter(c=>!hid.includes(c)).map(v=>({v,lock:!!f.locked}));
  return [...pre,...getChips(k).filter(v=>!pre.some(p=>sameV(k,p.v,v))).map(v=>({v}))]}
