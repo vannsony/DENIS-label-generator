@@ -2,7 +2,7 @@
 
 ISO/IEC 15434 QR labels (format 06, ANSI MH10.8.2 data identifiers) for frozen fish — Maison Denis.
 
-**Version: v1.56 — 17 December 2026.** The app shows its version at the top right of the blue header.
+**Version: v1.57 — 19 December 2026.** The app shows its version at the top right of the blue header.
 
 This folder is the web version. It can be installed as an app in Chrome, Edge and Safari, and it works without internet once installed.
 
@@ -60,6 +60,7 @@ The app speaks 11 languages: English, French, Spanish (Latin America), Arabic (r
 
 | Version | Date | Changes |
 |---|---|---|
+| **v1.57** | 2026-12-19 | Setup step 1 lists the fields in the order they are printed on the label, top to bottom (top · middle · bottom above KEEP FROZEN · KEEP FROZEN line · bundle labels only). Additional fields ticked in step 4 appear at the place where they print (Exporter at the top). New **Finish setup** button at the bottom: it saves the setup, lists any “Always the same” field still without a value, offers a backup file, then opens the labels |
 | **v1.56** | 2026-12-17 | The **order number** is now printed on the label (after Origin) when it is filled in. Before, it was only written in the QR code (K) |
 | **v1.55** | 2026-12-16 | Bottom rows reversed: reading up from KEEP FROZEN, **Product** comes first, then **Production code**, then **Production date** (or period) |
 | **v1.54** | 2026-12-16 | Standard field order on every label: **Exporter** first, then **Producer**, the other fields, and at the bottom (just above KEEP FROZEN) **Product**, **Production code**, **Production date** (or period). The quality is part of the product line (“Frozen sardine WR BQF, A grade”; nothing added for “-”) instead of its own row — the QR still carries it as 10Z. In landscape the QR keeps its size: the rows beside it share its height |
